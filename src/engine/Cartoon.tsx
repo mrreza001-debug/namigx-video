@@ -134,6 +134,8 @@ export const CartoonPerson: React.FC<{look: any; pose: Pose2D; x: number; y: num
           {(!stick || look.jacket) && <path d="M100,216 L100,372" stroke={shade(shirt, 0.72)} strokeWidth={10} opacity={0.55} />}
           {(!stick || look.jacket) && <path d="M100,216 L100,372" stroke="#ffffff" strokeWidth={3} opacity={0.6} />}
           {(!stick || look.jacket) && <path d="M84,214 L100,232 L116,214" fill="none" stroke={OL} strokeWidth={4} strokeLinejoin="round" />}
+          {stick && look.belly > 0 && <ellipse cx={100} cy={300} rx={34 + look.belly * 46} ry={62 + look.belly * 22} fill={shirt} stroke={OL} strokeWidth={SW - 1} />}
+          {stick && look.belly > 0.5 && <path d={`M${100 - (20 + look.belly * 30)},318 Q100,${336 + look.belly * 10} ${100 + 20 + look.belly * 30},318`} fill="none" stroke={OL} strokeWidth={3} opacity={0.45} />}
           {stick && look.dress && <path d="M100,236 L62,346 Q100,356 138,346 Z" fill={shirt} stroke={OL} strokeWidth={SW - 1} strokeLinejoin="round" />}
           {stick && look.jacket && [270, 310].map((y) => <circle key={y} cx={112} cy={y} r={6} fill="#e0a21a" stroke={OL} strokeWidth={2} />)}
           {look.hood && <path d="M56,226 Q100,196 144,226 L140,250 Q100,232 60,250 Z" fill={shade(shirt, 0.8)} stroke={OL} strokeWidth={SW - 2} />}
@@ -202,6 +204,7 @@ export const CartoonPerson: React.FC<{look: any; pose: Pose2D; x: number; y: num
             {ex.extra === 'heart' && <path transform={`translate(188,30) scale(${1 + 0.08 * Math.sin(f / 8)})`} d="M0,8 C-14,-4 -8,-16 0,-8 C8,-16 14,-4 0,8 Z" fill="#ff3b5c" stroke={OL} strokeWidth={2} />}
             {ex.extra === 'cloud' && <path d="M168,40 q8,-14 20,-4 q12,-8 16,6 q10,4 0,12 l-36,0 q-10,-6 0,-14 Z" fill="#9aa0a6" stroke={OL} strokeWidth={2} />}
             {look.mole && <circle cx={138} cy={168} r={3} fill="#4a2c1c" />}
+            {look.acne && [[52, 120], [148, 112], [62, 176], [140, 182], [118, 60], [80, 52], [34, 140], [166, 146], [96, 196], [126, 150]].slice(0, Math.round(10 * (typeof look.acne === 'number' ? look.acne : 1))).map(([ax, ay], i) => (<circle key={'ac' + i} cx={ax} cy={ay} r={4 + (i % 3)} fill="#e0505a" opacity={0.75} />))}
           </g>
         </g>
       </g>

@@ -1,0 +1,330 @@
+MASTER VIDEO PRODUCTION UPGRADE — COMPLETE PROJECT
+
+You are now responsible for improving my entire AI video production workflow. I want professional-quality results, not basic AI-generated videos.
+
+IMPORTANT: Do not simply give me recommendations. Inspect my current project, available tools, files, settings, skills, and existing workflow. Make improvements wherever possible.
+
+1. VISUAL REFERENCE — EXACT RECREATION
+
+I have provided a reference screenshot.
+
+Use this screenshot as the primary visual reference. Study every visible detail before generating or modifying anything.
+
+My goal is to reproduce the same visual style and composition as closely as possible.
+
+Pay attention to:
+
+- The exact 9:16 vertical composition.
+- Character proportions and head shapes.
+- Eye positions, pupils, eyebrows, and facial expressions.
+- Clothing, colors, outlines, and shadows.
+- Room layout and background objects.
+- Lighting direction, intensity, and atmosphere.
+- Camera angle, perspective, and character positioning.
+- The overall animation style.
+
+The main character has orange hair, a large round head, glasses, and a yellow jacket. Another character wears dark clothing and a hood.
+
+Do not randomly redesign these characters.
+
+Maintain character consistency throughout every scene.
+
+The reference is a visual target, not a request to reproduce the TikTok interface or its buttons.
+
+2. OBJECT SCALE AND ENVIRONMENT CORRECTION
+
+This is extremely important.
+
+Every object in the video must have believable proportions relative to the environment and characters.
+
+For example:
+
+- If a cat walks on the floor, it must have the correct size and perspective.
+- The cat must actually stand and walk on the floor, not appear as a strange floating or oversized object.
+- Furniture must have believable dimensions.
+- Tables, chairs, doors, windows, televisions, lamps, and other objects must maintain consistent sizes.
+- Objects must interact naturally with the environment.
+- Shadows and contact with the floor must look convincing.
+
+Never allow objects to become disproportionately large or small.
+
+Inspect every scene for these mistakes and correct them.
+
+3. LIGHTING AND FLICKERING PROBLEMS
+
+There is sometimes an unexplained object or light near the upper-right area of the scene that continuously turns on and off.
+
+Identify what is causing this.
+
+If it is an accidental AI artifact, remove it.
+
+If it is supposed to be a real lamp or environmental light, make its appearance consistent and natural.
+
+Remove:
+
+- Random flashing lights.
+- Unexplained glowing objects.
+- Flickering background elements.
+- Sudden brightness changes.
+- Unwanted visual distortions.
+
+Lighting must remain stable unless the story specifically requires a change.
+
+4. FACIAL EXPRESSIONS AND NATURAL ANIMATION
+
+Create a library of at least 50 different human facial expressions and emotional reactions.
+
+Use the appropriate expression automatically according to the character's dialogue, actions, and the emotional context of the scene.
+
+Include these expressions:
+
+1. Normal neutral expression
+2. Happiness
+3. Excitement
+4. Genuine laughter
+5. Small smile
+6. Sadness
+7. Deep disappointment
+8. Crying
+9. Fear
+10. Surprise
+11. Shock
+12. Confusion
+13. Curiosity
+14. Anger
+15. Frustration
+16. Nervousness
+17. Embarrassment
+18. Shyness
+19. Suspicion
+20. Disbelief
+21. Sarcasm
+22. Confidence
+23. Determination
+24. Concentration
+25. Thinking
+26. Relief
+27. Exhaustion
+28. Boredom
+29. Disgust
+30. Jealousy
+31. Pride
+32. Guilt
+33. Regret
+34. Worry
+35. Panic
+36. Amazement
+37. Calmness
+38. Sleepiness
+39. Playful expression
+40. Mischievous smile
+41. Awkward smile
+42. Fake happiness
+43. Serious expression
+44. Uncertainty
+45. Impatience
+46. Shocked silence
+47. Laughing with closed eyes
+48. Crying while speaking
+49. Emotional relief
+50. Natural conversational expression
+
+IMPORTANT: Do not just randomly cycle through these expressions.
+
+Analyze the scene and choose the appropriate expression automatically.
+
+For example:
+
+- When a character hears bad news, use an appropriate shocked or sad expression.
+- When something funny happens, make the character genuinely laugh.
+- When the character becomes angry, change the eyebrows, eyes, and mouth naturally.
+- When the character is thinking, use a thoughtful expression.
+
+Mouth and teeth correction
+
+One major problem is that characters sometimes have unnatural mouths and teeth.
+
+Fix this completely.
+
+When a character laughs:
+
+- The mouth must have a natural shape.
+- Teeth must stay inside the mouth.
+- Teeth must not appear outside the face.
+- Teeth must not form strange circular shapes.
+- The mouth must not become an unnatural circle.
+- Avoid distorted lips, jaws, and facial anatomy.
+
+The same applies to speaking, smiling, crying, and shouting.
+
+Use believable facial animation while preserving the original cartoon style.
+
+5. PROFESSIONAL SUBTITLES
+
+Subtitles must be extremely clean and professionally synchronized.
+
+I want subtitles that look like professionally edited YouTube Shorts.
+
+Requirements:
+
+- Perfect spelling and grammar.
+- Correct synchronization with spoken words.
+- No missing words.
+- No duplicated words.
+- No random capitalization.
+- Consistent positioning.
+- Consistent font and outline.
+- High readability.
+- Proper line breaks.
+- No text covering important character details.
+
+Use a clean white font with a dark outline, inspired by the reference screenshot.
+
+If word-by-word highlighting is available, highlight the currently spoken word.
+
+Make the subtitles visually balanced and easy to read on a phone.
+
+Review the entire video after generating the subtitles.
+
+6. AUDIO — PART 4
+
+Inspect Part 1 and Part 4 of my project.
+
+Part 1 already has audio generated through the existing workflow.
+
+I want Part 4 to use the same method.
+
+First, inspect exactly how Part 1 generated its voices and sounds.
+
+Then:
+
+- Identify the audio-generation tool used.
+- Check whether it supports free generation.
+- Use the same tool for Part 4 if it is available.
+- Maintain similar voice quality.
+- Maintain consistent character voices.
+- Match the dialogue to the correct characters.
+- Synchronize audio and animation.
+
+Do not unnecessarily switch to paid services.
+
+If Part 1 used a free feature, try to use that same free feature for Part 4.
+
+Do not purchase credits or activate subscriptions without my permission.
+
+7. GITHUB VIDEO PRODUCTION RESOURCES
+
+I want you to expand your video-production capabilities using GitHub.
+
+My target is to discover up to 100 relevant GitHub repositories.
+
+Search for repositories related to:
+
+- AI video generation.
+- Character animation.
+- Facial expression generation.
+- Lip synchronization.
+- Text-to-speech.
+- Voice generation.
+- Audio processing.
+- Automatic subtitles.
+- Subtitle synchronization.
+- Video editing.
+- Image-to-video generation.
+- Character consistency.
+- Background generation.
+- Video upscaling.
+- Frame interpolation.
+- Lighting correction.
+- Video rendering.
+- 3D and 2D animation.
+- AI storytelling.
+- Video automation.
+
+Find as many genuinely useful repositories as possible, up to 100.
+
+IMPORTANT:
+
+- Do not invent repositories.
+- Verify that repositories actually exist.
+- Check their relevance and maintenance status.
+- Prefer useful, documented, reputable projects.
+- Check their licenses and dependencies.
+- Do not install 100 repositories blindly.
+- Identify which ones are actually useful for my existing workflow.
+- Avoid duplicate functionality.
+- Do not install suspicious or unsafe code.
+
+Create a clear list of the discovered repositories and explain what each useful project does.
+
+Install or integrate appropriate resources only when compatible and authorized.
+
+8. CLAUDE SKILLS AND CHROME
+
+Claude for Chrome is already open.
+
+Inspect the available Claude capabilities, browser tools, skills, and integrations.
+
+Find relevant skills for:
+
+- Video production.
+- Animation.
+- Image generation.
+- Audio production.
+- Subtitle editing.
+- Video editing.
+- AI character consistency.
+- Creative automation.
+
+Find out how Claude skills can be added to my current environment.
+
+If there are relevant skills available from the supported skill sources, identify them and install or add the appropriate ones when authorized.
+
+Use Claude for Chrome to navigate the relevant pages and documentation where possible.
+
+Do not assume that every GitHub repository is a Claude skill. Distinguish between repositories, extensions, MCP integrations, and Claude skills.
+
+Do not install unknown browser extensions or grant unnecessary permissions.
+
+9. FINAL QUALITY CONTROL
+
+Before considering the project complete, inspect the output.
+
+Check:
+
+1. Character consistency.
+2. Correct object dimensions.
+3. Natural character expressions.
+4. Correct mouth and teeth anatomy.
+5. Natural movements.
+6. Stable lighting.
+7. No unexplained flickering.
+8. Clean subtitles.
+9. Correct audio synchronization.
+10. Correct 9:16 composition.
+11. Consistent visual style.
+12. Professional overall appearance.
+
+If something is wrong, correct it and inspect it again.
+
+10. EXECUTION RULES
+
+Work systematically.
+
+First inspect my current environment and existing Part 1 workflow.
+
+Then inspect Part 4 and identify what is missing.
+
+Next, research the GitHub resources and Claude skills.
+
+Finally, improve the actual project and verify the results.
+
+Do not claim that something has been installed, generated, or fixed unless you have actually completed and verified it.
+
+If you encounter a paid feature, stop and find a free alternative.
+
+If an operation requires account access, payment, or an irreversible change, ask me first.
+
+My final goal is to create professional-quality AI animated short films with consistent characters, realistic object proportions, natural facial expressions, perfect subtitles, and synchronized audio.
+
+I want you to improve the actual production workflow, not merely explain how I could improve it.

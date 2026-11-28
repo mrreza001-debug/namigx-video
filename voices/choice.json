@@ -1,1 +1,3 @@
-{"style":1,"en_voice":"en_kiz1","note":"Namiq secince guncellenecek"}
+{"styles_ok": [1, 2, 3], "style_rejected": [4], "style": 1, "room": "b", "room_alt": "c", "room_banned": "a",
+ "en_voice_12": "en_kiz1", "en_voice_13": "en_erkek1",
+ "note": "Namiq 29 Kas 02:40: İngilizce sesler 1 (kız) ve 3 (erkek). 12:00 İngilizce = kız sesi + kız ana karakter; 13:00 İngilizce = erkek sesi + erkek anlatıcı. Stil 1-2-3 beğenildi, stil 4 (kıyafetli çizgi film) kötü. Eski oda (a) değiştirildi: yeni odalar b ve c."}
