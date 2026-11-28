@@ -1,0 +1,28 @@
+name: cleanup
+# Keeps the repo light: deletes releases (rendered mp4s) older than 2 days.
+# Uplika already copied the videos, so old release files are not needed.
+on:
+  push:
+    paths: ['jobs/cleanup.txt']
+  schedule:
+    - cron: '17 20 * * *'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: delete old releases and tags
+        run: |
+          CUT=$(date -u -d '2 days ago' +%s)
+          gh api "repos/${{ github.repository }}/releases?per_page=100" --jq '.[] | "\(.id) \(.tag_name) \(.created_at)"' |
+          while read id tag created; do
+            if [ $(date -u -d "$created" +%s) -lt $CUT ]; then
+              gh api -X DELETE "repos/${{ github.repository }}/releases/$id" && \
+              gh api -X DELETE "repos/${{ github.repository }}/git/refs/tags/$tag" || true
+              echo "deleted $tag"
+            fi
+          done
