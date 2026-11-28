@@ -8,7 +8,7 @@ Son güncelleme: 29 Kasım 2026 02:40 (Bakü). Çelişki olursa EN YENİ kural g
 | Saat | Video | Dil | Ses |
 |---|---|---|---|
 | 10:00 | 30 Kas–2 Ara: öğretici video (~1:00). **3 Ara–12 Ara: "Glow Up" 10 bölümlük film** (`series/glowup10.md`) | Türkçe | ElevenLabs Emin |
-| 11:00 | 20 bölümlük aile dizisi, ana karakter OĞLAN Kaan, günde 1 bölüm (30 Kas = bölüm 1) `series/aile20.md` | Türkçe | Voice Studio karakter sesleri |
+| 11:00 | 20 bölümlük aile dizisi, ana karakter OĞLAN Kaan, günde 1 bölüm (29 Kas = bölüm 1) `series/aile20.md` | Türkçe | Voice Studio karakter sesleri |
 | 12:00 | Hikaye, kız sesi + kız ana karakter | İngilizce | Voice Studio en_kiz1 |
 | 13:00 | Hikaye, erkek sesi + erkek anlatıcı | İngilizce | Voice Studio en_erkek1 |
 

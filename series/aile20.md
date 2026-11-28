@@ -1,5 +1,5 @@
 # 20 bölümlük aile dizisi — ana karakter OĞLAN "Kaan" (her gün 11:00, Türkçe, her bölüm 2:00-2:30)
-Namiq'in çerçevesi (28 Kas 19:36, düzeltme 29 Kas 02:52): Ece (kız) versiyonu İPTAL; ana karakter avara oğlan. 30 Kas = bölüm 1 (kaan01); bölüm N = 29 Kas + N gün. İzleyici isterse 35-40 bölüme uzar.
+Namiq'in çerçevesi (28 Kas 19:36, düzeltme 29 Kas 02:52): Ece (kız) versiyonu İPTAL; ana karakter avara oğlan. 29 Kas = bölüm 1 (kaan01); bölüm N = 28 Kas + N gün. İzleyici isterse 35-40 bölüme uzar.
 STİL: stickman (siyah çubuk kollar/bacaklar, beyaz yuvarlak kafa). Karakter görünümleri: series/aile20_looks.json (HER bölümde AYNEN kullan). Story id: kaan01 ... kaan20.
 
 ## Aile (5 kişi)

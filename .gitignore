@@ -5,3 +5,4 @@ public/*.wav
 props_*.json
 public/*_tl.json
 !public/qc_tl.json
+__pycache__/
