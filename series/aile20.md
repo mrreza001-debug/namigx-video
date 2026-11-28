@@ -35,3 +35,9 @@ STİL: stickman (siyah çubuk kollar/bacaklar, beyaz yuvarlak kafa). Ses: Ses 1 
 ## Kurallar
 - Her bölüm: kanca (ilk 2-3 sn), "önceki bölümde" en fazla 3 sn (kancadan sonra), her satırda sahne/kamera değişimi, sonda bir sonraki bölüme merak ("Yarın 11:00'de yeni bölüm").
 - Metin 2.200-2.600 karakter (VoxCPM2 ≈ 18 karakter/sn → 2:00-2:30). Setler: home, school, street.
+
+## Karakter sesleri (Namiq 29 Kas 02:47 — sesleri Claude seçer, Namiq'e sorulmaz)
+- Ece (anlatıcı + kendi replikleri): "ses1" (story vs_voice).
+- Diyalog satırlarında satıra "vs_voice" ekle: baba "ece_baba" (yorgun), anne "ece_anne" (yorgun), dede "ece_dede" (yaşlı, kalın, sıcak), nine "ece_nine" (yaşlı, biraz kalın), genç erkekler (sınıf arkadaşı, ileride eşi) "ece_genc_erkek" (doğal, güzel erkek sesi).
+- Diyalog satırı = SADECE o karakterin söylediği cümle (isim/duygu notu yazma). Her bölümde 3-6 kısa diyalog satırı; geri kalanı Ece anlatır.
+- Bu sesler render sırasında VoxCPM2 ile tasarlanır (voices/narrator.json "instruct"+"seed"), sonra bütün bölüm boyunca aynı ses klonlanır.

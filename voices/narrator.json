@@ -53,5 +53,35 @@
   "file": "voices/en_erkek2.wav",
   "text": "Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat.",
   "made_with": "VoiceStudio VoxCPM2 voice design, Ses 4 (erkek): American man, calm deep"
+ },
+ "ece_genc_erkek": {
+  "instruct": "Natural warm young Turkish man in his twenties, pleasant clear friendly voice, studio microphone",
+  "seed": 21,
+  "text": "Merhaba, ben buradayım. Bugün her şey çok güzel olacak, inan bana.",
+  "made_with": "VoxCPM2 voice design at render time (Namiq 29 Kas 02:47: Claude seçer)"
+ },
+ "ece_baba": {
+  "instruct": "Tired Turkish man in his late forties, low calm voice, exhausted after a long work day but gentle, clear studio microphone",
+  "seed": 22,
+  "text": "Bugün de çok yoruldum ama sorun yok. Yemeği yiyelim, sonra biraz dinlenirim.",
+  "made_with": "VoxCPM2 voice design at render time (Namiq 29 Kas 02:47: Claude seçer)"
+ },
+ "ece_anne": {
+  "instruct": "Tired Turkish woman in her forties, soft warm voice, exhausted but loving and gentle, clear studio microphone",
+  "seed": 23,
+  "text": "Kahvaltın hazır kızım. Ben işe gidiyorum, akşam geç gelirim, kendine iyi bak.",
+  "made_with": "VoxCPM2 voice design at render time (Namiq 29 Kas 02:47: Claude seçer)"
+ },
+ "ece_dede": {
+  "instruct": "Elderly Turkish grandfather in his seventies, deep warm old voice, slow and wise, slightly raspy, clear studio microphone",
+  "seed": 24,
+  "text": "Gel bakalım torunum, otur şöyle yanıma. Sana eski günleri anlatayım.",
+  "made_with": "VoxCPM2 voice design at render time (Namiq 29 Kas 02:47: Claude seçer)"
+ },
+ "ece_nine": {
+  "instruct": "Elderly Turkish grandmother in her seventies, warm old voice, a little husky and thick, kind and slow, clear studio microphone",
+  "seed": 25,
+  "text": "Aman kuzum, üşüme sakın. Gel sana sıcak bir çay koyayım, anlat bakalım.",
+  "made_with": "VoxCPM2 voice design at render time (Namiq 29 Kas 02:47: Claude seçer)"
  }
 }
