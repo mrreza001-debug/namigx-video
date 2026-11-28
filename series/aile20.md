@@ -1,5 +1,5 @@
-# "Ece" — 20 bölümlük aile dizisi (11:30 + 18:30, her bölüm 2:00-2:30; Voice Studio sesi; başlangıç 29 Kas 2026)
-Namiq'in verdiği çerçeve (2026-11-28 19:36). Bölüm numarası = yayın sırası. Gün N: 11:30 = bölüm 2N-1, 18:30 = bölüm 2N.
+# "Ece" — 20 bölümlük aile dizisi (GÜNDE 1 BÖLÜM, her gün 11:00; her bölüm 2:00-2:30; Voice Studio Ses 1)
+Namiq'in çerçevesi (2026-11-28). 29 Kas: bölüm 1 (11:30) + bölüm 2 (18:30) yayınlandı. 30 Kas'tan itibaren günde 1 bölüm saat 11:00'de: bölüm N = 27 Kas + N gün (30 Kas = bölüm 3). İzleyici isterse 35-40 bölüme uzar.
 STİL: stickman (siyah çubuk kollar/bacaklar, beyaz yuvarlak kafa). Ses: Ses 1 (vs_voice "ses1"). Karakter görünümleri: series/aile20_looks.json (HER bölümde AYNEN kullan). Story id: aile01 ... aile20.
 
 ## Aile (5 kişi)
@@ -33,5 +33,5 @@ STİL: stickman (siyah çubuk kollar/bacaklar, beyaz yuvarlak kafa). Ses: Ses 1 
 20. NİNE olur; torunu (kız) tıpkı kendi çocukluğu gibi avaradır; bir akşam TV kendiliğinden açılır (döngü).
 
 ## Kurallar
-- Her bölüm: kanca (ilk 2-3 sn), "önceki bölümde" en fazla 3 sn (kancadan sonra), her satırda sahne/kamera değişimi, sonda bir sonraki bölüme merak ("Devamı bu akşam 18:30'da" veya "yarın 11:30'da").
+- Her bölüm: kanca (ilk 2-3 sn), "önceki bölümde" en fazla 3 sn (kancadan sonra), her satırda sahne/kamera değişimi, sonda bir sonraki bölüme merak ("Yarın 11:00'de yeni bölüm").
 - Metin 2.200-2.600 karakter (VoxCPM2 ≈ 18 karakter/sn → 2:00-2:30). Setler: home, school, street.

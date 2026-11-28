@@ -33,5 +33,25 @@
   "file": "voices/ses4.wav",
   "text": "Gece ikide telefonuma bir fotoğraf geldi. Fotoğrafta ben vardım, yatağımda uyurken. Gönderen numara, benim kendi numaramdı.",
   "made_with": "VoiceStudio VoxCPM2 voice design, candidate 4"
+ },
+ "en_kiz1": {
+  "file": "voices/en_kiz1.wav",
+  "text": "Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat.",
+  "made_with": "VoiceStudio VoxCPM2 voice design, Ses 1 (kız): young American woman, natural engaging"
+ },
+ "en_kiz2": {
+  "file": "voices/en_kiz2.wav",
+  "text": "Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat.",
+  "made_with": "VoiceStudio VoxCPM2 voice design, Ses 2 (kız): American woman, calm documentary"
+ },
+ "en_erkek1": {
+  "file": "voices/en_erkek1.wav",
+  "text": "Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat.",
+  "made_with": "VoiceStudio VoxCPM2 voice design, Ses 3 (erkek): young American man, energetic"
+ },
+ "en_erkek2": {
+  "file": "voices/en_erkek2.wav",
+  "text": "Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat.",
+  "made_with": "VoiceStudio VoxCPM2 voice design, Ses 4 (erkek): American man, calm deep"
  }
 }
