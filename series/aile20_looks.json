@@ -1,12 +1,10 @@
 {
- "ece": {
+ "kaan": {
   "style": "stickman",
-  "gender": "f",
-  "dress": true,
+  "gender": "m",
+  "hairStyle": "curly",
   "hair": "#1d1d1d",
-  "hairStyle": "ponytail",
-  "shirt": "#2b2b2b",
-  "bow": "#e0336b",
+  "shirt": "#d64541",
   "shoes": "#1d1d1d"
  },
  "baba": {
@@ -43,6 +41,33 @@
   "hair": "#d6d6d6",
   "hairStyle": "curly",
   "shirt": "#7b5ea7",
+  "shoes": "#1d1d1d"
+ },
+ "ogretmen": {
+  "style": "stickman",
+  "gender": "f",
+  "dress": true,
+  "hairStyle": "long",
+  "hair": "#6b3e26",
+  "shirt": "#2e8c86",
+  "shoes": "#1d1d1d"
+ },
+ "sinif_kiz": {
+  "style": "stickman",
+  "gender": "f",
+  "dress": true,
+  "hairStyle": "ponytail",
+  "hair": "#c98a3a",
+  "shirt": "#f2a900",
+  "bow": "#e0336b",
+  "shoes": "#1d1d1d"
+ },
+ "sinif_erkek": {
+  "style": "stickman",
+  "gender": "m",
+  "hairStyle": "short",
+  "hair": "#3a2a1a",
+  "shirt": "#3f6fb5",
   "shoes": "#1d1d1d"
  }
 }

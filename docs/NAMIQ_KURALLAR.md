@@ -8,12 +8,12 @@ Son güncelleme: 29 Kasım 2026 02:40 (Bakü). Çelişki olursa EN YENİ kural g
 | Saat | Video | Dil | Ses |
 |---|---|---|---|
 | 10:00 | 30 Kas–2 Ara: öğretici video (~1:00). **3 Ara–12 Ara: "Glow Up" 10 bölümlük film** (`series/glowup10.md`) | Türkçe | ElevenLabs Emin |
-| 11:00 | "Ece" dizisi, günde 1 bölüm (30 Kas = bölüm 3) `series/aile20.md` | Türkçe | Voice Studio Ses 1 |
+| 11:00 | 20 bölümlük aile dizisi, ana karakter OĞLAN Kaan, günde 1 bölüm (30 Kas = bölüm 1) `series/aile20.md` | Türkçe | Voice Studio karakter sesleri |
 | 12:00 | Hikaye, kız sesi + kız ana karakter | İngilizce | Voice Studio en_kiz1 |
 | 13:00 | Hikaye, erkek sesi + erkek anlatıcı | İngilizce | Voice Studio en_erkek1 |
 
 - Akşam devam bölümleri yok. Bölüm sayısına Claude karar verir; devam ertesi gün aynı saatte.
-- İzleyici Part 2 isterse yapılır; Ece dizisi isterlerse 35–40 bölüme uzar.
+- İzleyici Part 2 isterse yapılır; aile dizisi isterlerse 35–40 bölüme uzar.
 - ElevenLabs kredisi bitince 10:00 slotu durur.
 
 ## 2. Para / kredi
@@ -26,7 +26,7 @@ Son güncelleme: 29 Kasım 2026 02:40 (Bakü). Çelişki olursa EN YENİ kural g
 - Komedi YOK, gerilim/korku YOK. Türler: içi ısıtan, aile, dostluk, merak, şaşırtıcı bilgi, umut, başarı, iyilik, korkutucu olmayan gizem-macera.
 - Karanlık/siyah ekranda ışık halkası içinde karakter ASLA.
 - Herkese hitap eden konular (kız, erkek, çocuk, yetişkin, yaşlı). Hedef: yüz binlerce / milyonlarca izlenme; izleyici sonuna kadar izlesin.
-- Ana karakter kız (istisnalar: 13:00 erkek sesli İngilizce video, Glow Up filmi).
+- Ana karakter: 12:00 İngilizce kız; 13:00 İngilizce erkek; aile dizisi ve Glow Up oğlan; öğretici videoda serbest.
 - Konu seçmeden önce YouTube'da şu an çok izlenen Shorts temalarına bak (tubealfred); kopyalama yok, özgün hikaye.
 
 ## 4. Görsel stil

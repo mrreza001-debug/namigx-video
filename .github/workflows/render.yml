@@ -53,6 +53,21 @@ jobs:
             mkdir -p tmp; python3 vs_tts.py src/story/$ID.json tmp/$ID.wav $KEY
             docker rm -f vs
           fi
+      - name: save newly designed character voices (so every episode keeps the same voices)
+        run: |
+          ls tmp/vs/ref_*.wav >/dev/null 2>&1 || exit 0
+          python3 - <<'PY'
+          import json, glob, os, shutil
+          d = json.load(open('voices/narrator.json')); ch = False
+          for f in glob.glob('tmp/vs/ref_*.wav'):
+              k = os.path.basename(f)[4:-4]
+              if k in d and not d[k].get('file'):
+                  shutil.copy(f, f'voices/{k}.wav'); d[k]['file'] = f'voices/{k}.wav'; ch = True
+          if ch: json.dump(d, open('voices/narrator.json', 'w'), ensure_ascii=False, indent=1)
+          PY
+          git config user.name namigx-bot; git config user.email namigx@users.noreply.github.com
+          git add voices/ && git commit -qm "designed voices saved ($ID)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: voice + timeline + music
         run: |
           mkdir -p tmp out public

@@ -54,34 +54,58 @@
   "text": "Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat.",
   "made_with": "VoiceStudio VoxCPM2 voice design, Ses 4 (erkek): American man, calm deep"
  },
- "ece_genc_erkek": {
-  "instruct": "Natural warm young Turkish man in his twenties, pleasant clear friendly voice, studio microphone",
-  "seed": 21,
-  "text": "Merhaba, ben buradayım. Bugün her şey çok güzel olacak, inan bana.",
-  "made_with": "VoxCPM2 voice design at render time (Namiq 29 Kas 02:47: Claude seçer)"
+ "kaan": {
+  "instruct": "Turkish teenage boy, sixteen years old, natural cheeky lively voice, a bit lazy and sarcastic but likeable, clear studio microphone",
+  "seed": 31,
+  "text": "Of anne, yine mi bu yumurta? Tuzu yok bunun. Ben okula gidiyorum, akşam görüşürüz.",
+  "made_with": "VoxCPM2 voice design at first render, then saved to voices/<key>.wav (Namiq 29 Kas 02:52: Claude seçer)"
  },
- "ece_baba": {
+ "aile_baba": {
   "instruct": "Tired Turkish man in his late forties, low calm voice, exhausted after a long work day but gentle, clear studio microphone",
-  "seed": 22,
+  "seed": 32,
   "text": "Bugün de çok yoruldum ama sorun yok. Yemeği yiyelim, sonra biraz dinlenirim.",
-  "made_with": "VoxCPM2 voice design at render time (Namiq 29 Kas 02:47: Claude seçer)"
+  "made_with": "VoxCPM2 voice design at first render, then saved to voices/<key>.wav (Namiq 29 Kas 02:52: Claude seçer)"
  },
- "ece_anne": {
+ "aile_anne": {
   "instruct": "Tired Turkish woman in her forties, soft warm voice, exhausted but loving and gentle, clear studio microphone",
-  "seed": 23,
-  "text": "Kahvaltın hazır kızım. Ben işe gidiyorum, akşam geç gelirim, kendine iyi bak.",
-  "made_with": "VoxCPM2 voice design at render time (Namiq 29 Kas 02:47: Claude seçer)"
+  "seed": 33,
+  "text": "Kahvaltın hazır oğlum. Ben işe gidiyorum, akşam geç gelirim, kendine iyi bak.",
+  "made_with": "VoxCPM2 voice design at first render, then saved to voices/<key>.wav (Namiq 29 Kas 02:52: Claude seçer)"
  },
- "ece_dede": {
+ "aile_dede": {
   "instruct": "Elderly Turkish grandfather in his seventies, deep warm old voice, slow and wise, slightly raspy, clear studio microphone",
-  "seed": 24,
+  "seed": 34,
   "text": "Gel bakalım torunum, otur şöyle yanıma. Sana eski günleri anlatayım.",
-  "made_with": "VoxCPM2 voice design at render time (Namiq 29 Kas 02:47: Claude seçer)"
+  "made_with": "VoxCPM2 voice design at first render, then saved to voices/<key>.wav (Namiq 29 Kas 02:52: Claude seçer)"
  },
- "ece_nine": {
+ "aile_nine": {
   "instruct": "Elderly Turkish grandmother in her seventies, warm old voice, a little husky and thick, kind and slow, clear studio microphone",
-  "seed": 25,
+  "seed": 35,
   "text": "Aman kuzum, üşüme sakın. Gel sana sıcak bir çay koyayım, anlat bakalım.",
-  "made_with": "VoxCPM2 voice design at render time (Namiq 29 Kas 02:47: Claude seçer)"
+  "made_with": "VoxCPM2 voice design at first render, then saved to voices/<key>.wav (Namiq 29 Kas 02:52: Claude seçer)"
+ },
+ "ogretmen": {
+  "instruct": "Young Turkish woman teacher in her thirties, beautiful clear warm voice, confident and kind, clear studio microphone",
+  "seed": 36,
+  "text": "Günaydın çocuklar. Kitaplarınızı açın, bugün çok güzel bir konu işleyeceğiz.",
+  "made_with": "VoxCPM2 voice design at first render, then saved to voices/<key>.wav (Namiq 29 Kas 02:52: Claude seçer)"
+ },
+ "sinif_kiz": {
+  "instruct": "Turkish schoolgirl, about fifteen years old, bright young cheerful voice, clear studio microphone",
+  "seed": 37,
+  "text": "Hocam, bakın yine saçımı çekti! Artık yeter ama, her gün aynı şey.",
+  "made_with": "VoxCPM2 voice design at first render, then saved to voices/<key>.wav (Namiq 29 Kas 02:52: Claude seçer)"
+ },
+ "sinif_erkek": {
+  "instruct": "Turkish schoolboy, about fifteen years old, young energetic boyish voice, clear studio microphone",
+  "seed": 38,
+  "text": "Kanka, yine mi derse geç kaldın? Hoca seni bugün kesin çağıracak.",
+  "made_with": "VoxCPM2 voice design at first render, then saved to voices/<key>.wav (Namiq 29 Kas 02:52: Claude seçer)"
+ },
+ "genc_erkek": {
+  "instruct": "Natural warm young Turkish man in his twenties, pleasant clear friendly voice, studio microphone",
+  "seed": 39,
+  "text": "Merhaba, ben buradayım. Bugün her şey çok güzel olacak, inan bana.",
+  "made_with": "VoxCPM2 voice design at first render, then saved to voices/<key>.wav (Namiq 29 Kas 02:52: Claude seçer)"
  }
 }

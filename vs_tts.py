@@ -3,9 +3,10 @@
 import json, sys, subprocess, time, os, wave
 story = json.load(open(sys.argv[1])); out = sys.argv[2]; key = sys.argv[3]
 VOICES = json.load(open('voices/narrator.json'))
-v = VOICES[story.get('vs_voice', 'narrator')]
+MAINKEY = story.get('vs_voice', 'narrator')
 os.makedirs('tmp/vs', exist_ok=True); parts = []; t0 = time.time()
-def gen(i, text, seed, limit, v=v, design=False):
+def gen(i, text, seed, limit, v=None, design=False):
+    v = v or VOICES[MAINKEY]
     f = f'tmp/vs/{i}_{seed}.wav'
     cmd = ['curl', '-s', '--max-time', str(limit), '-o', f, '-w', '%{http_code}', '-H', 'Authorization: Bearer ' + key,
            'http://127.0.0.1:3900/generate', '-F', 'text=' + text, '-F', 'language=' + story.get('vs_lang', 'tr'), '-F', 'engine=voxcpm2',
@@ -13,7 +14,7 @@ def gen(i, text, seed, limit, v=v, design=False):
     if design: cmd += ['-F', 'instruct=' + v['instruct'], '-F', 'effect_preset=raw']   # voice design (no reference yet)
     else:
         cmd += ['-F', 'ref_audio=@' + v['file'], '-F', 'ref_text=' + v['text']]
-        if story.get('vs_instruct') and v is VOICES.get(story.get('vs_voice', 'narrator')): cmd += ['-F', 'instruct=' + story['vs_instruct']]
+        if story.get('vs_instruct') and v is VOICES.get(MAINKEY): cmd += ['-F', 'instruct=' + story['vs_instruct']]
     try: code = subprocess.run(cmd, capture_output=True, text=True, timeout=limit + 30).stdout.strip()
     except subprocess.TimeoutExpired: code = 'timeout'
     if code != '200': return None, code
@@ -23,7 +24,7 @@ def gen(i, text, seed, limit, v=v, design=False):
     if d > len(text) / 6.0 + 3: return None, f'runaway {d:.1f}s'   # far longer than the text needs
     return f, code
 # warm-up: first call downloads + loads the model (can take several minutes)
-s = time.time(); f, code = gen('warm', 'Merhaba.', 1, 1500); print('warm-up', code, round(time.time() - s), 's', flush=True)
+s = time.time(); f, code = gen('warm', 'Merhaba.', 1, 1500, v=VOICES['ses1']); print('warm-up', code, round(time.time() - s), 's', flush=True)
 # character voices: a line may carry "vs_voice"; voices that only have an "instruct" get a reference clip designed
 # once (fixed seed), and that clip is then cloned for every line so the character sounds the same all video long.
 def voice(key):
@@ -35,8 +36,9 @@ def voice(key):
             f, code = gen('ref_' + key, vv['text'], sd, 1500, v=vv, design=True)
             print('design', key, sd, code, flush=True)
             if f: os.replace(f, ref); break
-        else: return VOICES[story.get('vs_voice', 'narrator')]   # fall back to the narrator
+        else: return VOICES['ses1'] if key == MAINKEY else VOICES[MAINKEY]   # fall back
     vv['file'] = ref; return vv
+v = voice(MAINKEY)   # main narrator (may itself be a designed voice)
 import re
 units = []  # generate sentence by sentence: shorter prompts make VoxCPM2 runaways much rarer
 for l in story['lines']:
@@ -51,7 +53,7 @@ for i, (text, vk) in enumerate(units):
             for _ in range(90):
                 if subprocess.run(['curl', '-sf', 'http://127.0.0.1:3900/health'], capture_output=True).returncode == 0: break
                 time.sleep(5)
-            gen('rewarm', 'Merhaba.', 1, 1500)  # model reload after restart, not counted against the line limit
+            gen('rewarm', 'Merhaba.', 1, 1500, v=v)  # model reload after restart, not counted against the line limit
         s = time.time(); f, code = gen(i, text, seed, limit, v=lv)
         print(f'line {i} seed {seed}: {code} {round(time.time()-s)}s', flush=True)
         if f: parts.append(f); break
