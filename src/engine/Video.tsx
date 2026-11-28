@@ -222,7 +222,7 @@ export const StoryVideo: React.FC<Timeline> = (tl) => {
         {line.set === 'stadium' && <directionalLight position={[-20, 30, 25]} intensity={1.0} />}
         {line.set === 'stadium' ? (line.cam === 'gate' ? <Gate f={f} /> : <Stadium f={f} lf={lf} fx={fx as any} score={fx.score ? 'BJK 2 - 1 HBS' : 'BJK 0 - 0 HBS'} />) : line.set === 'school' ? (<group><Classroom f={f} /><Birds f={f} y={6} z={-12} /></group>) : line.set === 'home' ? (
           <group>
-            <Home f={f} lightsOff={flick} tvOn={!!fx.tvOn} speakerGlow={!!fx.speakerGlow} />
+            <Home f={f} lightsOff={flick} tvOn={!!fx.tvOn} speakerGlow={!!fx.speakerGlow} theme={(fx as any).room ?? (tl as any).room ?? 'b'} />
             {!fx.vacuumChase && <Cat p={[-4.0, 0.76, 2.4]} rotY={0.5} f={f} />}
             {fx.vacuumChase && (() => {
               const a = vacT * 2.2;

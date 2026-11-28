@@ -80,6 +80,6 @@ for k in range(0, n, per):
 total = math.ceil(t * FPS) + 12
 for i, l in enumerate(lines):
     if i == len(lines) - 1: l['e'] = total / FPS
-tl = {'audio': f'{sid}.wav', 'fps': FPS, 'total': total, 'lines': lines, 'words': words, 'env': env, 'looks': story['looks'], 'grade': story.get('grade')}
+tl = {'audio': f'{sid}.wav', 'fps': FPS, 'total': total, 'lines': lines, 'words': words, 'env': env, 'looks': story['looks'], 'grade': story.get('grade'), 'room': story.get('room', 'b')}
 json.dump(tl, open(f'public/{sid}_tl.json', 'w'), ensure_ascii=False)
 print('DURATION', round(t, 2), 'WORDS', len(words), 'FRAMES', total)

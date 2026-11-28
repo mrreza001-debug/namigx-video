@@ -93,27 +93,37 @@ export const Vacuum = ({p, rotY = 0}: {p: V3; rotY?: number}) => (
 );
 
 /* ---------- HOME: living room + bedroom corner (40+ objects) ---------- */
-export const Home: React.FC<{f: number; lightsOff?: boolean; tvOn?: boolean; speakerGlow?: boolean}> = ({f, lightsOff, tvOn, speakerGlow}) => {
+const HOME_THEMES: Record<string, Record<string, string>> = {
+  a: {floor: '#9b6b43', line: '#7d5233', back: '#efe2c8', side: '#e8d6b6', rug1: '#8b2f3a', rug2: '#c58a3e', sofa: '#3f5f8f', arm: '#36527c', cur: '#b2413e', pouf: '#7c4b8f', pil1: '#f0c04a', pil2: '#e46c4a'},
+  // b = new default room (Namiq 29 Nov: change the old room): sage-green walls, light oak floor, grey sofa, teal curtains
+  b: {floor: '#c9a27a', line: '#b08a62', back: '#cfe0c8', side: '#bfd4b6', rug1: '#2f6f73', rug2: '#e8dcc6', sofa: '#8a8f98', arm: '#767b85', cur: '#2e8c86', pouf: '#e3a33b', pil1: '#f4a3b5', pil2: '#ffd166', stripe: '#c2d6ba'},
+  // c = cozy lavender bedroom-living room
+  c: {floor: '#a87c5a', line: '#8e6648', back: '#e3dcf2', side: '#d8cfee', rug1: '#5b4b8a', rug2: '#f3e9d2', sofa: '#d9736b', arm: '#c25f58', cur: '#6c5aa6', pouf: '#4fa3a5', pil1: '#ffffff', pil2: '#ffd166', stripe: '#d6cdeb'},
+};
+export const Home: React.FC<{f: number; lightsOff?: boolean; tvOn?: boolean; speakerGlow?: boolean; theme?: string}> = ({f, lightsOff, tvOn, speakerGlow, theme = 'b'}) => {
   const lamp = lightsOff ? 0 : 1;
+  const T = HOME_THEMES[theme] ?? HOME_THEMES.b;
   return (
     <group>
-      <B p={[0, -0.05, 0]} s={[12, 0.1, 10]} c="#9b6b43" r={0.6} />
-      {Array.from({length: 11}).map((_, i) => (<B key={i} p={[-5.5 + i * 1.1, 0.001, 0]} s={[0.01, 0.002, 10]} c="#7d5233" />))}
-      <B p={[0, 2.6, -4]} s={[12, 5.3, 0.15]} c="#efe2c8" />
-      <B p={[-5.9, 2.6, 0]} s={[0.15, 5.3, 10]} c="#e8d6b6" />
+      <B p={[0, -0.05, 0]} s={[12, 0.1, 10]} c={T.floor} r={0.6} />
+      {Array.from({length: 11}).map((_, i) => (<B key={i} p={[-5.5 + i * 1.1, 0.001, 0]} s={[0.01, 0.002, 10]} c={T.line} />))}
+      <B p={[0, 2.6, -4]} s={[12, 5.3, 0.15]} c={T.back} />
+      {T.stripe && Array.from({length: 13}).map((_, i) => (<B key={'st' + i} p={[-5.8 + i * 0.95, 1.6, -3.92]} s={[0.32, 3.2, 0.005]} c={T.stripe} />))}
+      {T.stripe && <B p={[0, 3.25, -3.9]} s={[12, 0.08, 0.04]} c="#ffffff" />}
+      <B p={[-5.9, 2.6, 0]} s={[0.15, 5.3, 10]} c={T.side} />
       <B p={[0, 0.06, -3.9]} s={[12, 0.12, 0.05]} c="#ffffff" />
       {/* rug */}
-      <B p={[0.2, 0.01, -0.6]} s={[3.6, 0.02, 2.4]} c="#8b2f3a" r={1} />
-      <B p={[0.2, 0.012, -0.6]} s={[3.2, 0.02, 2.0]} c="#c58a3e" r={1} />
+      <B p={[0.2, 0.01, -0.6]} s={[3.6, 0.02, 2.4]} c={T.rug1} r={1} />
+      <B p={[0.2, 0.012, -0.6]} s={[3.2, 0.02, 2.0]} c={T.rug2} r={1} />
       {/* sofa */}
-      <B p={[-1.6, 0.25, -2.6]} s={[2.6, 0.5, 1.0]} c="#3f5f8f" />
-      <B p={[-1.6, 0.75, -3.05]} s={[2.6, 0.7, 0.25]} c="#3f5f8f" />
-      <B p={[-2.95, 0.5, -2.6]} s={[0.25, 0.55, 1.0]} c="#36527c" />
-      <B p={[-0.25, 0.5, -2.6]} s={[0.25, 0.55, 1.0]} c="#36527c" />
-      <B p={[-2.1, 0.62, -2.75]} s={[0.5, 0.4, 0.15]} c="#f0c04a" rot={[-0.2, 0.1, 0]} />
-      <B p={[-1.1, 0.62, -2.75]} s={[0.5, 0.4, 0.15]} c="#e46c4a" rot={[-0.2, -0.1, 0]} />
+      <B p={[-1.6, 0.25, -2.6]} s={[2.6, 0.5, 1.0]} c={T.sofa} />
+      <B p={[-1.6, 0.75, -3.05]} s={[2.6, 0.7, 0.25]} c={T.sofa} />
+      <B p={[-2.95, 0.5, -2.6]} s={[0.25, 0.55, 1.0]} c={T.arm} />
+      <B p={[-0.25, 0.5, -2.6]} s={[0.25, 0.55, 1.0]} c={T.arm} />
+      <B p={[-2.1, 0.62, -2.75]} s={[0.5, 0.4, 0.15]} c={T.pil1} rot={[-0.2, 0.1, 0]} />
+      <B p={[-1.1, 0.62, -2.75]} s={[0.5, 0.4, 0.15]} c={T.pil2} rot={[-0.2, -0.1, 0]} />
       {/* pouf + coffee table + items */}
-      <Cyl p={[1.9, 0.22, -0.6]} r1={0.35} r2={0.35} h={0.44} c="#7c4b8f" />
+      <Cyl p={[1.9, 0.22, -0.6]} r1={0.35} r2={0.35} h={0.44} c={T.pouf} />
       <B p={[0.2, 0.42, -1.0]} s={[1.4, 0.06, 0.7]} c="#5b3a22" />
       {[[-0.4, -1.25], [0.8, -1.25], [-0.4, -0.75], [0.8, -0.75]].map(([x, z], i) => (<B key={i} p={[x, 0.2, z]} s={[0.06, 0.4, 0.06]} c="#4a2e1a" />))}
       <B p={[-0.1, 0.47, -1.0]} s={[0.25, 0.04, 0.18]} c="#2d6cdf" />
@@ -145,8 +155,8 @@ export const Home: React.FC<{f: number; lightsOff?: boolean; tvOn?: boolean; spe
       <B p={[-5.18, 1.3, 3.8]} s={[0.02, 2.4, 0.02]} c="#3a2618" />
       <B p={[1.0, 2.5, -3.9]} s={[1.8, 1.4, 0.05]} c="#9fd3ff" e="#bfe5ff" ei={0.3} />
       <B p={[1.0, 2.5, -3.88]} s={[0.04, 1.4, 0.06]} c="#ffffff" />
-      <B p={[0.0, 2.4, -3.82]} s={[0.4, 2.0, 0.05]} c="#b2413e" r={1} />
-      <B p={[2.0, 2.4, -3.82]} s={[0.4, 2.0, 0.05]} c="#b2413e" r={1} />
+      <B p={[0.0, 2.4, -3.82]} s={[0.4, 2.0, 0.05]} c={T.cur} r={1} />
+      <B p={[2.0, 2.4, -3.82]} s={[0.4, 2.0, 0.05]} c={T.cur} r={1} />
       <Cyl p={[1.0, 3.45, -3.8]} r1={0.02} r2={0.02} h={2.6} c="#c9a74a" rot={[0, 0, Math.PI / 2]} />
       {/* chandelier */}
       <Cyl p={[0, 4.6, -1]} r1={0.01} r2={0.01} h={0.8} c="#333" />
