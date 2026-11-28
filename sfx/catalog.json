@@ -1,0 +1,170 @@
+{
+ "01": {
+  "file": "sfx/01_komedi.wav",
+  "name": "komedi",
+  "use": "komik an, espri sonrası",
+  "dur": 1.52
+ },
+ "02": {
+  "file": "sfx/02_oyun_oynama.wav",
+  "name": "oyun_oynama",
+  "use": "oyun/telefon oyunu oynarken",
+  "dur": 0.98
+ },
+ "03": {
+  "file": "sfx/03_komedi_tak.wav",
+  "name": "komedi_tak",
+  "use": "komik vurgu, ani komik tepki",
+  "dur": 1.19
+ },
+ "04": {
+  "file": "sfx/04_komedi_uzun.wav",
+  "name": "komedi_uzun",
+  "use": "uzun komik an",
+  "dur": 3.05
+ },
+ "05": {
+  "file": "sfx/05_olende_melek.wav",
+  "name": "olende_melek",
+  "use": "biri ölünce/bayılınca melek sesi (komik veya duygusal)",
+  "dur": 1.97
+ },
+ "06": {
+  "file": "sfx/06_geriye_sarma.wav",
+  "name": "geriye_sarma",
+  "use": "zamanı geri sarma, flashback",
+  "dur": 3.26
+ },
+ "07": {
+  "file": "sfx/07_robot.wav",
+  "name": "robot",
+  "use": "robot/makine/akıllı cihaz konuşunca",
+  "dur": 0.5
+ },
+ "08": {
+  "file": "sfx/08_puan_alma.wav",
+  "name": "puan_alma",
+  "use": "başarı, puan, doğru cevap",
+  "dur": 0.41
+ },
+ "09": {
+  "file": "sfx/09_sut_klavye.wav",
+  "name": "sut_klavye",
+  "use": "opsiyonel: şut + klavye (az kullan)",
+  "dur": 2.2
+ },
+ "10": {
+  "file": "sfx/10_klavye.wav",
+  "name": "klavye",
+  "use": "klavye/yazı yazma, mesaj yazma",
+  "dur": 0.94
+ },
+ "13": {
+  "file": "sfx/13_dirilme_hatirlama.wav",
+  "name": "dirilme_hatirlama",
+  "use": "yumruktan sonra uyanma, dirilme, bir şeyi hatırlama",
+  "dur": 3.31
+ },
+ "15": {
+  "file": "sfx/15_hizli_foto.wav",
+  "name": "hizli_foto",
+  "use": "hızlı fotoğraf çekme (çkçkçk)",
+  "dur": 1.29
+ },
+ "16": {
+  "file": "sfx/16_kagit_bukme.wav",
+  "name": "kagit_bukme",
+  "use": "kağıt/mektup bükme, katlama",
+  "dur": 0.69
+ },
+ "19": {
+  "file": "sfx/19_saat_sarma.wav",
+  "name": "saat_sarma",
+  "use": "saat ileri/geri, zaman atlama",
+  "dur": 0.85
+ },
+ "20": {
+  "file": "sfx/20_flasli_foto.wav",
+  "name": "flasli_foto",
+  "use": "flaşlı fotoğraf, ses giderek büyür",
+  "dur": 0.55
+ },
+ "21": {
+  "file": "sfx/21_foto_normal.wav",
+  "name": "foto_normal",
+  "use": "normal fotoğraf çekme",
+  "dur": 1.14
+ },
+ "24": {
+  "file": "sfx/24_ses24_kisa.wav",
+  "name": "ses24_kisa",
+  "use": "sadece 0.7-1.0 sn kısmı",
+  "dur": 0.3
+ },
+ "26": {
+  "file": "sfx/26_ses26_kisa.wav",
+  "name": "ses26_kisa",
+  "use": "sadece ilk 0.6 sn",
+  "dur": 0.6
+ },
+ "28": {
+  "file": "sfx/28_eski_kapi_dolap.wav",
+  "name": "eski_kapi_dolap",
+  "use": "eski kapı/dolap açma, hüzünlü",
+  "dur": 0.97
+ },
+ "32": {
+  "file": "sfx/32_bozuk_telefon_radyo.wav",
+  "name": "bozuk_telefon_radyo",
+  "use": "çalışmayan telefon/radyo, hüzünlü",
+  "dur": 1.19
+ },
+ "35": {
+  "file": "sfx/35_silah_sak.wav",
+  "name": "silah_sak",
+  "use": "silah sesi, ani şak",
+  "dur": 0.7
+ },
+ "39": {
+  "file": "sfx/39_sahne_gecis.wav",
+  "name": "sahne_gecis",
+  "use": "ayrı bir bölüme/sahneye geçiş (DÜŞÜK SESTE)",
+  "dur": 0.6
+ },
+ "45": {
+  "file": "sfx/45_fahhh.wav",
+  "name": "fahhh",
+  "use": "Fahhh (komik şaşkınlık/hayal kırıklığı)",
+  "dur": 0.78
+ },
+ "46": {
+  "file": "sfx/46_dirilme.wav",
+  "name": "dirilme",
+  "use": "dirilme, uyanma, hatırlama",
+  "dur": 3.25
+ },
+ "47": {
+  "file": "sfx/47_oppanmaw.wav",
+  "name": "oppanmaw",
+  "use": "oppanmaw (komik)",
+  "dur": 0.59
+ },
+ "48": {
+  "file": "sfx/48_fatality.wav",
+  "name": "fatality",
+  "use": "kötü biri yenilince/ölünce, zafer",
+  "dur": 1.12
+ },
+ "49": {
+  "file": "sfx/49_patlama.wav",
+  "name": "patlama",
+  "use": "patlama",
+  "dur": 2.09
+ },
+ "53": {
+  "file": "sfx/53_bildirim.wav",
+  "name": "bildirim",
+  "use": "telefon bildirimi, mesaj gelmesi",
+  "dur": 0.94
+ }
+}

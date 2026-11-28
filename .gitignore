@@ -1,0 +1,7 @@
+node_modules/
+out/
+tmp/
+public/*.wav
+props_*.json
+public/*_tl.json
+!public/qc_tl.json

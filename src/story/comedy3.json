@@ -1,0 +1,149 @@
+{
+ "id": "comedy3",
+ "tag": "[playful, funny storytelling voice]",
+ "looks": {
+  "murat": {
+   "style": "cartoon",
+   "skin": "#f7e3c8",
+   "hair": "#e0632a",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#f2a900",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#222"
+  },
+  "baba": {
+   "style": "cartoon",
+   "skin": "#f0d0ad",
+   "hair": "#7d7d7d",
+   "hairStyle": "bald",
+   "beard": "full",
+   "moustache": true,
+   "shirt": "#2e7d5b",
+   "pants": "#4a4a4a",
+   "shoes": "#5a3a22",
+   "eye": "#222"
+  }
+ },
+ "lines": [
+  {
+   "text": "Elimde fiş, karanlıkta mutfağa sürünüyorum ve akıllı ev fısıldıyor: Hırsız Bir, o fişe dokunma.",
+   "set": "home",
+   "cam": "floor",
+   "act": {
+    "murat": "scared"
+   },
+   "fx": {
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Evet, kendi evimde adım hâlâ Hırsız Bir.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "angry",
+    "baba": "idle"
+   }
+  },
+  {
+   "text": "Plan basitti. Ana fişi çekecek, evi kapatacak ve sabah babama zafer pozu verecektim.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "happy"
+   }
+  },
+  {
+   "text": "Fişe uzandım. Işıklar bir anda kırmızı yandı ve alarm çalmaya başladı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "shock"
+   },
+   "fx": {
+    "lightsFlicker": true,
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Robot süpürge koridordan tam gaz üstüme geldi, kedi Pamuk da onun üstünde oturuyordu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "scared"
+   },
+   "fx": {
+    "vacuumChase": true
+   }
+  },
+  {
+   "text": "Kaçtım, kaydım, fişi yakaladım ve var gücümle çektim.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "angry"
+   }
+  },
+  {
+   "text": "Ev sustu. Her yer karanlık. Kazandım sandım.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "happy"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Sonra babamın sesi geldi: Oğlum, buzdolabı da o fişteydi, dondurmalar eriyor!",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "angry",
+    "murat": "shock"
+   }
+  },
+  {
+   "text": "Babam terlikleriyle koşarak geldi, elinde eriyen bir dondurma kutusu vardı ve yüzü kıpkırmızıydı.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "angry",
+    "murat": "shy"
+   }
+  },
+  {
+   "text": "Akıllı ev ise yedek pilden son bir anons yaptı: Hırsız Bir yakalandı.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "angry",
+    "murat": "shy"
+   },
+   "fx": {
+    "speakerGlow": true
+   }
+  },
+  {
+   "text": "Şimdi ne yapmalıyım? A, babamdan özür dileyip dondurma almak. B, akıllı evi tamamen satmak. Yorumlara yaz.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "think",
+    "baba": "idle"
+   },
+   "fx": {
+    "abQuestion": true
+   },
+   "ab": {
+    "a": "Özür + dondurma",
+    "b": "Akıllı evi sat"
+   }
+  }
+ ],
+ "audio_url": "https://elevenlabsusercontent.com/database/workspace/c1471df4e3b54cce8c01a180cc159bbf/content_generation/jIqaem85Uue305CMUz9v/6fW6Tq4ex6OD1ZPTfLgr/content.mp3?Expires=1795820400&KeyName=assets-cdn-key-1&Signature=10xPCIBzONbbrNkXFXaVIAkG4HY="
+}

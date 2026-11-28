@@ -1,0 +1,225 @@
+{
+ "id": "sesli1",
+ "grade": "b6",
+ "vs_instruct": "funny, energetic, playful comedic storytelling",
+ "looks": {
+  "emre": {
+   "style": "cartoon",
+   "skin": "#f7e3c8",
+   "hair": "#e0632a",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#e0533d",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#222"
+  },
+  "patron": {
+   "style": "cartoon",
+   "skin": "#f0d0ad",
+   "hair": "#555555",
+   "hairStyle": "bald",
+   "beard": "full",
+   "moustache": true,
+   "shirt": "#2b2b2b",
+   "pants": "#4a4a4a",
+   "shoes": "#5a3a22",
+   "eye": "#222"
+  }
+ },
+ "lines": [
+  {
+   "text": "Arkadaşıma patronumu çekiştiren bir sesli mesaj attım. Sonra fark ettim ki mesaj, patronuma gitmiş.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "emre": "shock"
+   }
+  },
+  {
+   "text": "Mesajda ona aynen şöyle demiştim: Patron yine sabah toplantısında uyudu, horlaması klimadan yüksekti.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "emre": "shy"
+   }
+  },
+  {
+   "text": "Ekranda iki mavi tik vardı. Patron mesajı dinlemişti. Üstelik şu an yazıyor diyordu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "emre": "scared"
+   },
+   "fx": {
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Mesajı silmek için ekrana bastım ama elim titredi ve mesajı bir kez daha gönderdim. Artık iki tane vardı.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "emre": "cry"
+   }
+  },
+  {
+   "text": "Panikle telefonu kapattım, sonra açtım, sonra tekrar kapattım. Sanki telefonu kapatınca mesaj geri dönecekti.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "emre": "cry"
+   }
+  },
+  {
+   "text": "Arkadaşıma yazdım: Acil durum, mesajı yanlış kişiye attım. O da sadece güldü ve başına bir taç emojisi koydu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "emre": "angry"
+   }
+  },
+  {
+   "text": "Patron yazmayı bıraktı. Sonra tekrar yazmaya başladı. Bu, hayatımın en uzun otuz saniyesiydi.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "emre": "scared"
+   },
+   "fx": {
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Sonunda mesaj geldi: Yarın sabah dokuzda odama gel. Ve yanına bir yastık al.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "emre": "shock"
+   }
+  },
+  {
+   "text": "Yastık mı? Beni işten mi atacaktı, yoksa odasında mı uyutacaktı? Bütün gece düşündüm.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "emre": "think"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Gece üçte kalktım, aynanın karşısında özür provası yaptım. Kedim bile bana acıyarak baktı.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "emre": "shy"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Sabah ofise girdim, elimde yastık. Herkes bana bakıyordu. Biri telefonla gizlice video çekiyordu.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "emre": "shy"
+   }
+  },
+  {
+   "text": "Yolda annemi aradım. Annem, oğlum özür dile, dedi. Babam ise arkadan, yastığı iyi seç, diye bağırdı.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "emre": "shy"
+   }
+  },
+  {
+   "text": "Asansörde muhasebeden Ayşe Hanım yanıma geldi ve kulağıma fısıldadı: Herkes mesajı dinledi, çok güldük.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "emre": "cry"
+   }
+  },
+  {
+   "text": "Patronun kapısını çaldım. İçeriden horlama sesi geliyordu. Gerçekten uyuyordu.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "emre": "shock"
+   }
+  },
+  {
+   "text": "Kapıyı açtım. Patron masada uyuyordu, önünde de dün geceki mesajım çalıyordu, tekrar tekrar.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "patron": "idle",
+    "emre": "laugh"
+   }
+  },
+  {
+   "text": "Ben şaşkınlıkla, peki ya mesaj, dedim. Patron güldü: Horlamam gerçekten klimadan yüksek, karım da aynısını söylüyor.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "patron": "laugh",
+    "emre": "shock"
+   }
+  },
+  {
+   "text": "Sonra ciddileşti ve ekledi: Ama bir dahaki sefere dedikoduyu yazarak yap, sesin çok tanıdık.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "patron": "angry",
+    "emre": "shy"
+   }
+  },
+  {
+   "text": "Birden gözlerini açtı ve dedi ki: Emre, sesin çok güzel. Şirketin yeni reklamını sen seslendireceksin.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "patron": "happy",
+    "emre": "shock"
+   }
+  },
+  {
+   "text": "Reklamın konusu neydi biliyor musun? Horlamayı bitiren yeni yastık.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "patron": "laugh",
+    "emre": "shy"
+   }
+  },
+  {
+   "text": "Ve reklamda horlayan adamın sesini de, patronum kendisi verecekti.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "patron": "laugh",
+    "emre": "laugh"
+   }
+  },
+  {
+   "text": "Part 2 gelsin mi? İstiyorsan yorumlara Part 2 yaz.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "emre": "happy",
+    "patron": "happy"
+   },
+   "fx": {
+    "abQuestion": true
+   }
+  }
+ ],
+ "voice_engine": "voicestudio",
+ "vs_voice": "narrator"
+}

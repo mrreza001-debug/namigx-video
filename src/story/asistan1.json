@@ -1,0 +1,155 @@
+{
+ "id": "asistan1",
+ "tag": "[playful, warm, comedic storytelling voice]",
+ "grade": "b6",
+ "looks": {
+  "murat": {
+   "style": "cartoon",
+   "skin": "#f7e3c8",
+   "hair": "#e0632a",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#f2a900",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#222"
+  },
+  "baba": {
+   "style": "cartoon",
+   "skin": "#f0d0ad",
+   "hair": "#7d7d7d",
+   "hairStyle": "bald",
+   "beard": "full",
+   "moustache": true,
+   "shirt": "#2e7d5b",
+   "pants": "#4a4a4a",
+   "shoes": "#5a3a22",
+   "eye": "#222"
+  }
+ },
+ "lines": [
+  {
+   "text": "Babam hayatında ilk kez yapay zekâya soru sordu. Ve yapay zekâ, ondan özür diledi.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "think",
+    "murat": "shock"
+   }
+  },
+  {
+   "text": "Her şey, babamın kumandayı bulamamasıyla başladı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "angry",
+    "murat": "idle"
+   }
+  },
+  {
+   "text": "Ona telefondaki asistanı gösterdim. Baba, ne istersen sor, her şeyi bilir, dedim.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "happy",
+    "baba": "think"
+   }
+  },
+  {
+   "text": "Babam telefonu ağzına dayadı ve bağırdı: Kumanda nerede?",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "angry"
+   },
+   "fx": {
+    "speakerGlow": true
+   }
+  },
+  {
+   "text": "Asistan kibarca cevap verdi: Üzgünüm, evinizi göremiyorum.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "shock",
+    "murat": "laugh"
+   }
+  },
+  {
+   "text": "Babam telefona kaşlarını çattı. Her şeyi biliyorsun ama kumandayı bilmiyorsun, öyle mi?",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "angry",
+    "murat": "laugh"
+   }
+  },
+  {
+   "text": "Sonra ikinci soruyu sordu: Bu akşam yemekte ne var?",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "think"
+   }
+  },
+  {
+   "text": "Asistan ona on beş farklı tarif okudu. Babam hepsini dinledi ve sonunda, peki annem hangisini yapıyor, dedi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "think",
+    "murat": "laugh"
+   }
+  },
+  {
+   "text": "Asistan sustu. Babam zafer kazanmış gibi bana baktı. Bak, dedi, bilmiyor.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "happy",
+    "murat": "shy"
+   }
+  },
+  {
+   "text": "Annem mutfaktan seslendi: Bu akşam menemen var. Babam telefona döndü ve fısıldadı: Gördün mü, annem senden akıllı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "laugh",
+    "murat": "laugh"
+   }
+  },
+  {
+   "text": "Son soruyu sordu: Benim oğlum neden hâlâ evlenmedi?",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "shock",
+    "baba": "think"
+   }
+  },
+  {
+   "text": "Asistan bu kez hemen cevap verdi: Bu konuda yardımcı olamam, ama oğlunuz yanınızda, ona sorabilirsiniz.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "shy",
+    "baba": "laugh"
+   },
+   "fx": {
+    "speakerGlow": true
+   }
+  },
+  {
+   "text": "O akşam kumanda da bulundu. Babamın cebindeymiş. Asistan ise o günden beri babamı görünce sessize geçiyor.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "shy",
+    "murat": "laugh"
+   }
+  }
+ ],
+ "audio_url": "https://elevenlabsusercontent.com/database/workspace/c1471df4e3b54cce8c01a180cc159bbf/content_generation/nIsoCrQ4YHyOGVOLLorA/IvUOzRPTEdkBzzeOPcPW/content.mp3?Expires=1795874400&KeyName=assets-cdn-key-1&Signature=hP0GAGQwPVW2OCpOgedgLiRmTqY="
+}

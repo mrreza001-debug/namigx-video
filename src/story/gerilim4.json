@@ -1,0 +1,185 @@
+{
+ "id": "gerilim4",
+ "voice": "tr-TR-AhmetNeural",
+ "rate": "-2%",
+ "grade": "b4",
+ "looks": {
+  "murat": {
+   "style": "cartoon",
+   "skin": "#f2dcc4",
+   "hair": "#1f1f2e",
+   "hairStyle": "curly",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#3d5a80",
+   "pants": "#1f2233",
+   "shoes": "#111",
+   "eye": "#222"
+  },
+  "b": {
+   "style": "cartoon",
+   "skin": "#ecd2b4",
+   "hair": "#222222",
+   "hairStyle": "short",
+   "beard": "stubble",
+   "moustache": true,
+   "shirt": "#1d2a44",
+   "pants": "#141c2e",
+   "shoes": "#0c0c0c",
+   "eye": "#222"
+  }
+ },
+ "lines": [
+  {
+   "text": "Fotoğrafı ateşe tuttuğum an, memurun yüzü erimeye başladı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "b": "scary",
+    "murat": "angry"
+   },
+   "fx": {
+    "dark": true,
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Bir dakika önce memur sandığım şey, benim sesimle konuşmuştu: Geç kaldın.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "b": "scary",
+    "murat": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Kaçmamıştım. Duvardaki fotoğrafı kapıp ocağı yakmıştım.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "angry"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Bir çığlık attı. Ama bu çığlık, on yıl önce kaybolan adamın sesiydi.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "b": "scary",
+    "murat": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Yanan fotoğrafın arkasında bir yazı belirdi: Kapıyı üçü otuz üçte açma.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Elim titriyordu. Kül olan fotoğraftaki adam bana bakıp başını salladı.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Saate baktım. Tam üçü otuz üç. Ve kapı yeniden çaldı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "scared"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Açmadım. Kapının altından buz gibi bir nefes geldi, sonra derin bir sessizlik.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "murat": "scared"
+   },
+   "fx": {
+    "night": true
+   }
+  },
+  {
+   "text": "Dürbünden bakmaya cesaret edemedim. Kapının arkasından birisi adımı fısıldıyordu.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "murat": "scared"
+   },
+   "fx": {
+    "night": true
+   }
+  },
+  {
+   "text": "Sonra saat üçü otuz dördü gösterdi ve bütün ışıklar kendiliğinden yandı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "shock"
+   }
+  },
+  {
+   "text": "Fotoğraf küle döndü. Masadaki ikinci çay fincanı yavaşça soğudu.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "murat": "sad"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Sabah kapıyı açtığımda, eşikte kayıp adamın paslı anahtarı duruyordu.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "murat": "shock"
+   }
+  },
+  {
+   "text": "Anahtarın üstünde bir not vardı: Teşekkürler. Artık özgürüm.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "think"
+   }
+  },
+  {
+   "text": "Ama o gece, saat tam üçü otuz üçte, komşunun kapısı çaldı.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "murat": "scared"
+   },
+   "fx": {
+    "night": true,
+    "redFlash": true
+   }
+  }
+ ]
+}

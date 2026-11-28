@@ -1,0 +1,160 @@
+{
+ "id": "umut2",
+ "tag": "[emotional, warm storytelling voice]",
+ "looks": {
+  "murat": {
+   "style": "cartoon",
+   "skin": "#f7e1c6",
+   "hair": "#5a3a22",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#f2a900",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#3b2a1a"
+  },
+  "baba": {
+   "style": "cartoon",
+   "skin": "#f1d3b3",
+   "hair": "#d8d8d8",
+   "hairStyle": "short",
+   "beard": "full",
+   "moustache": true,
+   "shirt": "#6aa38a",
+   "pants": "#4a4a4a",
+   "shoes": "#5a3a22",
+   "eye": "#3b2a1a"
+  },
+  "ogretmen": {
+   "style": "cartoon",
+   "gender": "f",
+   "dress": true,
+   "skin": "#f6dcc2",
+   "hair": "#7a3b1e",
+   "hairStyle": "long",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#c94f7c",
+   "pants": "#c94f7c",
+   "shoes": "#3a1d2a",
+   "eye": "#3b2a1a"
+  }
+ },
+ "lines": [
+  {
+   "text": "Babam kitabı açtı, ilk cümleyi tek başına okudu ve odada çıt çıkmadı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "talk",
+    "murat": "shock"
+   }
+  },
+  {
+   "text": "Çünkü kırk yıl boyunca bir tek kelime bile okuyamamıştı.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "sad",
+    "murat": "idle"
+   }
+  },
+  {
+   "text": "Kısa ve kolay bir masal seçmiştik, adı Cesur Kaplumbağa'ydı.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "happy",
+    "baba": "idle"
+   }
+  },
+  {
+   "text": "İlk gece babam her kelimede durdu, harfleri parmağıyla tek tek gösterdi.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "baba": "think",
+    "murat": "idle"
+   }
+  },
+  {
+   "text": "Kedimiz Pamuk bile kitabın üstüne yatıp sayfaları onunla birlikte izliyordu, babam onu hiç kovmadı.",
+   "set": "home",
+   "cam": "floor",
+   "act": {
+    "baba": "happy"
+   }
+  },
+  {
+   "text": "Torunu sabırla bekledi, yanlış okuyunca hiç gülmedi, sadece aferin dede dedi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "happy",
+    "baba": "shy"
+   }
+  },
+  {
+   "text": "Üçüncü gece babam bir sayfayı hiç takılmadan okudu.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "happy",
+    "murat": "shock"
+   }
+  },
+  {
+   "text": "Gözlerinden yaşlar akarken bana döndü ve oğlum, ben artık okuyabiliyorum dedi.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "cry",
+    "murat": "cry"
+   }
+  },
+  {
+   "text": "Ertesi sabah kursa herkesten erken gitti, kapı bile daha açılmamıştı.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "baba": "happy"
+   }
+  },
+  {
+   "text": "Ama sınıfta onu bir sürpriz bekliyordu.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "baba": "walkIn",
+    "ogretmen": "smileAwkward"
+   }
+  },
+  {
+   "text": "Öğretmen ona okuması için bir mektup verdi ve mektubun altında annemin adı yazıyordu.",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "baba": "shock",
+    "ogretmen": "talk"
+   }
+  },
+  {
+   "text": "Sence mektupta ne yazıyordu? A, annemin yıllar önce yazdığı bir sevgi mektubu. B, babamın hiç bilmediği bir sır. Yorumlara yaz.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "baba": "think",
+    "ogretmen": "idle"
+   },
+   "fx": {
+    "abQuestion": true
+   },
+   "ab": {
+    "a": "Annemin sevgi mektubu",
+    "b": "Babamın bilmediği bir sır"
+   }
+  }
+ ],
+ "audio_url": "https://elevenlabsusercontent.com/database/workspace/c1471df4e3b54cce8c01a180cc159bbf/content_generation/1rGx2vmAyByWiPYsZocj/Esb64AQ6wE4lF5NO0Izm/content.mp3?Expires=1795820400&KeyName=assets-cdn-key-1&Signature=h8l2dXJfwZ7iBJlQcxMyQUrdVQI="
+}

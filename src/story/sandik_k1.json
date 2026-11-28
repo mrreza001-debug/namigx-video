@@ -1,0 +1,255 @@
+{
+ "id": "sandik_k1",
+ "voice_engine": "voicestudio",
+ "vs_voice": "ses1",
+ "grade": "b4",
+ "vs_instruct": "mysterious, tense, gripping storytelling",
+ "looks": {
+  "defne": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "ponytail",
+   "hair": "#1d1d1d",
+   "shoes": "#1d1d1d",
+   "shirt": "#2f7d6d",
+   "bow": "#c0392b"
+  },
+  "nine": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "curly",
+   "hair": "#e6e6e6",
+   "shoes": "#1d1d1d",
+   "shirt": "#8a5a3a"
+  },
+  "anne": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "long",
+   "hair": "#4a3428",
+   "shoes": "#1d1d1d",
+   "shirt": "#5a4a7a"
+  }
+ },
+ "lines": [
+  {
+   "text": "Ninemin tavan arasında kilitli bir sandık buldum. Üstünde benim adım yazıyordu. Ve bir tarih: yarın.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Ninem on yıl önce ölmüştü. Ben o zaman daha yedi yaşındaydım.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Sandığı salladım. İçinden metal bir ses geldi, sanki bir saat tıkırdıyordu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "defne": "think"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   },
+   "sfx": [
+    "19"
+   ]
+  },
+  {
+   "text": "Sandığı kaldırdım. Altında, tozun içinde küçük ayak izleri vardı. Bir çocuğun ayak izleri.",
+   "set": "home",
+   "cam": "floor",
+   "act": {
+    "defne": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Sandığın kilidinin etrafına küçük harflerle bir şey kazınmıştı: Sakın yalnız açma.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "think"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Anahtarı her yerde aradım. Çekmeceler, kitaplar, eski paltoların cepleri. Hiçbir yerde yoktu.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "defne": "angry"
+   },
+   "sfx": [
+    "28"
+   ]
+  },
+  {
+   "text": "Sonunda ninemin eski fotoğrafının arkasında, bantla yapıştırılmış küçük bir anahtar buldum.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "happy"
+   }
+  },
+  {
+   "text": "Fotoğrafta ninem tam bu tavan arasında, bu sandığın yanında oturuyordu. Ama kameraya değil, bana bakıyordu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "nine": "idle",
+    "defne": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Fotoğrafı çevirdim. Arkasında ninemin el yazısı vardı: Bunu bulduysan, zaman başladı demektir.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "think"
+   },
+   "fx": {
+    "dark": true
+   },
+   "sfx": [
+    "16"
+   ]
+  },
+  {
+   "text": "Anahtarı kilide soktum. Tam çevirecekken telefonum çaldı. Ekranda ninemin eski numarası yazıyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "shock"
+   },
+   "fx": {
+    "redFlash": true
+   },
+   "sfx": [
+    "32"
+   ]
+  },
+  {
+   "text": "Titreyen elimle açtım. Hattın ucunda sadece bir saat sesi vardı. Tik tak, tik tak.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Tekrar aradım. Bu numara kullanılmamaktadır, dedi otomatik ses. On yıldır kullanılmıyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "scared"
+   },
+   "fx": {
+    "dark": true
+   },
+   "sfx": [
+    "32"
+   ]
+  },
+  {
+   "text": "Tavan arasındaki ampul yanıp sönmeye başladı. Sandığın içindeki tıkırtı da hızlandı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "defne": "shock"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Sonra yaşlı, yorgun bir ses fısıldadı: Defne, sandığı yarından önce açma.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "nine": "talk",
+    "defne": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Telefon kapandı. Arama geçmişine baktım. Bugün kimse aramamıştı.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "shock"
+   }
+  },
+  {
+   "text": "Annemi çağırdım. Annem sandığı görünce yüzü bembeyaz oldu. Bunu ninen ölmeden bir gün önce yaptı, dedi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "anne": "scared",
+    "defne": "shock"
+   }
+  },
+  {
+   "text": "Annem sandığa dokunmadı bile. Sadece, ninen hiçbir zaman şaka yapmazdı, dedi ve ağlayarak odadan çıktı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "defne": "sad"
+   }
+  },
+  {
+   "text": "Ve bana, Defne on yedi yaşına girdiğinde verin, demişti. Yarın benim on yedinci doğum günümdü.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "anne": "sad",
+    "defne": "think"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Devamı bu akşam 19:00'da!",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "defne": "scared"
+   },
+   "fx": {
+    "abQuestion": true,
+    "dark": true
+   }
+  }
+ ]
+}

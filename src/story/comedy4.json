@@ -1,0 +1,168 @@
+{
+ "id": "comedy4",
+ "voice": "tr-TR-AhmetNeural",
+ "rate": "+6%",
+ "grade": "b6",
+ "looks": {
+  "murat": {
+   "style": "cartoon",
+   "skin": "#f7e3c8",
+   "hair": "#e0632a",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#f2a900",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#222"
+  },
+  "baba": {
+   "style": "cartoon",
+   "skin": "#f0d0ad",
+   "hair": "#7d7d7d",
+   "hairStyle": "bald",
+   "beard": "full",
+   "moustache": true,
+   "shirt": "#2e7d5b",
+   "pants": "#4a4a4a",
+   "shoes": "#5a3a22",
+   "eye": "#222"
+  }
+ },
+ "lines": [
+  {
+   "text": "Cebimde on iki lira ve bir düğmeyle, hayatımın en pahalı özrünü almaya koşuyordum.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "murat": "scared"
+   }
+  },
+  {
+   "text": "Önceki bölümde fişi çektim, babamın dondurmaları eridi.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "shy"
+   }
+  },
+  {
+   "text": "Bu sefer savaş yok. Özür dileyip yeni dondurma almaya karar verdim.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "think"
+   }
+  },
+  {
+   "text": "Kumbaramı kırmıştım. İçinden çıkan tek servet buydu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "sad"
+   }
+  },
+  {
+   "text": "Cebimdeki bütün bozuklukları saydım, kasiyer de saydı, ikimiz de üzüldük.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "murat": "sad"
+   }
+  },
+  {
+   "text": "Sonunda en küçük dondurmayı aldım. Kaşığı bile benden büyüktü.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "murat": "shy"
+   }
+  },
+  {
+   "text": "Markete koştum. Dondurma on beş liraydı. Kasiyer bana acıyarak baktı.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "murat": "shy"
+   }
+  },
+  {
+   "text": "Eve küçücük bir dondurmayla döndüm. Kapıda babam kollarını kavuşturmuş bekliyordu.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "murat": "scared",
+    "baba": "angry"
+   }
+  },
+  {
+   "text": "Baba, özür dilerim, dedim. Ev bana Hırsız Bir deyince sinirlendim.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "cry",
+    "baba": "angry"
+   }
+  },
+  {
+   "text": "Babam dondurmaya baktı, sonra bana baktı ve kahkahayı bastı.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "laugh",
+    "murat": "shock"
+   }
+  },
+  {
+   "text": "Oğlum, o ismi ben koydum, dedi. Seni kızdırmak için ayarlamıştım.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "happy",
+    "murat": "angry"
+   }
+  },
+  {
+   "text": "Fişi taktık. Akıllı ev açıldı ve yeni anons yaptı: Hoş geldin, Dondurma Kahramanı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "happy",
+    "baba": "happy"
+   },
+   "fx": {
+    "speakerGlow": true
+   }
+  },
+  {
+   "text": "Babam ilk kaşığı aldı, gözlerini kapattı ve hayatımın en güzel özrü bu, dedi.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "happy",
+    "murat": "shy"
+   }
+  },
+  {
+   "text": "Tek kutu dondurmayı ikiye böldük. Pamuk da robot süpürgenin üstünden bizi izliyordu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "happy",
+    "baba": "laugh"
+   }
+  },
+  {
+   "text": "Ve o günden beri evdeki tek hırsız, gece buzdolabına giden babam.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "shy",
+    "murat": "laugh"
+   },
+   "fx": {
+    "dark": true
+   }
+  }
+ ]
+}

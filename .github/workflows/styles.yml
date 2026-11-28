@@ -1,0 +1,22 @@
+name: styles
+on:
+  push:
+    paths: ['jobs/styles.txt']
+permissions:
+  contents: write
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+      - run: npm install --no-audit --no-fund && npx remotion browser ensure
+      - name: stills
+        run: |
+          mkdir -p out
+          for n in 1 2 3 4 5; do npx remotion still src/index.ts Story out/Stil_$n.jpg --props=public/style_$n.json --frame=20 --gl=swangle --image-format=jpeg; done
+          gh release create "styles-${{ github.run_id }}" out/Stil_*.jpg --title styles --notes styles --latest=false

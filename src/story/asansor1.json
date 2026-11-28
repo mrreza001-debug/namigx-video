@@ -1,0 +1,281 @@
+{
+ "id": "asansor1",
+ "grade": "b4",
+ "vs_instruct": "tense, low, suspenseful horror storytelling",
+ "looks": {
+  "deniz": {
+   "style": "cartoon",
+   "skin": "#f7e1c6",
+   "hair": "#1d1d1d",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#3d3d6b",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#3b2a1a"
+  },
+  "golge": {
+   "style": "cartoon",
+   "skin": "#f7e1c6",
+   "hair": "#1d1d1d",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#151515",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#3b2a1a"
+  }
+ },
+ "lines": [
+  {
+   "text": "Oturduğum binada on üçüncü kat yok. Ama dün gece asansör on üçüncü katta durdu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "deniz": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Düğmelerde on ikiden sonra direkt on dört yazıyordu. Ama ekranda kırmızı harflerle on üç yanıyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "deniz": "scared"
+   },
+   "fx": {
+    "dark": true,
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Kapı yavaşça açıldı. Karşımda bizim kattakinin aynısı bir koridor vardı. Ama bütün kapılar siyahtı.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "deniz": "scared"
+   },
+   "fx": {
+    "night": true
+   }
+  },
+  {
+   "text": "Asansörün aynasında kendime baktım. Arkamda, benim gibi giyinmiş biri duruyordu. Döndüm. Kimse yoktu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "deniz": "scared"
+   },
+   "fx": {
+    "dark": true,
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Koridorun sonundaki kapının üstünde benim daire numaram yazıyordu. Ve içeriden televizyon sesi geliyordu.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "deniz": "shock"
+   },
+   "fx": {
+    "night": true
+   }
+  },
+  {
+   "text": "Koridorun duvarlarında aile fotoğrafları vardı. Hepsinde ben vardım. Ama hiçbirini hatırlamıyordum.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "deniz": "scared"
+   },
+   "fx": {
+    "night": true
+   }
+  },
+  {
+   "text": "Asansör düğmesine bastım, bastım, bastım. Kapılar kapanmıyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "deniz": "cry"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "O sırada siyah kapı kendiliğinden aralandı. İçeride, benim koltuğumda biri oturuyordu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "golge": "idle",
+    "deniz": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Benim tişörtüm vardı üstünde. Benim terliklerim. Ve benim gibi, telefonuna bakıp gülüyordu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "golge": "laugh",
+    "deniz": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Masanın üstünde benim kahve fincanım vardı, hâlâ dumanı tütüyordu. Ve fincanın yanında benim telefonum.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "deniz": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Yavaşça bana döndü. Yüzü bembeyazdı, gözleri kapkara ve ağzı kulaklarına kadar açıldı.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "golge": "scary",
+    "deniz": "scared"
+   },
+   "fx": {
+    "dark": true,
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Geç kaldın, dedi. Yerini çoktan aldım.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "golge": "scary"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Gülerken dişleri bir bir uzadı, kanlı ve sivri. Bir adım attı. Sonra bir adım daha.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "golge": "scary",
+    "deniz": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Kaçmak istedim ama ayaklarım yere yapışmıştı. Asansörün ışığı titredi ve söndü.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "deniz": "scared"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Tam o an asansörün kapıları kapandı ve asansör aşağı düşer gibi indi.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "deniz": "shock"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Merdivenlerden kaçmayı düşündüm ama merdiven kapısında da kırmızı bir on üç yazıyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "deniz": "cry"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Duvardaki fotoğraflardan biri yere düştü. Camı kırıldı. Fotoğraftaki ben, artık gülümsemiyordu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "deniz": "scared"
+   },
+   "fx": {
+    "dark": true,
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Kapılar zemin katta açıldı. Nefes nefese eve koştum. Dairem normaldi, kapı kilitliydi.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "deniz": "scared"
+   },
+   "fx": {
+    "night": true
+   }
+  },
+  {
+   "text": "İçeri girdim. Televizyon açıktı. Koltuk hâlâ sıcaktı. Ve telefonuma bir bildirim geldi.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "deniz": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Kendi numaramdan bir mesaj: Bu gece on üçüncü kattaki sensin.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "deniz": "shock"
+   },
+   "fx": {
+    "dark": true,
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Part 2 gelsin mi? İstiyorsan yorumlara Part 2 yaz.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "deniz": "think"
+   },
+   "fx": {
+    "abQuestion": true,
+    "dark": true
+   }
+  }
+ ],
+ "voice_engine": "voicestudio",
+ "vs_voice": "narrator",
+ "vs_seed": 23
+}

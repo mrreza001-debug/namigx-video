@@ -1,0 +1,49 @@
+name: voicetest
+on:
+  push:
+    paths: ['jobs/voicetest.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KEY: ci-local-only-key-not-secret-9f3b2c71a8e4d6
+    steps:
+      - uses: actions/checkout@v4
+      - name: free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - name: start VoiceStudio (CPU docker)
+        run: |
+          docker pull -q ghcr.io/debpalash/voicestudio:stable
+          docker run -d --name vs -p 127.0.0.1:3900:3900 -e OMNIVOICE_API_KEY=$KEY -e OMNIVOICE_ANALYTICS_DISABLED=1 \
+            -e OMNIVOICE_DATA_DIR=/app/omnivoice_data -v vsdata:/app/omnivoice_data ghcr.io/debpalash/voicestudio:stable
+          for i in $(seq 1 90); do curl -sf http://127.0.0.1:3900/health && break; sleep 5; done; echo
+      - name: install apache-2.0 engines (VoxCPM2, MOSS-TTS-Nano)
+        run: |
+          P="python3 -m pip install -q --break-system-packages"
+          docker exec -u root vs sh -c "$P 'voxcpm>=2.0.3' || python3 -m pip install -q 'voxcpm>=2.0.3'" 2>&1 | tail -3
+          docker exec -u root vs sh -c "$P git+https://github.com/OpenMOSS/MOSS-TTS-Nano || python3 -m pip install -q git+https://github.com/OpenMOSS/MOSS-TTS-Nano" 2>&1 | tail -3
+          docker restart vs; for i in $(seq 1 90); do curl -sf http://127.0.0.1:3900/health >/dev/null && break; sleep 5; done
+          mkdir -p out; curl -s -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/engines > out/engines.json; python3 -c "
+          import json;d=json.load(open('out/engines.json'));rows=d.get('tts',d) if isinstance(d,dict) else d
+          print(json.dumps(rows)[:3000])"
+      - name: English voice designs
+        run: |
+          curl -s -o out/Kiz_1.wav -w "Kiz_1 %{http_code}\n" -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/generate -F "text=Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat." -F language=en -F engine=voxcpm2 -F "instruct=Young American woman, warm bright friendly voice, clear storyteller, studio microphone" -F seed=90 -F effect_preset=raw --max-time 1500
+          curl -s -o out/Kiz_2.wav -w "Kiz_2 %{http_code}\n" -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/generate -F "text=Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat." -F language=en -F engine=voxcpm2 -F "instruct=American woman in her thirties, calm soft documentary narrator, clean and clear" -F seed=91 -F effect_preset=raw --max-time 1500
+          curl -s -o out/Kiz_3.wav -w "Kiz_3 %{http_code}\n" -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/generate -F "text=Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat." -F language=en -F engine=voxcpm2 -F "instruct=Energetic young British woman, lively expressive voice, crisp articulation" -F seed=92 -F effect_preset=raw --max-time 1500
+          curl -s -o out/Erkek_1.wav -w "Erkek_1 %{http_code}\n" -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/generate -F "text=Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat." -F language=en -F engine=voxcpm2 -F "instruct=Young American man, energetic clear YouTube narrator, bright tone" -F seed=93 -F effect_preset=raw --max-time 1500
+          curl -s -o out/Erkek_2.wav -w "Erkek_2 %{http_code}\n" -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/generate -F "text=Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat." -F language=en -F engine=voxcpm2 -F "instruct=American man, deep calm documentary narrator voice, clean studio quality" -F seed=94 -F effect_preset=raw --max-time 1500
+          curl -s -o out/Erkek_3.wav -w "Erkek_3 %{http_code}\n" -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/generate -F "text=Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat." -F language=en -F engine=voxcpm2 -F "instruct=British man, warm articulate storyteller voice, crisp and clear" -F seed=95 -F effect_preset=raw --max-time 1500
+      - name: logs
+        if: always()
+        run: docker logs vs 2>&1 | tail -80
+      - name: publish
+        if: always()
+        run: |
+          for f in out/*.wav; do ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | sed "s|^|$f |"; done || true
+          gh release create "voicetest-${{ github.run_id }}" out/* --title voicetest --notes "VoiceStudio CPU test" --latest=false

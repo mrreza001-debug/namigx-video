@@ -1,0 +1,157 @@
+{
+ "id": "gerilim3",
+ "tag": "[tense, whispering horror storytelling voice]",
+ "looks": {
+  "murat": {
+   "style": "cartoon",
+   "skin": "#f2dcc4",
+   "hair": "#1f1f2e",
+   "hairStyle": "curly",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#3d5a80",
+   "pants": "#1f2233",
+   "shoes": "#111",
+   "eye": "#222"
+  },
+  "b": {
+   "style": "cartoon",
+   "skin": "#ecd2b4",
+   "hair": "#222222",
+   "hairStyle": "short",
+   "beard": "stubble",
+   "moustache": true,
+   "shirt": "#1d2a44",
+   "pants": "#141c2e",
+   "shoes": "#0c0c0c",
+   "eye": "#222"
+  }
+ },
+ "lines": [
+  {
+   "text": "Polisi aradım. Telefonu açan ses, benim kendi sesimdi.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Kapatıp tekrar aradım. Bu sefer gerçek bir memur açtı ve on dakikaya oradayız dedi.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "talk"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Saat üçü otuz bir geçiyordu ve salondaki saat yüksek sesle tıkırdıyordu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "scared"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Kapı çaldı. Dürbünden baktım, bu sefer gerçekten polisti.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "b": "idle"
+   },
+   "fx": {
+    "night": true
+   }
+  },
+  {
+   "text": "Memur içeri girdi, odaları tek tek kontrol etti ve hiçbir şey bulamadı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "b": "walkIn",
+    "murat": "idle"
+   }
+  },
+  {
+   "text": "Ama mutfak masasında iki fincan çay duruyordu. Ben tek başıma yaşıyordum.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "murat": "scared",
+    "b": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Gidecekken durdu, duvardaki önceki kiracının fotoğrafına baktı ve yüzü bembeyaz oldu.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "b": "shock",
+    "murat": "scared"
+   }
+  },
+  {
+   "text": "Bu adam on yıl önce kayboldu, dedi. Kaybolduğu gece saat de üçü otuz üç geçiyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "b": "talk",
+    "murat": "scared"
+   }
+  },
+  {
+   "text": "Tam o an ışıklar söndü. Karanlıkta memur bana döndü ve gülümsedi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "b": "scary",
+    "murat": "scared"
+   },
+   "fx": {
+    "dark": true,
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Ağzında sayamayacağım kadar çok diş vardı ve benim sesimle konuştu: Geç kaldın.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "b": "scary"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Ne yapmalıyım? A, fotoğrafı yakmak. B, kapıdan kaçmak. Yorumlara yaz.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "think"
+   },
+   "fx": {
+    "abQuestion": true,
+    "dark": true
+   },
+   "ab": {
+    "a": "Fotoğrafı yak",
+    "b": "Kapıdan kaç"
+   }
+  }
+ ],
+ "audio_url": "https://elevenlabsusercontent.com/database/workspace/c1471df4e3b54cce8c01a180cc159bbf/content_generation/IuGdFRv9XIHqxZ57qkuO/NqClH8WHejhdGNklxjvj/content.mp3?Expires=1795820400&KeyName=assets-cdn-key-1&Signature=Z4ebuDaPdZW4T9MXRwIXuROjohs="
+}

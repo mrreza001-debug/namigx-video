@@ -1,0 +1,289 @@
+{
+ "id": "aile02",
+ "voice_engine": "voicestudio",
+ "vs_voice": "ses1",
+ "grade": "b2",
+ "vs_instruct": "emotional, warm family drama storytelling",
+ "looks": {
+  "ece": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hair": "#1d1d1d",
+   "hairStyle": "ponytail",
+   "shirt": "#2b2b2b",
+   "bow": "#e0336b",
+   "shoes": "#1d1d1d"
+  },
+  "baba": {
+   "style": "stickman",
+   "hair": "#3a2a1a",
+   "hairStyle": "short",
+   "shirt": "#4a78c2",
+   "jacket": true,
+   "moustache": true,
+   "shoes": "#1d1d1d"
+  },
+  "anne": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hair": "#4a3428",
+   "hairStyle": "long",
+   "shirt": "#b0476a",
+   "shoes": "#1d1d1d"
+  },
+  "dede": {
+   "style": "stickman",
+   "hair": "#e8e8e8",
+   "hairStyle": "bald",
+   "shirt": "#6b5a4a",
+   "jacket": true,
+   "moustache": true,
+   "shoes": "#1d1d1d"
+  },
+  "nine": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hair": "#d6d6d6",
+   "hairStyle": "curly",
+   "shirt": "#7b5ea7",
+   "shoes": "#1d1d1d"
+  }
+ },
+ "lines": [
+  {
+   "text": "Televizyonu kapatmaya çalıştım. Kumandanın pilini çıkardım. Fişi çektim. Ama film devam ediyordu.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "ece": "scared"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Önceki bölümde, gece yarısı televizyon kendiliğinden açılmış ve bana yaşlı halimi göstermişti.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "ece": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Ekrandaki sahne değişti. Bir mutfak gördüm. Bizim mutfağımız. Saat sabahın dördü buçuğuydu.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "ece": "think"
+   },
+   "fx": {
+    "dark": true
+   },
+   "sfx": [
+    "19"
+   ]
+  },
+  {
+   "text": "Annem tencereyi ocağa koydu, sonra bir an durup ellerine baktı. Elleri çatlamış, kızarmıştı.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "anne": "sad"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Annem uyanmıştı. Gözlerini ovuşturuyordu. Bir an duvara yaslandı, sanki düşecekmiş gibi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "anne": "sad"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Sonra derin bir nefes aldı ve gülümsedi. Ece'nin yumurtası, dedi kendi kendine. Tuzunu unutmayayım.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "anne": "happy"
+   }
+  },
+  {
+   "text": "Her sabah tuzu yok dediğim yumurtaya, her sabah tuz koyuyormuş. Ben tadına bile bakmadan itiyormuşum.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "ece": "shock"
+   }
+  },
+  {
+   "text": "Sahne yine değişti. Babamın iş yerini gördüm. Dev bir fabrika. Gürültü, toz, sıcaklık.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "baba": "sad"
+   }
+  },
+  {
+   "text": "Babam omzunda ağır çuvallar taşıyordu. Öğle yemeğinde bir köşeye oturdu ve sadece bir parça ekmek yedi.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "baba": "sad"
+   }
+  },
+  {
+   "text": "Yanındaki adam sordu: Neden doğru düzgün yemiyorsun? Babam cevap verdi: Kızım okusun diye para biriktiriyorum.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "baba": "talk"
+   }
+  },
+  {
+   "text": "Ustası babama bağırıyordu. Babam başını eğdi, özür diledi ve tekrar işine döndü. Hiç sesini çıkarmadı.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "baba": "sad"
+   }
+  },
+  {
+   "text": "Elimdeki sigara yere düştü. Boğazımda bir şey düğümlendi.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "ece": "cry"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Akşam eve gelmeden önce kapının önünde bir dakika durdu. Yüzünü sildi, gülümsemeyi denedi ve içeri girdi.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "baba": "happy"
+   }
+  },
+  {
+   "text": "Ve ben o akşam, o gülümseyen babama bakmadan odama gitmiştim. Kulaklarımda müzik vardı.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "ece": "sad"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Film bitti. Ekranda tek bir cümle yazıyordu: Daha yirmi bölüm var. Her bölümde biraz daha göreceksin.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "ece": "shock"
+   },
+   "fx": {
+    "dark": true,
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Odama koştum, yorganı başıma çektim. Bu bir rüyaydı, kesin bir rüyaydı, dedim kendime.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "ece": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Ama sabaha kadar uyuyamadım. Saat dört buçukta mutfaktan bir ses geldi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "ece": "think"
+   },
+   "fx": {
+    "dark": true
+   },
+   "sfx": [
+    "28"
+   ]
+  },
+  {
+   "text": "Kapıyı araladım. Annem oradaydı. Tıpkı filmdeki gibi duvara yaslanmış, gözlerini ovuşturuyordu.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "anne": "sad",
+    "ece": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "O sabah ilk kez kahvaltıya erken indim. Yumurtadan bir lokma aldım. Tuzu yerindeydi. Ama yine de bir şey diyemedim.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "ece": "sad",
+    "anne": "shock"
+   }
+  },
+  {
+   "text": "Dedem mutfağa girdi, beni görünce şaşırdı. Bu saatte burada ne arıyorsun kızım, dedi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "dede": "shock",
+    "ece": "shy"
+   }
+  },
+  {
+   "text": "Cebindeki sigara paketine baktım. Bir an onu geri koymak istedim. Ama elim gitmedi.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "ece": "think"
+   }
+  },
+  {
+   "text": "Annem bana şaşkınlıkla baktı. Ben de başımı önüme eğdim ve okula gittim. Ama içimde bir şey değişmeye başlamıştı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "anne": "happy",
+    "ece": "shy"
+   }
+  },
+  {
+   "text": "Devamı yarın 11:30'da!",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ece": "think"
+   },
+   "fx": {
+    "abQuestion": true
+   }
+  }
+ ]
+}

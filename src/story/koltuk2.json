@@ -1,0 +1,224 @@
+{
+ "id": "koltuk2",
+ "voice_engine": "voicestudio",
+ "vs_voice": "ses1",
+ "grade": "b2",
+ "vs_instruct": "gentle, warm, emotional, hopeful storytelling",
+ "looks": {
+  "ayse": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "ponytail",
+   "hair": "#1d1d1d",
+   "shoes": "#1d1d1d",
+   "shirt": "#4a78c2",
+   "bow": "#f2a900"
+  },
+  "yasli": {
+   "style": "stickman",
+   "hairStyle": "bald",
+   "hair": "#e6e6e6",
+   "shoes": "#1d1d1d",
+   "shirt": "#6b5a4a",
+   "moustache": true,
+   "jacket": true
+  },
+  "sofor": {
+   "style": "stickman",
+   "hairStyle": "short",
+   "hair": "#2a1d14",
+   "shoes": "#1d1d1d",
+   "shirt": "#2b2b2b"
+  }
+ },
+ "lines": [
+  {
+   "text": "Ertesi sabah otobüse bindiğimde o koltuk yine boştu. Ama bu sefer üstünde bir simit ve küçük bir not vardı.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "ayse": "shock"
+   }
+  },
+  {
+   "text": "Önceki bölümde, yaşlı adamın elli yıldır eşine yer tuttuğunu öğrenmiştim.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ayse": "sad"
+   }
+  },
+  {
+   "text": "Notta titrek bir yazıyla şöyle yazıyordu: Ayşe, bugün sen otur. O da bunu isterdi.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "ayse": "cry"
+   },
+   "sfx": [
+    "16"
+   ]
+  },
+  {
+   "text": "Adam karşımda ayakta duruyordu. Gülümsedi ve başıyla koltuğu gösterdi.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "yasli": "happy",
+    "ayse": "cry"
+   }
+  },
+  {
+   "text": "Arkadan genç bir çocuk fısıldadı: Bu koltuk elli yıldır boştu, dedemden duydum.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ayse": "shock"
+   }
+  },
+  {
+   "text": "Oturdum. Simidin susamları avucuma döküldü. Elli yıl sonra o koltukta yine bir Ayşe oturuyordu.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "ayse": "happy",
+    "yasli": "happy"
+   }
+  },
+  {
+   "text": "Şoför aynadan bize baktı. Gözleri dolmuştu. Otobüsün radyosunu açtı, eski bir şarkı çalıyordu.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "sofor": "cry",
+    "ayse": "happy"
+   },
+   "sfx": [
+    "32"
+   ]
+  },
+  {
+   "text": "Adam bana eşinin hikâyelerini anlattı. Nasıl tanıştıklarını, nasıl kızlarını kaybettiklerini.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "talk",
+    "ayse": "sad"
+   }
+  },
+  {
+   "text": "Bir kızımız olsaydı tam senin yaşında olurdu, dedi. Ve sesi titredi.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "cry",
+    "ayse": "cry"
+   }
+  },
+  {
+   "text": "O günden sonra her sabah aynı otobüse bindim. Bazen ben simit aldım, bazen o.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ayse": "happy",
+    "yasli": "happy"
+   },
+   "sfx": [
+    "19"
+   ]
+  },
+  {
+   "text": "Bazen otobüsteki diğer yolcular da hikâyesini dinlemek için yanımıza gelirdi.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "yasli": "happy",
+    "ayse": "happy"
+   }
+  },
+  {
+   "text": "Bir sabah bütün otobüs, onun doğum gününde ona sürpriz yaptı. Şoför bile korna çaldı.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "yasli": "cry",
+    "ayse": "laugh",
+    "sofor": "happy"
+   },
+   "sfx": [
+    "08"
+   ]
+  },
+  {
+   "text": "Sınavlarıma onunla çalıştım. Bana matematik öğretti. Elli yıl muhasebecilik yapmış.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "laugh",
+    "ayse": "laugh"
+   },
+   "sfx": [
+    "08"
+   ]
+  },
+  {
+   "text": "Bir sabah otobüse binmedi. Kalbim duracak gibi oldu. Ertesi gün de binmedi.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ayse": "scared"
+   }
+  },
+  {
+   "text": "Adresini buldum, kapısını çaldım. Kapıyı açtı, terlikleriyle. Gripmişim kızım, dedi, gülerek.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "yasli": "laugh",
+    "ayse": "cry"
+   }
+  },
+  {
+   "text": "İçeri girdim. Duvarlarda eşinin fotoğrafları vardı. Ve hepsinin yanına yeni bir fotoğraf eklenmişti.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "ayse": "shock",
+    "yasli": "happy"
+   },
+   "sfx": [
+    "21"
+   ]
+  },
+  {
+   "text": "Fotoğrafın yanında bir de otobüs bileti asılıydı. Benim ilk günümün bileti. Saklamış.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "ayse": "cry"
+   }
+  },
+  {
+   "text": "Otobüste ikimizin gizlice çekilmiş fotoğrafı. Altında şöyle yazıyordu: Ailemin yeni üyesi, Ayşe.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "yasli": "happy",
+    "ayse": "cry"
+   }
+  },
+  {
+   "text": "O gün anladım ki bazı koltuklar boş kalmak için değil, doğru kişiyi beklemek için ayrılır.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ayse": "happy",
+    "yasli": "happy"
+   },
+   "sfx": [
+    "08"
+   ]
+  }
+ ]
+}

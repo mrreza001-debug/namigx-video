@@ -1,0 +1,37 @@
+{
+ "narrator": {
+  "file": "voices/narrator_clear.wav",
+  "text": "Gece ikide telefonuma bir fotoğraf geldi. Fotoğrafta ben vardım, yatağımda uyurken. Gönderen numara, benim kendi numaramdı.",
+  "made_with": "VoiceStudio VoxCPM2 voice design (Apache-2.0), raw preset: Turkish male narrator in his twenties, clean professional voice-over, bright tone, crisp consonants (2026-11-28 23:10, replaced the muffled one)"
+ },
+ "narrator2": {
+  "file": "voices/narrator2.wav",
+  "text": "Gece ikide telefonuma bir fotoğraf geldi. Fotoğrafta ben vardım, yatağımda uyurken. Gönderen numara, benim kendi numaramdı.",
+  "made_with": "VoiceStudio VoxCPM2 voice design (Apache-2.0), synthetic voice: Turkish man in his thirties, deep warm storytelling"
+ },
+ "narrator_old": {
+  "file": "voices/narrator.wav",
+  "text": "Gece ikide telefonuma bir fotoğraf geldi. Fotoğrafta ben vardım, yatağımda uyurken. Gönderen numara, benim kendi numaramdı.",
+  "made_with": "VoiceStudio VoxCPM2 voice design (Apache-2.0), synthetic voice: young adult Turkish male storyteller, warm, natural"
+ },
+ "ses1": {
+  "file": "voices/ses1.wav",
+  "text": "Gece ikide telefonuma bir fotoğraf geldi. Fotoğrafta ben vardım, yatağımda uyurken. Gönderen numara, benim kendi numaramdı.",
+  "made_with": "VoiceStudio VoxCPM2 voice design, candidate 1"
+ },
+ "ses2": {
+  "file": "voices/ses2.wav",
+  "text": "Gece ikide telefonuma bir fotoğraf geldi. Fotoğrafta ben vardım, yatağımda uyurken. Gönderen numara, benim kendi numaramdı.",
+  "made_with": "VoiceStudio VoxCPM2 voice design, candidate 2"
+ },
+ "ses3": {
+  "file": "voices/ses3.wav",
+  "text": "Gece ikide telefonuma bir fotoğraf geldi. Fotoğrafta ben vardım, yatağımda uyurken. Gönderen numara, benim kendi numaramdı.",
+  "made_with": "VoiceStudio VoxCPM2 voice design, candidate 3"
+ },
+ "ses4": {
+  "file": "voices/ses4.wav",
+  "text": "Gece ikide telefonuma bir fotoğraf geldi. Fotoğrafta ben vardım, yatağımda uyurken. Gönderen numara, benim kendi numaramdı.",
+  "made_with": "VoiceStudio VoxCPM2 voice design, candidate 4"
+ }
+}

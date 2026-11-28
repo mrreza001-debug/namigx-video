@@ -1,0 +1,211 @@
+{
+ "id": "koltuk1",
+ "voice_engine": "voicestudio",
+ "vs_voice": "ses1",
+ "grade": "b2",
+ "vs_instruct": "gentle, warm, emotional, heartfelt storytelling",
+ "looks": {
+  "ayse": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "ponytail",
+   "hair": "#1d1d1d",
+   "shoes": "#1d1d1d",
+   "shirt": "#4a78c2",
+   "bow": "#f2a900"
+  },
+  "yasli": {
+   "style": "stickman",
+   "hairStyle": "bald",
+   "hair": "#e6e6e6",
+   "shoes": "#1d1d1d",
+   "shirt": "#6b5a4a",
+   "moustache": true,
+   "jacket": true
+  },
+  "sofor": {
+   "style": "stickman",
+   "hairStyle": "short",
+   "hair": "#2a1d14",
+   "shoes": "#1d1d1d",
+   "shirt": "#2b2b2b"
+  }
+ },
+ "lines": [
+  {
+   "text": "Her sabah aynı otobüste, yaşlı bir adam yanındaki boş koltuğa kimseyi oturtmuyordu. Bir gün nedenini öğrendim.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "sad",
+    "ayse": "think"
+   }
+  },
+  {
+   "text": "Otobüs her sabah tıklım tıklım doluydu. İnsanlar ayakta sallanıyordu ama o koltuk hep boştu.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "yasli": "idle",
+    "ayse": "idle"
+   }
+  },
+  {
+   "text": "Biri oturmaya kalksa adam elini nazikçe koltuğa koyar ve gülümseyerek, burası dolu, derdi.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "happy",
+    "ayse": "shock"
+   }
+  },
+  {
+   "text": "İnsanlar söylenirdi. Bencil ihtiyar, derlerdi. Ben de içimden öyle düşünüyordum.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "yasli": "sad",
+    "ayse": "angry"
+   }
+  },
+  {
+   "text": "Bazen o boş koltuğa doğru bir şeyler fısıldardı. Ben de onun kendi kendine konuştuğunu sanırdım.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "talk",
+    "ayse": "think"
+   }
+  },
+  {
+   "text": "Şoför de hiç karışmazdı. Hatta bazen kalabalıkta insanları o koltuktan nazikçe uzaklaştırırdı.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "sofor": "idle",
+    "ayse": "think"
+   }
+  },
+  {
+   "text": "Bir sabah sınavım vardı, çantam ağırdı, bacaklarım titriyordu. O koltuğa oturmaya karar verdim.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "ayse": "angry"
+   }
+  },
+  {
+   "text": "Adam elini koydu. Burası dolu kızım, dedi. Ben de sinirlendim: Kim oturuyor burada?",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "sad",
+    "ayse": "angry"
+   }
+  },
+  {
+   "text": "Adam cebinden eski, sararmış bir otobüs bileti çıkardı. Elli yıl önceki bir tarih vardı üstünde.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "cry",
+    "ayse": "shock"
+   },
+   "sfx": [
+    "16"
+   ]
+  },
+  {
+   "text": "Eşimle bu hatta tanıştık, dedi. O bu koltukta oturuyordu, ben de ayakta, yanında.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "yasli": "cry",
+    "ayse": "sad"
+   }
+  },
+  {
+   "text": "Elli yıl boyunca her sabah birlikte bindik. Geçen kış onu kaybettim.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "cry",
+    "ayse": "cry"
+   }
+  },
+  {
+   "text": "Her sabah ona simit alırdım, susamlı olanından. Şimdi hâlâ iki simit alıyorum. Birini kuşlara veriyorum.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "happy",
+    "ayse": "cry"
+   }
+  },
+  {
+   "text": "Bazen ona dert anlatırım, dedi. Sınav nasıl geçti, hava nasıl, torunlar ne yaptı. O da hep dinler.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "talk",
+    "ayse": "cry"
+   }
+  },
+  {
+   "text": "Otobüsteki herkes susmuştu. Az önce ona bencil diyen kadın gözlerini siliyordu.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ayse": "sad",
+    "yasli": "sad"
+   }
+  },
+  {
+   "text": "Arkadan genç bir çocuk ayağa kalktı ve kendi koltuğunu bana verdi. Ama ben oturamadım.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ayse": "sad"
+   }
+  },
+  {
+   "text": "Adamın yanında, o boş koltuğun yanında ayakta durmak istedim. Tıpkı onun elli yıl önce yaptığı gibi.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "ayse": "cry",
+    "yasli": "happy"
+   }
+  },
+  {
+   "text": "O gün sınavımı unuttum. Durağımı kaçırdım ve son durağa kadar onun yanında ayakta durdum.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "ayse": "sad",
+    "yasli": "idle"
+   }
+  },
+  {
+   "text": "İnerken bana döndü: Adın ne kızım? Ayşe, dedim. Gözleri doldu. Eşimin adı da Ayşe'ydi, dedi.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "yasli": "cry",
+    "ayse": "shock"
+   }
+  },
+  {
+   "text": "Devamı bu akşam 19:30'da!",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ayse": "think"
+   },
+   "fx": {
+    "abQuestion": true
+   }
+  }
+ ]
+}

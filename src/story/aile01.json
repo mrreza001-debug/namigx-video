@@ -1,0 +1,301 @@
+{
+ "id": "aile01",
+ "voice_engine": "voicestudio",
+ "vs_voice": "ses1",
+ "grade": "b2",
+ "vs_instruct": "emotional, warm family drama storytelling, slightly ironic about the lazy teenage girl",
+ "looks": {
+  "ece": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hair": "#1d1d1d",
+   "hairStyle": "ponytail",
+   "shirt": "#2b2b2b",
+   "bow": "#e0336b",
+   "shoes": "#1d1d1d"
+  },
+  "baba": {
+   "style": "stickman",
+   "hair": "#3a2a1a",
+   "hairStyle": "short",
+   "shirt": "#4a78c2",
+   "jacket": true,
+   "moustache": true,
+   "shoes": "#1d1d1d"
+  },
+  "anne": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hair": "#4a3428",
+   "hairStyle": "long",
+   "shirt": "#b0476a",
+   "shoes": "#1d1d1d"
+  },
+  "dede": {
+   "style": "stickman",
+   "hair": "#e8e8e8",
+   "hairStyle": "bald",
+   "shirt": "#6b5a4a",
+   "jacket": true,
+   "moustache": true,
+   "shoes": "#1d1d1d"
+  },
+  "nine": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hair": "#d6d6d6",
+   "hairStyle": "curly",
+   "shirt": "#7b5ea7",
+   "shoes": "#1d1d1d"
+  }
+ },
+ "lines": [
+  {
+   "text": "Televizyon gece yarısı kendiliğinden açıldı. Ve ekranda ben vardım. Ama altmış yaş daha yaşlı halimle.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "ece": "shock"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Ama size her şeyi en baştan anlatayım. Benim adım Ece, on altı yaşındayım. Ve itiraf edeyim, çok kötü bir kızdım.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "ece": "shy"
+   }
+  },
+  {
+   "text": "Annem her sabah saat beşte kalkar, bana kahvaltı hazırlardı. Yumurta, peynir, sıcak çay.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "anne": "idle"
+   },
+   "fx": {
+    "dark": true
+   },
+   "sfx": [
+    "19"
+   ]
+  },
+  {
+   "text": "Annem bazen masaya not bırakırdı: Kızım, yemeğini ye, akşam görüşürüz. Notu okumadan çöpe atardım.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "ece": "idle"
+   },
+   "sfx": [
+    "16"
+   ]
+  },
+  {
+   "text": "Ben masaya oturur, bir lokma alır, tabağı iterdim. Bunun tuzu yok anne, derdim. Ve yemeden çıkardım.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "ece": "angry",
+    "anne": "sad"
+   }
+  },
+  {
+   "text": "Annem hiçbir şey demezdi. Sadece gülümser, tabağımı toplar, işe giderdi.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "anne": "sad"
+   }
+  },
+  {
+   "text": "Babam da öyleydi. Sabah erkenden çıkar, akşam dokuzda gelir, yemeğini yer, tek kelime etmeden yatardı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "idle",
+    "anne": "idle"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "İkisi de bir oyun karakteri gibiydi. Kalk, çalış, ye, uyu. Ben onlara hiç sormadım, yorgun musunuz diye.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "sad",
+    "anne": "sad",
+    "ece": "idle"
+   }
+  },
+  {
+   "text": "Bir gün babam akşam yemeğinde uyuyakaldı. Kaşık elindeydi. Ben de gülüp telefonuma video çektim.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "sad",
+    "ece": "laugh"
+   },
+   "sfx": [
+    "21"
+   ]
+  },
+  {
+   "text": "Annem videoyu görünce hiçbir şey demedi. Sadece babamın başını yavaşça yastığa koydu.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "anne": "sad",
+    "baba": "idle"
+   }
+  },
+  {
+   "text": "Okulda derslere girmezdim. Arka sırada telefonla oynar, önümdeki kızın saçını çekerdim.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "ece": "laugh"
+   },
+   "sfx": [
+    "02"
+   ]
+  },
+  {
+   "text": "Öğretmenler her gün beni azarlardı. Ece, yine mi sen? Ben de omzumu silker, gülerdim.",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "ece": "laugh"
+   }
+  },
+  {
+   "text": "Dedem her sabah koyunları otlatmaya giderdi. Akşamları da kahvede arkadaşlarıyla tavla oynardı.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "dede": "happy"
+   }
+  },
+  {
+   "text": "Müdür bir gün velimi çağırdı. Annem işten izin alıp geldi. Ben koridorda kulaklıkla müzik dinliyordum.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "anne": "sad",
+    "ece": "idle"
+   }
+  },
+  {
+   "text": "Ninem ise mahalledeki dört beş nineyle oturup çay içer, bütün dünyanın dedikodusunu yapardı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "nine": "laugh"
+   }
+  },
+  {
+   "text": "Ve ben eve gelince dedemin ceketinin cebinden sigarasını gizlice alırdım. Kimse görmeden, balkonda içerdim.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "ece": "shy"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Dedem bazen cebindeki sigaraların azaldığını fark ederdi. Ama hep ninemden şüphelenirdi. Ninem de kızardı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "dede": "angry",
+    "nine": "angry"
+   },
+   "sfx": [
+    "47"
+   ]
+  },
+  {
+   "text": "O gece de öyle yaptım. Herkes uyuyordu. Balkondan içeri girdim ve salonda bir ses duydum.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "ece": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Televizyon kendiliğinden açılmıştı. Ekranda eski bir film başlıyordu. Filmin adı şuydu: Ece'nin Hayatı.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "ece": "shock"
+   },
+   "fx": {
+    "dark": true,
+    "redFlash": true
+   },
+   "sfx": [
+    "32"
+   ]
+  },
+  {
+   "text": "Kumandaya bastım, kapanmadı. Kanalı değiştirdim, yine aynı film. Ses kendiliğinden yükseldi.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "ece": "scared"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "İlk sahnede yaşlı bir kadın, boş bir evde, tek başına oturuyordu. Masada iki tabak vardı, ama kimse gelmiyordu.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "ece": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Kadın kameraya döndü. Yüzü benim yüzümdü. Ve fısıldadı: Keşke onlara bir kere teşekkür etseydin.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "ece": "cry"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Devamı bu akşam 18:30'da!",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "ece": "scared"
+   },
+   "fx": {
+    "abQuestion": true,
+    "dark": true
+   }
+  }
+ ]
+}

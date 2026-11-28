@@ -1,0 +1,252 @@
+{
+ "id": "sandik_k2",
+ "voice_engine": "voicestudio",
+ "vs_voice": "ses1",
+ "grade": "b4",
+ "vs_instruct": "mysterious, tense, gripping storytelling",
+ "looks": {
+  "defne": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "ponytail",
+   "hair": "#1d1d1d",
+   "shoes": "#1d1d1d",
+   "shirt": "#2f7d6d",
+   "bow": "#c0392b"
+  },
+  "nine": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "curly",
+   "hair": "#e6e6e6",
+   "shoes": "#1d1d1d",
+   "shirt": "#8a5a3a"
+  },
+  "anne": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "long",
+   "hair": "#4a3428",
+   "shoes": "#1d1d1d",
+   "shirt": "#5a4a7a"
+  }
+ },
+ "lines": [
+  {
+   "text": "Gece yarısı saat on ikiyi vurduğu an, sandığın kilidi kendiliğinden açıldı.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "shock"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   },
+   "sfx": [
+    "28"
+   ]
+  },
+  {
+   "text": "Önceki bölümde, ölen ninemin sandığında benim adım ve doğum günümün tarihi vardı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "defne": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Kapağı yavaşça kaldırdım. İçinde tıkırdayan eski bir cep saati ve bir zarf vardı.",
+   "set": "home",
+   "cam": "floor",
+   "act": {
+    "defne": "think"
+   },
+   "fx": {
+    "dark": true
+   },
+   "sfx": [
+    "19"
+   ]
+  },
+  {
+   "text": "Saatin camında küçük bir çatlak vardı. Ve saat geriye doğru çalışıyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Zarfı açtım. İçinden ninemin mektubu çıktı: Defne, bu saat bir dakikalığına geçmişi gösterir. Sadece bir kez.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "think"
+   },
+   "fx": {
+    "dark": true
+   },
+   "sfx": [
+    "16"
+   ]
+  },
+  {
+   "text": "Mektubun sonunda bir satır daha vardı: Bir dakika dolmadan geri dönmezsen, orada kalırsın.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Saatin düğmesine bastım. Oda bir anda değişti. Duvarlar yeniydi, perdeler başkaydı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "defne": "shock"
+   },
+   "fx": {
+    "redFlash": true
+   },
+   "sfx": [
+    "06"
+   ]
+  },
+  {
+   "text": "Ve karşımda, sandığın başında oturan ninem vardı. On yıl önceki haliyle, canlı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "nine": "shock",
+    "defne": "cry"
+   }
+  },
+  {
+   "text": "Ninem bana baktı ve gülümsedi. Geldin demek, dedi. Seni bekliyordum.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "nine": "happy",
+    "defne": "cry"
+   }
+  },
+  {
+   "text": "Ama sonra yüzü ciddileşti. Kapıyı gösterdi. Bu evde benden başka biri daha var, dedi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "nine": "scared",
+    "defne": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Ninem elimi tuttu. Ellerinin sıcaklığını unutmuştum. On yıldır ilk kez dokunuyordum ona.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "nine": "happy",
+    "defne": "cry"
+   }
+  },
+  {
+   "text": "Kapının arkasından ayak sesleri geldi. Küçük, hızlı ayak sesleri. Tozdaki o çocuk izleri.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "defne": "scared"
+   },
+   "fx": {
+    "night": true
+   }
+  },
+  {
+   "text": "Kapı aralandı. İçeri yedi yaşında bir kız çocuğu girdi. Elinde bir oyuncak bebek vardı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "defne": "shock",
+    "nine": "happy"
+   }
+  },
+  {
+   "text": "O kız bendim. On yıl önceki ben. Ninemin yanına koştu ve ona sarıldı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "nine": "happy",
+    "defne": "cry"
+   }
+  },
+  {
+   "text": "Ninem bana fısıldadı: Ona söyle, her şey güzel olacak. Ben gidince çok ağlayacak.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "nine": "cry",
+    "defne": "cry"
+   }
+  },
+  {
+   "text": "Saatin tıkırtısı hızlandı. Ninem beni kapıya doğru itti. Git kızım, dakikan bitiyor, dedi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "nine": "scared",
+    "defne": "cry"
+   },
+   "fx": {
+    "lightsFlicker": true
+   },
+   "sfx": [
+    "19"
+   ]
+  },
+  {
+   "text": "Son bir kez ona sarıldım. Kulağıma fısıldadı: Sandığın en dibinde bir şey daha var. Onu da al.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "nine": "cry",
+    "defne": "cry"
+   }
+  },
+  {
+   "text": "Küçük Defne'nin önüne diz çöktüm ve ona sadece şunu söyledim: Ninen seni hep sevecek.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "defne": "cry"
+   }
+  },
+  {
+   "text": "Saat durdu. Oda eskisine döndü. Elimde sadece ninemin mektubu kaldı. Ve arkasına yeni bir satır yazılmıştı: Teşekkürler, Defne.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "defne": "happy"
+   },
+   "fx": {
+    "dark": true
+   },
+   "sfx": [
+    "46"
+   ]
+  }
+ ]
+}

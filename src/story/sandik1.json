@@ -1,0 +1,257 @@
+{
+ "id": "sandik1",
+ "grade": "b4",
+ "vs_instruct": "mysterious, curious, gripping storytelling",
+ "looks": {
+  "kerem": {
+   "style": "cartoon",
+   "skin": "#f7e1c6",
+   "hair": "#3a2a1a",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#2f7d6d",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#3b2a1a"
+  },
+  "dede": {
+   "style": "cartoon",
+   "skin": "#f1d3b3",
+   "hair": "#eeeeee",
+   "hairStyle": "short",
+   "beard": "full",
+   "moustache": true,
+   "shirt": "#8a5a3a",
+   "pants": "#4a4a4a",
+   "shoes": "#5a3a22",
+   "eye": "#3b2a1a"
+  }
+ },
+ "lines": [
+  {
+   "text": "Dedemin tavan arasında kilitli bir sandık buldum. Üstünde benim adım yazıyordu. Ve bir tarih: yarın.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kerem": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Dedem on yıl önce ölmüştü. Ben o zaman daha yedi yaşındaydım.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kerem": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Sandığı salladım. İçinden metal bir ses geldi, sanki bir saat tıkırdıyordu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "kerem": "think"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Sandık ağırdı. İki elimle zorla kaldırdım. Altında, tozun içinde küçük ayak izleri vardı. Çocuk ayak izleri.",
+   "set": "home",
+   "cam": "floor",
+   "act": {
+    "kerem": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Anahtarı aradım. Bütün çekmeceleri, kitapları, ceketlerin ceplerini tek tek karıştırdım.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "kerem": "angry"
+   }
+  },
+  {
+   "text": "Sonunda dedemin eski fotoğrafının arkasında, bantla yapıştırılmış küçük bir anahtar buldum.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kerem": "happy"
+   }
+  },
+  {
+   "text": "Sandığın kilidi tuhaftı. Anahtar deliğinin etrafında küçük harflerle bir şey kazınmıştı: Sakın yalnız açma.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kerem": "think"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Fotoğrafta dedem, tam bu tavan arasında, bu sandığın yanında oturuyordu. Ve kameraya değil, bana bakıyordu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "dede": "idle",
+    "kerem": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Anahtarı kilide soktum. Tam çevirecekken telefonum çaldı. Ekranda dedemin eski numarası yazıyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kerem": "shock"
+   },
+   "fx": {
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Fotoğrafı çevirdim. Arkasına dedemin el yazısıyla bir not düşülmüştü: Bunu bulduysan, zaman başladı demektir.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kerem": "think"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Titreyen elimle açtım. Hattın öbür ucunda sadece bir saat sesi vardı. Tik tak, tik tak.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kerem": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Sonra yaşlı, yorgun bir ses fısıldadı: Kerem, sandığı yarından önce açma.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "dede": "talk",
+    "kerem": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Tekrar aradım. Bu numara artık kullanılmamaktadır, dedi otomatik ses. On yıldır kullanılmıyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kerem": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Tavan arasındaki ampul yanıp sönmeye başladı. Sandığın içindeki tıkırtı da hızlandı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "kerem": "shock"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Telefon kapandı. Arama geçmişine baktım. Bugün kimse aramamıştı.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kerem": "shock"
+   }
+  },
+  {
+   "text": "Annem sandığa dokunmadı bile. Sadece, deden hiçbir zaman şaka yapmazdı, dedi ve ağlayarak odadan çıktı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "kerem": "sad"
+   }
+  },
+  {
+   "text": "O gece uyuyamadım. Saat on ikiye yaklaştıkça, sandığın tıkırtısı odamın kapısına kadar geliyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kerem": "scared"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Annemi çağırdım, sandığı gösterdim. Annem sandığı görünce yüzü bembeyaz oldu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "dede": "idle",
+    "kerem": "scared"
+   }
+  },
+  {
+   "text": "Bunu dedem ölmeden bir gün önce yapmıştı, dedi. Ve bana, Kerem on yedi yaşına girdiğinde verin demişti.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "dede": "sad",
+    "kerem": "shock"
+   }
+  },
+  {
+   "text": "Yarın benim on yedinci doğum günümdü. Ve sandığın içindeki saat hâlâ tıkırdıyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kerem": "think"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Part 2 gelsin mi? İstiyorsan yorumlara Part 2 yaz.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "kerem": "think"
+   },
+   "fx": {
+    "abQuestion": true,
+    "dark": true
+   }
+  }
+ ],
+ "voice_engine": "voicestudio",
+ "vs_voice": "narrator",
+ "vs_seed": 11
+}

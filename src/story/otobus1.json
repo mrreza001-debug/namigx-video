@@ -1,0 +1,223 @@
+{
+ "id": "otobus1",
+ "grade": "b2",
+ "vs_instruct": "gentle, warm, emotional, heartfelt storytelling",
+ "looks": {
+  "ali": {
+   "style": "cartoon",
+   "skin": "#f7e1c6",
+   "hair": "#5a3a22",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#4a78c2",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#3b2a1a"
+  },
+  "yasli": {
+   "style": "cartoon",
+   "skin": "#f1d3b3",
+   "hair": "#d8d8d8",
+   "hairStyle": "short",
+   "beard": "full",
+   "moustache": true,
+   "shirt": "#6b5a4a",
+   "pants": "#4a4a4a",
+   "shoes": "#5a3a22",
+   "eye": "#3b2a1a"
+  }
+ },
+ "lines": [
+  {
+   "text": "Her sabah aynı otobüste, yaşlı bir adam yanındaki boş koltuğa kimseyi oturtmuyordu. Bir gün nedenini öğrendim.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "sad",
+    "ali": "think"
+   }
+  },
+  {
+   "text": "Otobüs her sabah tıklım tıklım doluydu. İnsanlar ayakta sallanıyordu ama o koltuk hep boştu.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "yasli": "idle",
+    "ali": "idle"
+   }
+  },
+  {
+   "text": "Biri oturmaya kalksa adam elini nazikçe koltuğa koyar ve gülümseyerek, burası dolu, derdi.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "happy",
+    "ali": "shock"
+   }
+  },
+  {
+   "text": "Bazen o boş koltuğa doğru bir şeyler fısıldardı. Ben onun kendi kendine konuştuğunu sanırdım.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "talk",
+    "ali": "think"
+   }
+  },
+  {
+   "text": "İnsanlar söylenirdi. Bencil ihtiyar, derlerdi. Ben de öyle düşünüyordum.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "yasli": "sad",
+    "ali": "angry"
+   }
+  },
+  {
+   "text": "Ben de her sabah o koltuğa bakar, içimden ona kızardım. Yaşlı ama inatçı, diye düşünürdüm.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "ali": "angry",
+    "yasli": "idle"
+   }
+  },
+  {
+   "text": "Bir sabah otobüs çok kalabalıktı. Bacağım ağrıyordu ve o koltuğa oturmaya karar verdim.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "ali": "angry"
+   }
+  },
+  {
+   "text": "Adam elini koydu. Burası dolu evlat, dedi. Ben de sinirlendim: Kim oturuyor burada?",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "sad",
+    "ali": "angry"
+   }
+  },
+  {
+   "text": "Adam cebinden eski, sararmış bir otobüs bileti çıkardı. Elli yıl önceki bir tarih vardı üstünde.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "cry",
+    "ali": "shock"
+   }
+  },
+  {
+   "text": "Şoför aynadan bize baktı ve başını salladı. Sanki bu hikâyeyi çok iyi biliyordu.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ali": "shock",
+    "yasli": "sad"
+   }
+  },
+  {
+   "text": "Eşimle bu hatta tanıştık, dedi. O bu koltukta oturuyordu, ben de ayakta, yanında.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "yasli": "cry",
+    "ali": "sad"
+   }
+  },
+  {
+   "text": "Elli yıl boyunca her sabah birlikte bindik. Geçen kış onu kaybettim.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "cry",
+    "ali": "cry"
+   }
+  },
+  {
+   "text": "Ama ben hâlâ ona yer tutuyorum. Alışkanlık işte, dedi ve camdan dışarı baktı.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "yasli": "sad",
+    "ali": "cry"
+   }
+  },
+  {
+   "text": "Her sabah ona simit alırdım, derdi. Susamlı olanından. Şimdi hâlâ iki simit alıyorum, birini kuşlara veriyorum.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "yasli": "happy",
+    "ali": "cry"
+   }
+  },
+  {
+   "text": "Otobüsteki herkes susmuştu. Az önce ona bencil diyen kadın gözlerini siliyordu.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ali": "sad",
+    "yasli": "sad"
+   }
+  },
+  {
+   "text": "O gün ilk kez o koltuğa oturmadım. Onun yanında ayakta durdum ve hiç konuşmadan pencereden baktık.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "ali": "sad",
+    "yasli": "idle"
+   }
+  },
+  {
+   "text": "İndiği durakta bana döndü ve gülümsedi: Yarın da gel evlat, dedi. Ona da senden bahsedeceğim.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "yasli": "happy",
+    "ali": "cry"
+   }
+  },
+  {
+   "text": "O gün otobüsten inemedim. Durağımı kaçırdım ve son durağa kadar onunla oturdum, ayakta.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "ali": "sad",
+    "yasli": "idle"
+   }
+  },
+  {
+   "text": "Ertesi sabah otobüse bindiğimde koltuk yine boştu. Ama bu sefer üstünde küçük bir çiçek vardı.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ali": "shock"
+   }
+  },
+  {
+   "text": "Adam ise yoktu. Şoför bana bir zarf uzattı: Bunu sana bırakmamı istedi, dedi.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "ali": "cry"
+   }
+  },
+  {
+   "text": "Part 2 gelsin mi? İstiyorsan yorumlara Part 2 yaz.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "ali": "think"
+   },
+   "fx": {
+    "abQuestion": true
+   }
+  }
+ ],
+ "voice_engine": "voicestudio",
+ "vs_voice": "narrator"
+}

@@ -1,0 +1,218 @@
+{
+ "id": "ayna1",
+ "tag": "[tense, low, suspenseful storytelling voice]",
+ "grade": "b4",
+ "looks": {
+  "murat": {
+   "style": "cartoon",
+   "skin": "#f7e1c6",
+   "hair": "#5a3a22",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#3d6fb6",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#3b2a1a"
+  },
+  "baba": {
+   "style": "cartoon",
+   "skin": "#f1d3b3",
+   "hair": "#d8d8d8",
+   "hairStyle": "short",
+   "beard": "full",
+   "moustache": true,
+   "shirt": "#6aa38a",
+   "pants": "#4a4a4a",
+   "shoes": "#5a3a22",
+   "eye": "#3b2a1a"
+  },
+  "ayna": {
+   "style": "cartoon",
+   "skin": "#f7e1c6",
+   "hair": "#5a3a22",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#3d6fb6",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#3b2a1a"
+  }
+ },
+ "lines": [
+  {
+   "text": "Gece ikide telefonuma bir fotoğraf geldi. Fotoğrafta ben vardım, yatağımda uyurken.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Gönderen numara, benim kendi numaramdı.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "scared"
+   },
+   "fx": {
+    "dark": true,
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Işığı yaktım. Oda boştu, kapı kilitliydi, pencere kapalıydı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "scared"
+   },
+   "fx": {
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Fotoğrafı büyüttüm. Yatağımın yanında, karanlıkta bir el duruyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "O elin bileğinde benim saatim vardı. Şu an kolumda duran saat.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Saatim durmuştu. Akrep ve yelkovan, fotoğrafın çekildiği dakikada donmuştu: ikiyi iki geçe.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "shock"
+   },
+   "fx": {
+    "dark": true,
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Koşup babamı uyandırdım. Uykulu gözlerle baktı ve kesin şakadır oğlum, dedi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "idle",
+    "murat": "scared"
+   }
+  },
+  {
+   "text": "Tam o an, ikimizin telefonu aynı anda titredi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "shock",
+    "murat": "shock"
+   },
+   "fx": {
+    "lightsFlicker": true
+   }
+  },
+  {
+   "text": "Yeni bir fotoğraf gelmişti. Bu sefer ikimiz de vardık. Şu an, salonda dururken.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "scared",
+    "murat": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Fotoğraf tam arkamızdan çekilmişti. Babam yavaşça arkasını döndü.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Arkamızda kimse yoktu. Sadece duvardaki büyük ayna.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "baba": "scared",
+    "murat": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Aynanın camında, sanki içeriden basılmış gibi küçük parmak izleri vardı.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "murat": "shock",
+    "baba": "scared"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Aynaya baktık. Aynadaki ben, elinde telefonla bize gülümsüyordu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "scared",
+    "ayna": "scary"
+   },
+   "fx": {
+    "dark": true,
+    "redFlash": true
+   }
+  },
+  {
+   "text": "Ekranda yeni bir mesaj belirdi: Üç gece sonra yer değiştireceğiz.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "murat": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Ne yapmalıyım? A, aynayı kırmak. B, mesaja cevap yazmak. Yorumlara yaz.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "murat": "think"
+   },
+   "fx": {
+    "abQuestion": true,
+    "dark": true
+   }
+  }
+ ],
+ "audio_url": "https://elevenlabsusercontent.com/database/workspace/c1471df4e3b54cce8c01a180cc159bbf/content_generation/JYeLekArdL1wx5J5KIzg/IdPVvMLIeScPyVs7x718/content.mp3?Expires=1795831200&KeyName=assets-cdn-key-1&Signature=fwYdq_VW_6wD6cJMUvsAhnNoOio="
+}

@@ -1,0 +1,192 @@
+{
+ "id": "umut4",
+ "voice": "tr-TR-AhmetNeural",
+ "rate": "-4%",
+ "grade": "b2",
+ "looks": {
+  "murat": {
+   "style": "cartoon",
+   "skin": "#f7e1c6",
+   "hair": "#5a3a22",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#f2a900",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#3b2a1a"
+  },
+  "baba": {
+   "style": "cartoon",
+   "skin": "#f1d3b3",
+   "hair": "#d8d8d8",
+   "hairStyle": "short",
+   "beard": "full",
+   "moustache": true,
+   "shirt": "#6aa38a",
+   "pants": "#4a4a4a",
+   "shoes": "#5a3a22",
+   "eye": "#3b2a1a"
+  },
+  "ogretmen": {
+   "style": "cartoon",
+   "gender": "f",
+   "dress": true,
+   "skin": "#f6dcc2",
+   "hair": "#7a3b1e",
+   "hairStyle": "long",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#c94f7c",
+   "pants": "#c94f7c",
+   "shoes": "#3a1d2a",
+   "eye": "#3b2a1a"
+  },
+  "anne": {
+   "style": "cartoon",
+   "gender": "f",
+   "dress": true,
+   "skin": "#f3d6bb",
+   "hair": "#4a3428",
+   "hairStyle": "curly",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#7b5ea7",
+   "pants": "#7b5ea7",
+   "shoes": "#3a2a3a",
+   "eye": "#3b2a1a"
+  }
+ },
+ "lines": [
+  {
+   "text": "Altmış yaşındaki babam, bütün sınıfın önünde anneme evlenme teklif edecekti.",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "baba": "shy",
+    "ogretmen": "happy"
+   }
+  },
+  {
+   "text": "Önceki bölümde annemin otuz beş yıllık mektubuna cevap yazmaya başlamıştı.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "think",
+    "murat": "happy"
+   }
+  },
+  {
+   "text": "Bütün gece yazdı. Harfler titrekti ama her biri kendi elindendi.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "think"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Sabah öğretmenine gitti ve fısıldadı: Hocam, bir sürprizimiz var.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "baba": "shy",
+    "ogretmen": "happy"
+   }
+  },
+  {
+   "text": "Cumartesi sınıfı çiçeklerle süsledik. Annem neden çağrıldığını bilmiyordu.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "murat": "happy",
+    "ogretmen": "happy"
+   }
+  },
+  {
+   "text": "Ben de arka sırada telefonla her şeyi çekiyordum, ellerim titriyordu.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "murat": "happy",
+    "ogretmen": "happy"
+   }
+  },
+  {
+   "text": "Annem içeri girdi. Babam tahtanın önüne geçti, mektubu açtı ve okumaya başladı.",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "baba": "talk",
+    "anne": "shock"
+   }
+  },
+  {
+   "text": "Otuz beş yıl önce sana ne bir yüzük alabildim, ne de bir mektup okuyabildim.",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "baba": "cry",
+    "anne": "sad"
+   }
+  },
+  {
+   "text": "Şimdi ikisini birden yapıyorum. Benimle yeniden evlenir misin?",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "baba": "shy",
+    "anne": "cry"
+   }
+  },
+  {
+   "text": "Annem ağlayarak evet dedi. Sınıftaki herkes ayağa kalkıp alkışladı.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "anne": "happy",
+    "baba": "happy",
+    "ogretmen": "cheer"
+   }
+  },
+  {
+   "text": "Öğretmeni bile gözyaşlarını silerek, en iyi öğrencim sensin, dedi.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "ogretmen": "cry",
+    "baba": "shy"
+   }
+  },
+  {
+   "text": "O gün babam, annemin elini tutup bütün tabelaları ona okuya okuya eve yürüdü.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "baba": "happy",
+    "anne": "happy"
+   }
+  },
+  {
+   "text": "Düğün davetiyelerini babam kendi eliyle yazdı, her birini de yüksek sesle okudu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "happy",
+    "anne": "happy",
+    "murat": "laugh"
+   }
+  },
+  {
+   "text": "Altmış yaşında okula başlayan babam bana şunu öğretti: Hiçbir şey için geç değil.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "murat": "happy",
+    "baba": "happy"
+   }
+  }
+ ]
+}

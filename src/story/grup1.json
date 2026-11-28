@@ -1,0 +1,240 @@
+{
+ "id": "grup1",
+ "voice_engine": "voicestudio",
+ "vs_voice": "ses1",
+ "grade": "b6",
+ "vs_instruct": "funny, energetic, playful teenage girl storytelling",
+ "looks": {
+  "zeynep": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "ponytail",
+   "hair": "#1d1d1d",
+   "shoes": "#1d1d1d",
+   "shirt": "#f2a900",
+   "bow": "#2b7de0"
+  },
+  "hoca": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "curly",
+   "hair": "#222222",
+   "shoes": "#1d1d1d",
+   "shirt": "#2b4c7e"
+  },
+  "anne": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "long",
+   "hair": "#4a3428",
+   "shoes": "#1d1d1d",
+   "shirt": "#c0392b"
+  }
+ },
+ "lines": [
+  {
+   "text": "Matematik öğretmenimi çekiştiren bir sesli mesaj kaydettim. Sonra fark ettim ki onu sınıf grubuna atmışım. Öğretmenin de olduğu gruba.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "zeynep": "shock"
+   },
+   "sfx": [
+    "53"
+   ]
+  },
+  {
+   "text": "Mesajda aynen şöyle diyordum: Hoca yine tahtaya kırk dakika aynı soruyu yazdı, sonra kendisi de çözemedi.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "zeynep": "shy"
+   }
+  },
+  {
+   "text": "Ekranda iki mavi tik belirdi. Sonra üç. Sonra on yedi. Bütün sınıf dinlemişti.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "zeynep": "scared"
+   },
+   "fx": {
+    "redFlash": true
+   },
+   "sfx": [
+    "53"
+   ]
+  },
+  {
+   "text": "Mesajı silmek için ekrana bastım ama elim titredi ve bir kere daha gönderdim. Artık iki tane vardı.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "zeynep": "cry"
+   },
+   "sfx": [
+    "45"
+   ]
+  },
+  {
+   "text": "Arkadaşım Selin özelden yazdı: Kızım, sen deli misin? Hoca gruptaki herkesin velisini tanıyor.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "zeynep": "scared"
+   },
+   "sfx": [
+    "53"
+   ]
+  },
+  {
+   "text": "Telefonu yastığın altına sakladım. Sanki görmezsem mesaj da kaybolacaktı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "zeynep": "cry"
+   }
+  },
+  {
+   "text": "Grupta herkes gülme emojisi atıyordu. Sınıfın en sessiz çocuğu bile yazdı: Efsane.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "zeynep": "shy"
+   }
+  },
+  {
+   "text": "Sonra en korktuğum şey oldu. Ekranın üstünde yazıyordu: Öğretmen yazıyor.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "zeynep": "shock"
+   },
+   "fx": {
+    "lightsFlicker": true
+   },
+   "sfx": [
+    "10"
+   ]
+  },
+  {
+   "text": "Yazdı, sildi. Yazdı, sildi. Bu hayatımın en uzun otuz saniyesiydi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "zeynep": "scared"
+   }
+  },
+  {
+   "text": "Sonunda mesaj geldi: Zeynep, yarın sabah tahtaya sen kalkıyorsun. Ve o soruyu sen çözeceksin.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "zeynep": "cry"
+   },
+   "sfx": [
+    "53"
+   ]
+  },
+  {
+   "text": "Annem odaya girdi. Ne oldu kızım, yüzün bembeyaz, dedi. Anne, ben yarın okula gitmeyeceğim, dedim.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "anne": "shock",
+    "zeynep": "cry"
+   }
+  },
+  {
+   "text": "Babam da içeri girdi, ne oluyor diye sordu. Annem gülmekten konuşamıyordu, sadece telefonu ona uzattı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "anne": "laugh",
+    "zeynep": "shy"
+   }
+  },
+  {
+   "text": "Babam mesajı dinleyince ciddi bir yüzle bana baktı. Sonra o da güldü. Bütün ev bana gülüyordu.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "anne": "laugh",
+    "zeynep": "angry"
+   },
+   "sfx": [
+    "47"
+   ]
+  },
+  {
+   "text": "Annem mesajı dinledi. Önce sustu. Sonra kahkahayı bastı ve yere oturdu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "anne": "laugh",
+    "zeynep": "angry"
+   },
+   "sfx": [
+    "01"
+   ]
+  },
+  {
+   "text": "Kızım, o öğretmen benim de öğretmenimdi, dedi. Ve o soruyu yirmi yıldır kimse çözemedi.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "anne": "laugh",
+    "zeynep": "shock"
+   }
+  },
+  {
+   "text": "Bütün gece o soruya baktım. Defterimde yirmi sayfa doldu. Kedimiz bile yanımda uyuyakaldı.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "zeynep": "think"
+   },
+   "fx": {
+    "dark": true
+   },
+   "sfx": [
+    "16"
+   ]
+  },
+  {
+   "text": "Saat sabahın üçünde bir şey fark ettim. Soru yanlış yazılmıştı. Bir sayı eksikti.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "zeynep": "shock"
+   },
+   "fx": {
+    "dark": true
+   }
+  },
+  {
+   "text": "Sabah okula koştum. Sınıfın kapısını açtım. Herkes bana bakıyordu, öğretmen de elinde tebeşirle bekliyordu.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "zeynep": "scared",
+    "hoca": "idle"
+   }
+  },
+  {
+   "text": "Devamı bu akşam 18:00'de!",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "zeynep": "think",
+    "hoca": "angry"
+   },
+   "fx": {
+    "abQuestion": true
+   }
+  }
+ ]
+}

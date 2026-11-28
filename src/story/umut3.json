@@ -1,0 +1,143 @@
+{
+ "id": "umut3",
+ "tag": "[emotional, gentle storytelling voice]",
+ "looks": {
+  "murat": {
+   "style": "cartoon",
+   "skin": "#f7e1c6",
+   "hair": "#5a3a22",
+   "hairStyle": "short",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#f2a900",
+   "pants": "#2e3550",
+   "shoes": "#1d1d1d",
+   "eye": "#3b2a1a"
+  },
+  "baba": {
+   "style": "cartoon",
+   "skin": "#f1d3b3",
+   "hair": "#d8d8d8",
+   "hairStyle": "short",
+   "beard": "full",
+   "moustache": true,
+   "shirt": "#6aa38a",
+   "pants": "#4a4a4a",
+   "shoes": "#5a3a22",
+   "eye": "#3b2a1a"
+  },
+  "ogretmen": {
+   "style": "cartoon",
+   "gender": "f",
+   "dress": true,
+   "skin": "#f6dcc2",
+   "hair": "#7a3b1e",
+   "hairStyle": "long",
+   "beard": "none",
+   "moustache": false,
+   "shirt": "#c94f7c",
+   "pants": "#c94f7c",
+   "shoes": "#3a1d2a",
+   "eye": "#3b2a1a"
+  }
+ },
+ "lines": [
+  {
+   "text": "Babam mektubu yüksek sesle okumaya başladı ve ikinci satırda sesi titredi.",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "baba": "cry",
+    "ogretmen": "idle"
+   }
+  },
+  {
+   "text": "Mektubu annem otuz beş yıl önce yazmıştı, babam okuyamadığı için hiç vermemişti.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "baba": "sad",
+    "ogretmen": "idle"
+   }
+  },
+  {
+   "text": "Bir gün bu satırları kendin okursan, dünyanın en mutlu kadını olurum, diyordu.",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "baba": "cry",
+    "ogretmen": "cry"
+   }
+  },
+  {
+   "text": "Annem mektubu yıllar önce kursa bırakmış, öğretmenden bu günü beklemesini istemişti.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "ogretmen": "talk",
+    "baba": "shock"
+   }
+  },
+  {
+   "text": "Babam sınıftan koşarak çıktı, hayatında ilk kez bir otobüsün adını kendisi okudu.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "baba": "happy"
+   }
+  },
+  {
+   "text": "Yolda gördüğü her tabelayı yüksek sesle okudu, eczane, fırın, okul, insanlar dönüp ona baktı.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "baba": "happy",
+    "murat": "laugh"
+   }
+  },
+  {
+   "text": "Eve girdi, annemin karşısına geçti ve mektubun son satırını ona okudu.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "talk",
+    "murat": "shock"
+   }
+  },
+  {
+   "text": "Annem hiçbir şey demedi, sadece babama sarıldı ve ikisi de çocuk gibi ağladı.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "cry",
+    "murat": "cry"
+   }
+  },
+  {
+   "text": "O akşam babam bir kalem aldı ve otuz beş yıl sonra annemin mektubuna cevap yazmaya başladı.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "baba": "think",
+    "murat": "happy"
+   }
+  },
+  {
+   "text": "Peki babam o cevap mektubuna ne yazdı? A, annemle yeniden evlenme teklifi. B, kendi gizli çocukluk hikayesi. Yorumlara yaz.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "baba": "happy",
+    "murat": "think"
+   },
+   "fx": {
+    "abQuestion": true
+   },
+   "ab": {
+    "a": "Evlenme teklifi",
+    "b": "Gizli çocukluk hikayesi"
+   }
+  }
+ ],
+ "audio_url": "https://elevenlabsusercontent.com/database/workspace/c1471df4e3b54cce8c01a180cc159bbf/content_generation/VRYGWTxoaOXKWr4vAjAQ/RZdK9y1SchQILPVPGITT/content.mp3?Expires=1795820400&KeyName=assets-cdn-key-1&Signature=zc_JloUOyGj7YKGZDLiX5F_N3tU="
+}

@@ -1,0 +1,48 @@
+{
+ "ece": {
+  "style": "stickman",
+  "gender": "f",
+  "dress": true,
+  "hair": "#1d1d1d",
+  "hairStyle": "ponytail",
+  "shirt": "#2b2b2b",
+  "bow": "#e0336b",
+  "shoes": "#1d1d1d"
+ },
+ "baba": {
+  "style": "stickman",
+  "hair": "#3a2a1a",
+  "hairStyle": "short",
+  "shirt": "#4a78c2",
+  "jacket": true,
+  "moustache": true,
+  "shoes": "#1d1d1d"
+ },
+ "anne": {
+  "style": "stickman",
+  "gender": "f",
+  "dress": true,
+  "hair": "#4a3428",
+  "hairStyle": "long",
+  "shirt": "#b0476a",
+  "shoes": "#1d1d1d"
+ },
+ "dede": {
+  "style": "stickman",
+  "hair": "#e8e8e8",
+  "hairStyle": "bald",
+  "shirt": "#6b5a4a",
+  "jacket": true,
+  "moustache": true,
+  "shoes": "#1d1d1d"
+ },
+ "nine": {
+  "style": "stickman",
+  "gender": "f",
+  "dress": true,
+  "hair": "#d6d6d6",
+  "hairStyle": "curly",
+  "shirt": "#7b5ea7",
+  "shoes": "#1d1d1d"
+ }
+}
