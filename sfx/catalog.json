@@ -184,5 +184,18 @@
   "name": "huss_hizli",
   "use": "tek komik HUSS! (çizgi film sesi gibi ince, yükselen, çok hızlı) — paket kapatma, her para alma",
   "dur": 0.18
+ },
+ "73": {
+  "file": "sfx/73_huss_meme.wav",
+  "url": "https://www.myinstants.com/media/sounds/huss-huss-huss_7osWTrd.mp3",
+  "name": "huss_meme",
+  "use": "Namiq'in seçtiği HUSS sesi (myinstants \"huss huss huss!\") — para/eşya alma, paket kapatma, HUSS anları. Yoksa 72 kullanılır.",
+  "fallback": "72"
+ },
+ "74": {
+  "file": "sfx/74_romance.wav",
+  "url": "https://www.myinstants.com/media/sounds/romanceeeeeeeeeeeeee.mp3",
+  "name": "romance",
+  "use": "Namiq: AŞK/romantik anlarda bu ses (myinstants \"romanceeeeeeeeeeeeee\")."
  }
 }

@@ -13,16 +13,21 @@ for l in tl['lines']:
     held = {(a.get('id'), a.get('holdR'), a.get('holdL')) for a in (l.get('scene') or {}).get('actors', []) if a.get('holdR') or a.get('holdL')}
     g = l.get('grab')
     if g or (held - prev_held):
-        cues.append(('72', l['s'] + (float(g) if isinstance(g, (int, float)) and not isinstance(g, bool) else 0.15), 0.8))
+        cues.append(('73', l['s'] + (float(g) if isinstance(g, (int, float)) and not isinstance(g, bool) else 0.15), 0.8))
     prev_held = held
     for pr in (l.get('scene') or {}).get('props', []):  # McDonald's paket yağmuru: her paket kapanınca HUSS
         if pr.get('type') == 'bagRain':
             for i in range(pr.get('n', 6)):
                 tt = l['s'] + i * pr.get('every', 0.45) + 0.35
-                if tt < l['e']: cues.append(('72', tt, 0.8))
+                if tt < l['e']: cues.append(('73', tt, 0.7))
     for c in l.get('sfx', []):
         c = {'id': c} if isinstance(c, str) else c
         if c['id'] in cat: cues.append((c['id'], l['s'] + float(c.get('at', 0)), float(c.get('vol', 0.55))))
+import os
+def _ok(k):  # indirilemeyen uzak sesler (myinstants) için yedek
+    while k in cat and not os.path.exists(cat[k]['file']): k = cat[k].get('fallback')
+    return k
+cues = [(_ok(k), t, v) for k, t, v in cues]; cues = [c for c in cues if c[0]]
 if not cues: print('SFX none'); sys.exit(0)
 args = ['ffmpeg', '-y', '-loglevel', 'error', '-i', mix]; fl = []
 for i, (k, t, v) in enumerate(cues):

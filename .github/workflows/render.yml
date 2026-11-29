@@ -71,6 +71,18 @@ jobs:
           git config user.name namigx-bot; git config user.email namigx@users.noreply.github.com
           git add voices/ && git commit -qm "designed voices saved ($ID)" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: download Namiq's myinstants sounds (sfx catalog "url")
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          for k, v in json.load(open('sfx/catalog.json')).items():
+              if v.get('url') and not os.path.exists(v['file']):
+                  try:
+                      subprocess.run(['curl', '-sSfL', '-m', '60', '-A', 'Mozilla/5.0', '-o', '/tmp/s.mp3', v['url']], check=True)
+                      subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/s.mp3', '-ar', '48000', '-ac', '1', v['file']], check=True)
+                      print('downloaded', k, v['file'])
+                  except Exception as e: print('could not download', k, e)
+          PY
       - name: voice + timeline + music
         run: |
           mkdir -p tmp out public

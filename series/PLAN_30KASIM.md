@@ -26,3 +26,8 @@ DURDURULDU: Kaan 20 bölüm dizisi (aile20) — 2. bölüm YOK. glowup10 ve lily
 - McDonald's: bg "burgerExt"/"burgerIn" (bgOpt.name = "McDonald's"; logo/kemer ÇİZİLMEZ, isim düz yazı) + prop "bagRain" (her paket kapanınca HUSS yazısı + ses 72 otomatik).
 - HUSS sesleri: 72 = tek hızlı HUSS (2x), 71 = 2-3 sn art arda huss-huss-huss serisi, 70 = normal.
 - Kamera: cam.center [x,y] sabit nokta; [[x,y],[x,y]] kaydırma. Sahne dışı gösterilmez (otomatik sınır).
+
+## 29 Kasım 22:10 ek kurallar
+- Videolar 60 fps (4K). (YouTube en fazla 60 fps oynatıyor; 90 fps yüklense de 60'a düşer.)
+- HUSS sesi = Namiq'in seçtiği myinstants "huss huss huss!" (sfx 73, render sırasında indirilir; inmezse 72). Para/eşya alma ve paket kapatmada otomatik.
+- AŞK / romantik anlarda (biri birine aşık olunca, kalp, utangaç bakış) sfx 74 "romanceeeee" kullan: satıra "sfx": ["74"].
