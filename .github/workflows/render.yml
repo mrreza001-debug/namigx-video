@@ -34,11 +34,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - name: system packages
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation > /dev/null
       - name: python packages
         run: pip install -q faster-whisper numpy edge-tts
       - name: node packages
-        run: npm install --no-audit --no-fund && npx remotion browser ensure
+        run: |
+          ENG=$(python3 -c "import json,os;print(json.load(open('src/story/'+os.environ['ID']+'.json')).get('engine',''))")
+          if [ "$ENG" = "mult" ]; then (mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm install --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium > /dev/null) && mkdir -p node_modules && ln -sfn /tmp/pw/node_modules/playwright node_modules/playwright && ln -sfn /tmp/pw/node_modules/playwright-core node_modules/playwright-core
+          else npm install --no-audit --no-fund && npx remotion browser ensure; fi
       - name: VoiceStudio (free local voice, only for stories with voice_engine=voicestudio)
         run: |
           VE=$(python3 -c "import json,os;print(json.load(open('src/story/'+os.environ['ID']+'.json')).get('voice_engine',''))")

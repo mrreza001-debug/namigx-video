@@ -86,6 +86,6 @@ for k2 in range(0, n, per):
     seg = samples[k2:k2 + per]
     env.append(round(min(1, math.sqrt(sum(x * x for x in seg) / max(1, len(seg))) / 32768 * 6), 3))
 total = math.ceil(dur * FPS) + 12
-tl = {'audio': f'{sid}.wav', 'fps': FPS, 'total': total, 'lines': lines, 'words': words, 'env': env, 'looks': story['looks'], 'grade': story.get('grade'), 'room': story.get('room', 'b')}
+tl = {'audio': f'{sid}.wav', 'fps': FPS, 'total': total, 'lines': lines, 'words': words, 'env': env, 'looks': story['looks'], 'grade': story.get('grade'), 'room': story.get('room', 'b'), 'engine': story.get('engine'), 'scenes_js': story.get('scenes_js')}
 json.dump(tl, open(f'public/{sid}_tl.json', 'w'), ensure_ascii=False)
 print('DURATION', round(dur, 2), 'WORDS', len(words), 'WHISPER', len(hw), 'FRAMES', total)
