@@ -32,3 +32,10 @@ DURDURULDU: Kaan 20 bölüm dizisi (aile20) — 2. bölüm YOK. glowup10 ve lily
 - HUSS sesi = SADECE Namiq'in seçtiği myinstants "huss huss huss!" sesi (depoda): 75 tek huss (para/eşya alma, paket kapatma — otomatik), 76 üçlü, 77 tam seri. Benim sentetik seslerimi (70-72) kullanma.
 - AŞK / romantik anlarda (biri birine aşık olunca, kalp, utangaç bakış) sfx 74 "romanceeeee" kullan: satıra "sfx": ["74"].
 - Arka fon sesi: sfx 78 (Namiq'in Instagram'dan seçtiği ses, konuşması silinmiş). 12:00 para parodilerinde story'ye "bed": {"id": "78", "vol": 0.16} koy — videonun altında kısık, döngüyle çalar (huss1'de var). Diğer videolarda gerekirse kullan; anlatımı bastırmasın.
+
+## 29 Kasım 22:47 — ZORUNLU SESLER (Namiq: "bütün videolarda mütləq")
+HER videoda üçü de olacak:
+1. HUSS (75 tek / 76 üçlü / 77 seri) — en az bir anlamlı an (para/eşya alma, paket, hızlı hareket). Senaryoda yoksa sfx_mix.py 2. satıra otomatik ekler.
+2. ROMANCE (74) — en az bir an: aşk/hayranlık/"vay be ne güzel" anı (yapı videosunda bitmiş köprüye hayranlık, yemekte yemeğe aşık olma gibi). Yoksa sondan bir önceki satıra otomatik eklenir.
+3. ARKA FON (78) — tüm videonun altında kısık döngü (varsayılan vol 0.14; story "bed" ile değiştirilebilir). Otomatik.
+Otomatik ekleme sadece güvenlik ağı: senaryo yazarken bu anları BİLEREK yerleştir.

@@ -31,7 +31,13 @@ cues = [(_ok(k), t, v) for k, t, v in cues]; cues = [c for c in cues if c[0]]
 # Namiq 29 Kas: story'de "bed": "78" (veya {"id": "78", "vol": 0.15}) -> o ses tüm videonun altında döngüyle, kısık çalar
 try: st = json.load(open(f'src/story/{sid}.json'))
 except Exception: st = {}
-bed = st.get('bed'); bed = ({'id': bed} if isinstance(bed, str) else bed) if bed else None
+bed = st.get('bed', {'id': '78', 'vol': 0.14}); bed = ({'id': bed} if isinstance(bed, str) else bed) if bed else None  # Namiq 29 Kas 22:47: arka fon 78 HER videoda zorunlu
+# Namiq 29 Kas 22:47: HUSS ve romance sesi HER videoda ZORUNLU — senaryoda yoksa otomatik eklenir
+L_ = tl['lines']
+if L_ and not any(k in ('73', '75', '76', '77') for k, _, _ in cues):
+    l = L_[1] if len(L_) > 1 else L_[0]; cues.append(('75', l['s'] + 0.2, 0.8))
+if L_ and not any(k == '74' for k, _, _ in cues):
+    l = L_[-2] if len(L_) > 2 else L_[-1]; cues.append(('74', l['s'] + 0.1, 0.45))
 if bed and not os.path.exists(cat.get(bed['id'], {}).get('file', '')): bed = None
 if not cues and not bed: print('SFX none'); sys.exit(0)
 args = ['ffmpeg', '-y', '-loglevel', 'error', '-i', mix]; fl = []
