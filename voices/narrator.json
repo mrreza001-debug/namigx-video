@@ -116,5 +116,17 @@
   "text": "Merhaba, ben buradayım. Bugün her şey çok güzel olacak, inan bana.",
   "made_with": "VoxCPM2 voice design at first render, then saved to voices/<key>.wav (Namiq 29 Kas 02:52: Claude seçer)",
   "file": "voices/genc_erkek.wav"
+ },
+ "en_huss": {
+  "instruct": "American young boy narrator, about thirteen years old, high-pitched bright squeaky playful voice, fast energetic funny cartoon delivery, excited and expressive, clear close studio microphone, no background noise",
+  "lang": "en",
+  "seed": 21,
+  "text": "In my town, you get one dollar for every second you sleep. And one more dollar every single time you say huss!"
+ },
+ "tr_huss": {
+  "instruct": "Turkish young boy narrator, about thirteen years old, high-pitched bright squeaky playful voice, fast energetic funny cartoon delivery, excited and expressive, clear close studio microphone, no background noise",
+  "lang": "tr",
+  "seed": 21,
+  "text": "Bu şehirde uyuduğun her saniye için bir dolar kazanıyorsun. Ve her huss dediğinde bir dolar daha!"
  }
 }
