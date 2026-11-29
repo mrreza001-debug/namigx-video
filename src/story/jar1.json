@@ -1,0 +1,266 @@
+{
+ "id": "jar1",
+ "grade": "b2",
+ "room": "b",
+ "voice_engine": "voicestudio",
+ "vs_voice": "en_erkek1",
+ "vs_lang": "en",
+ "looks": {
+  "leo": {
+   "style": "stickman",
+   "gender": "m",
+   "hairStyle": "curly",
+   "hair": "#1d1d1d",
+   "shirt": "#2e8c5a",
+   "shoes": "#1d1d1d"
+  },
+  "mia": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "ponytail",
+   "hair": "#1d1d1d",
+   "shoes": "#1d1d1d",
+   "shirt": "#e05a7a",
+   "bow": "#ffd166"
+  },
+  "dad": {
+   "style": "stickman",
+   "gender": "m",
+   "hairStyle": "short",
+   "hair": "#3a2a1a",
+   "shirt": "#4a78c2",
+   "shoes": "#1d1d1d",
+   "moustache": true
+  }
+ },
+ "lines": [
+  {
+   "text": "My little sister has been hiding a jar of coins under her bed for two years. Today I found out why.",
+   "set": "home",
+   "cam": "floor",
+   "act": {
+    "leo": "shock"
+   },
+   "sfx": [
+    "53"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "Her name is Mia. She is eight. And she never buys anything. Not candy, not toys, nothing.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "mia": "happy",
+    "leo": "idle"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Every coin she finds goes into that jar. Birthday money. Tooth fairy money. Everything.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "mia": "happy"
+   },
+   "sfx": [
+    "08"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "I used to laugh at her. Who saves money for two years when you are eight?",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "leo": "laugh"
+   },
+   "fx": {}
+  },
+  {
+   "text": "She even said no to ice cream on her own birthday. Now I know why.",
+   "set": "street",
+   "cam": "murat",
+   "act": {
+    "mia": "happy",
+    "leo": "think"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Two years ago, our dad lost his job. That winter, he sold the one thing he loved most.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "dad": "sad",
+    "leo": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "His old guitar. He used to play it for us every night before bed.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "dad": "sad"
+   },
+   "card": {
+    "tag": "TWO YEARS AGO",
+    "big": "GUITAR SOLD",
+    "sub": "to pay the rent"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Mia was six back then. Every night she asked when daddy would play again.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "mia": "sad",
+    "dad": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Dad just smiled and said: One day, sweetheart. One day.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "dad": "happy",
+    "mia": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "After that, our house got very quiet.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "leo": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Dad still looks at the empty corner where the guitar used to stand.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "dad": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Today Mia was at school, and her jar fell when I was cleaning her room.",
+   "set": "home",
+   "cam": "floor",
+   "act": {
+    "leo": "shock"
+   },
+   "sfx": [
+    "06"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "Coins everywhere. And at the bottom, a folded paper.",
+   "set": "home",
+   "cam": "floor",
+   "act": {
+    "leo": "think"
+   },
+   "sfx": [
+    "16"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "I picked them up one by one. Pennies, nickels, a few shiny quarters.",
+   "set": "home",
+   "cam": "floor",
+   "act": {
+    "leo": "idle"
+   },
+   "fx": {}
+  },
+  {
+   "text": "It was a picture of a guitar, cut from a shop window ad. The same guitar.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "leo": "shock"
+   },
+   "card": {
+    "tag": "THE NOTE",
+    "big": "Dad's guitar",
+    "sub": "in a shop window"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Under it, in her messy handwriting: For daddy. So our house can sing again.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "leo": "cry"
+   },
+   "fx": {}
+  },
+  {
+   "text": "So I ran to the shop. The guitar was still there, in the window, covered in dust.",
+   "set": "street",
+   "cam": "door",
+   "act": {
+    "leo": "shock"
+   },
+   "fx": {}
+  },
+  {
+   "text": "The price tag said one hundred and twenty dollars.",
+   "set": "street",
+   "cam": "murat",
+   "act": {
+    "leo": "think"
+   },
+   "card": {
+    "tag": "PRICE",
+    "big": "$120",
+    "sub": "Dad's old guitar"
+   },
+   "fx": {}
+  },
+  {
+   "text": "I counted the coins. She was only eleven dollars short.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "leo": "think"
+   },
+   "card": {
+    "tag": "SHE NEEDS",
+    "big": "$11",
+    "sub": "more"
+   },
+   "fx": {}
+  },
+  {
+   "text": "And I had exactly eleven dollars in my pocket.",
+   "set": "street",
+   "cam": "murat",
+   "act": {
+    "leo": "happy"
+   },
+   "fx": {}
+  },
+  {
+   "text": "What we did next made our dad cry. Part two, tomorrow at one.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "leo": "happy",
+    "mia": "cheer"
+   },
+   "fx": {}
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "id": "lily1",
+ "grade": "b2",
+ "room": "c",
+ "voice_engine": "voicestudio",
+ "vs_voice": "en_kiz1",
+ "vs_lang": "en",
+ "looks": {
+  "lily": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "ponytail",
+   "hair": "#1d1d1d",
+   "shoes": "#1d1d1d",
+   "shirt": "#f2a900",
+   "bow": "#e0336b"
+  },
+  "sam": {
+   "style": "stickman",
+   "gender": "m",
+   "hairStyle": "bald",
+   "hair": "#d6d6d6",
+   "shirt": "#5a6b7a",
+   "shoes": "#1d1d1d",
+   "moustache": true,
+   "jacket": true
+  }
+ },
+ "lines": [
+  {
+   "text": "On my last day of school, I found a box with my name on it. It was hidden in the janitor's closet.",
+   "set": "school",
+   "cam": "door",
+   "act": {
+    "lily": "shock"
+   },
+   "sfx": [
+    "28"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "Inside were three hundred and sixty five tiny paper notes. All in my handwriting.",
+   "set": "school",
+   "cam": "desk",
+   "act": {
+    "lily": "shock"
+   },
+   "card": {
+    "tag": "INSIDE THE BOX",
+    "big": "365",
+    "sub": "notes in MY handwriting"
+   },
+   "sfx": [
+    "16"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "Every single one said the same two words. Good morning.",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "lily": "think"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Mr. Sam was the school janitor. Nobody ever looked at him. Not the kids, not the teachers.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "sam": "idle",
+    "lily": "idle"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Kids walked past him like he was invisible. Some even threw trash right next to his bucket.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "sam": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "One rainy morning in ninth grade, I saw him eating breakfast alone on the stairs.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "sam": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "So I wrote good morning on a tiny paper and left it on his mop bucket.",
+   "set": "school",
+   "cam": "desk",
+   "act": {
+    "lily": "happy"
+   },
+   "fx": {}
+  },
+  {
+   "text": "The next day, the bucket was shining. And there was a candy waiting for me.",
+   "set": "school",
+   "cam": "door",
+   "act": {
+    "lily": "laugh"
+   },
+   "sfx": [
+    "08"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "On my birthday, the candy was a tiny chocolate cake with one candle on top.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "lily": "happy"
+   },
+   "fx": {}
+  },
+  {
+   "text": "When I failed my math test, I still wrote good morning. That day, he left me two candies.",
+   "set": "school",
+   "cam": "desk",
+   "act": {
+    "lily": "cry"
+   },
+   "fx": {}
+  },
+  {
+   "text": "So I did it again. And again. Every single school day, for a whole year.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "lily": "happy"
+   },
+   "card": {
+    "tag": "EVERY DAY",
+    "big": "1 note",
+    "sub": "for a whole year"
+   },
+   "fx": {}
+  },
+  {
+   "text": "He never said a word. He just smiled and waved at me in the hallway.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "sam": "happy",
+    "lily": "happy"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Some mornings I almost forgot. Then I would run all the way back, just to leave the note.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "lily": "happy"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Then last month, Mr. Sam stopped coming to school. Nobody told us why.",
+   "set": "street",
+   "cam": "murat",
+   "act": {
+    "lily": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "I asked the principal. She only looked at me and said: He asked me not to tell you.",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "lily": "shock"
+   },
+   "fx": {}
+  },
+  {
+   "text": "And now, his closet was empty. Except for this box.",
+   "set": "school",
+   "cam": "door",
+   "act": {
+    "lily": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "He kept every single note. I thought he threw them away. My hands were shaking.",
+   "set": "school",
+   "cam": "desk",
+   "act": {
+    "lily": "cry"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Under the notes, there was an envelope. It said: Open this at graduation.",
+   "set": "school",
+   "cam": "desk",
+   "act": {
+    "lily": "shock"
+   },
+   "sfx": [
+    "16"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "Graduation is tomorrow. And I am so scared to open it.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "lily": "scared"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Part two, tomorrow at twelve.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "lily": "think"
+   },
+   "fx": {}
+  }
+ ]
+}

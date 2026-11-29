@@ -1,0 +1,422 @@
+{
+ "id": "kaan01",
+ "grade": "b2",
+ "room": "b",
+ "voice_engine": "voicestudio",
+ "vs_voice": "kaan",
+ "vs_lang": "tr",
+ "looks": {
+  "kaan": {
+   "style": "stickman",
+   "gender": "m",
+   "hairStyle": "curly",
+   "hair": "#1d1d1d",
+   "shirt": "#d64541",
+   "shoes": "#1d1d1d"
+  },
+  "baba": {
+   "style": "stickman",
+   "hair": "#3a2a1a",
+   "hairStyle": "short",
+   "shirt": "#4a78c2",
+   "jacket": true,
+   "moustache": true,
+   "shoes": "#1d1d1d"
+  },
+  "anne": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hair": "#4a3428",
+   "hairStyle": "long",
+   "shirt": "#b0476a",
+   "shoes": "#1d1d1d"
+  },
+  "dede": {
+   "style": "stickman",
+   "hair": "#e8e8e8",
+   "hairStyle": "bald",
+   "shirt": "#6b5a4a",
+   "jacket": true,
+   "moustache": true,
+   "shoes": "#1d1d1d"
+  },
+  "nine": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hair": "#d6d6d6",
+   "hairStyle": "curly",
+   "shirt": "#7b5ea7",
+   "shoes": "#1d1d1d"
+  },
+  "ogretmen": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "long",
+   "hair": "#6b3e26",
+   "shirt": "#2e8c86",
+   "shoes": "#1d1d1d"
+  },
+  "sinif_kiz": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "ponytail",
+   "hair": "#c98a3a",
+   "shirt": "#f2a900",
+   "bow": "#e0336b",
+   "shoes": "#1d1d1d"
+  },
+  "sinif_erkek": {
+   "style": "stickman",
+   "gender": "m",
+   "hairStyle": "short",
+   "hair": "#3a2a1a",
+   "shirt": "#3f6fb5",
+   "shoes": "#1d1d1d"
+  }
+ },
+ "lines": [
+  {
+   "text": "Gece yarısı televizyon kendiliğinden açıldı. Ekranda ben vardım. Ama yetmiş yaşında bir dede olarak.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "kaan": "shock"
+   },
+   "fx": {
+    "tvOn": true
+   },
+   "sfx": [
+    "13"
+   ]
+  },
+  {
+   "text": "Ve o yaşlı ben, ekrandan bana bakıp tek bir cümle söyledi.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kaan": "scared"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Evlat, bu evde herkes senin için yoruluyor. Ve sen hiçbirini görmüyorsun.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "kaan": "think"
+   },
+   "fx": {
+    "tvOn": true
+   },
+   "vs_voice": "aile_dede"
+  },
+  {
+   "text": "Bunun bir rüya olduğunu düşündüm. Çünkü ben mahallenin en avara çocuğuydum.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "kaan": "laugh"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Babam bana yeni bir telefon almıştı. Ben ona bir kere bile teşekkür etmemiştim.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kaan": "phone"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Mahallede topu camlara atar, komşuların zilini çalıp kaçardım.",
+   "set": "street",
+   "cam": "murat",
+   "act": {
+    "kaan": "laugh"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Annem her sabah saat beşte kalkar, bana kahvaltı hazırlardı.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "anne": "idle",
+    "kaan": "idle"
+   },
+   "sfx": [
+    "19"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "Oğlum kalk, yumurtan soğuyor. Çayını da koydum.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "anne": "talk",
+    "kaan": "idle"
+   },
+   "vs_voice": "aile_anne",
+   "speaker": "anne",
+   "fx": {}
+  },
+  {
+   "text": "Masaya bir de not bırakırdı. Oğlum, yemeğini ye, akşam görüşürüz. Notu okumadan çöpe atardım.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kaan": "idle"
+   },
+   "sfx": [
+    "16"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "Ben bir lokma alır, tabağı iterdim.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kaan": "angry"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Of anne, yine mi bu? Tuzu yok bunun, ben yemiyorum.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "kaan": "angry",
+    "anne": "sad"
+   },
+   "speaker": "kaan",
+   "fx": {}
+  },
+  {
+   "text": "Annem hiçbir şey demezdi. Sadece gülümser, tabağı toplar, işe giderdi.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "anne": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Okulda derse girmezdim. Girersem de bütün ders telefonla oynardım.",
+   "set": "school",
+   "cam": "desk",
+   "act": {
+    "kaan": "phone"
+   },
+   "sfx": [
+    "10"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "Önümde oturan kızın saçını çekmek en sevdiğim oyundu.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "kaan": "laugh",
+    "sinif_kiz": "angry"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Öğretmenler beni her gün azarlardı. Ben de her gün güler geçerdim.",
+   "set": "school",
+   "cam": "desk",
+   "act": {
+    "kaan": "laugh"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Hocam, yine saçımı çekti! Her gün aynı şey!",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "sinif_kiz": "angry",
+    "kaan": "laugh"
+   },
+   "vs_voice": "sinif_kiz",
+   "speaker": "sinif_kiz",
+   "fx": {}
+  },
+  {
+   "text": "Kaan, telefonu bırak ve sınıftan çık. Yarın velini görmek istiyorum.",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "ogretmen": "angry",
+    "kaan": "shy"
+   },
+   "vs_voice": "ogretmen",
+   "speaker": "ogretmen",
+   "fx": {}
+  },
+  {
+   "text": "Kanka, yine mi müdüre gidiyorsun? Bu hafta üçüncü oldu.",
+   "set": "school",
+   "cam": "door",
+   "act": {
+    "sinif_erkek": "laugh",
+    "kaan": "idle"
+   },
+   "vs_voice": "sinif_erkek",
+   "speaker": "sinif_erkek",
+   "fx": {}
+  },
+  {
+   "text": "Velim mi? Annemle babam gece onda eve gelirdi. Kimse okula gelemezdi.",
+   "set": "street",
+   "cam": "murat",
+   "act": {
+    "kaan": "idle"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Kapı açılır, ikisi de yorgunluktan konuşamadan içeri girerdi. Ama bize asla yorgun olduklarını söylemezlerdi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "anne": "sad",
+    "baba": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Akşam babam eve geldiğinde yüzü bembeyazdı. Ceketini asar, sessizce yemeğini yerdi.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "sad",
+    "kaan": "idle"
+   },
+   "fx": {}
+  },
+  {
+   "text": "İyiyim, iyiyim. Biraz yoğundu sadece. Siz yiyin.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "baba": "talk"
+   },
+   "vs_voice": "aile_baba",
+   "speaker": "baba",
+   "fx": {}
+  },
+  {
+   "text": "Dedem koltukta televizyon izler, ninem komşulara giderdi.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "dede": "idle",
+    "nine": "happy"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Dedem sabahları koyunları otlatır, akşamları arkadaşlarıyla tavla oynardı.",
+   "set": "street",
+   "cam": "wide",
+   "act": {
+    "dede": "happy"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Aman kuzum, yine mi aç çıktın evden? Gel sana bir şey koyayım.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "nine": "talk",
+    "kaan": "idle"
+   },
+   "vs_voice": "aile_nine",
+   "speaker": "nine",
+   "fx": {}
+  },
+  {
+   "text": "Ben duymazdım bile. Gece herkes uyuyunca dedemin cebinden gizlice sigarasını alırdım.",
+   "set": "home",
+   "cam": "floor",
+   "act": {
+    "kaan": "think"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Kim dokundu benim sigarama? Dün akşam paket doluydu.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "dede": "angry"
+   },
+   "vs_voice": "aile_dede",
+   "speaker": "dede",
+   "fx": {}
+  },
+  {
+   "text": "Dedem kimseden şüphelenmedi. Çünkü bu evde herkes bana güveniyordu.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kaan": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Kimse benden bir şey istemezdi. Ben de kimseye bir şey vermezdim.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "kaan": "idle",
+    "nine": "sad"
+   },
+   "fx": {}
+  },
+  {
+   "text": "İşte o gece, televizyon yine kendiliğinden açıldı.",
+   "set": "home",
+   "cam": "tv",
+   "act": {
+    "kaan": "shock"
+   },
+   "fx": {
+    "tvOn": true,
+    "lightsFlicker": true
+   },
+   "sfx": [
+    "46"
+   ]
+  },
+  {
+   "text": "Ekranda bu sefer annem vardı. Sabahın beşinde, mutfakta, tek başına ağlıyordu.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "anne": "cry",
+    "kaan": "shock"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Annem neden ağlıyordu? Yarın on birde yeni bölüm.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "kaan": "sad"
+   },
+   "fx": {}
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "id": "ucak1",
+ "grade": null,
+ "room": "b",
+ "tag": "ucak1",
+ "audio_url": "https://elevenlabsusercontent.com/database/workspace/c1471df4e3b54cce8c01a180cc159bbf/content_generation/QS4tpcRE4vgXc32nSwM2/bWKSgY2p30XkxMKv6icu/content.mp3?Expires=1795928400&KeyName=assets-cdn-key-1&Signature=MTb7uQ6Fm477oi16r50_FbStlxs=",
+ "looks": {
+  "can": {
+   "style": "stickman",
+   "gender": "m",
+   "hairStyle": "short",
+   "hair": "#1d1d1d",
+   "shirt": "#1f6fb2",
+   "shoes": "#1d1d1d"
+  },
+  "zeynep": {
+   "style": "stickman",
+   "gender": "f",
+   "dress": true,
+   "hairStyle": "ponytail",
+   "hair": "#1d1d1d",
+   "shoes": "#1d1d1d",
+   "shirt": "#e05a7a",
+   "bow": "#ffd166"
+  }
+ },
+ "lines": [
+  {
+   "text": "Uçak pencereleri neden hep yuvarlak? Çünkü bir zamanlar kare pencereli uçaklar havada parçalandı.",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "can": "point",
+    "zeynep": "shock"
+   },
+   "card": {
+    "tag": "BUNU BİLİYOR MUYDUN?",
+    "big": "KARE → YUVARLAK",
+    "sub": "Uçak pencereleri"
+   },
+   "sfx": [
+    "53"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "Yıl bin dokuz yüz elli dört. Dünyanın ilk yolcu jeti Comet, Akdeniz üzerinde aniden parçalandı.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "can": "talk",
+    "zeynep": "scared"
+   },
+   "card": {
+    "tag": "1954",
+    "big": "COMET",
+    "sub": "Dünyanın ilk yolcu jeti"
+   },
+   "sfx": [
+    "19"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "Üç ay sonra ikinci bir Comet daha düştü. İki kazada elli altı kişi hayatını kaybetti.",
+   "set": "school",
+   "cam": "desk",
+   "act": {
+    "zeynep": "sad",
+    "can": "sad"
+   },
+   "card": {
+    "tag": "2 KAZA",
+    "big": "56",
+    "sub": "kişi hayatını kaybetti"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Bütün Comet uçakları yere indirildi. Mühendisler bir uçağı dev bir su havuzuna koyup tekrar tekrar şişirdiler.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "can": "think",
+    "zeynep": "think"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Ve sonunda gördüler. Çatlaklar, köşeli açıklıkların tam köşesinden başlıyordu.",
+   "set": "school",
+   "cam": "board",
+   "act": {
+    "can": "point",
+    "zeynep": "shock"
+   },
+   "card": {
+    "tag": "SEBEP",
+    "big": "KÖŞELER",
+    "sub": "Çatlak tam köşede başladı"
+   },
+   "sfx": [
+    "15"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "Uçak her yükselişte içeriden bir balon gibi şişer. Bu basınç keskin köşelerde birikir.",
+   "set": "home",
+   "cam": "murat",
+   "act": {
+    "can": "talk"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Her uçuşta minicik çatlak biraz daha büyür. Buna metal yorgunluğu denir.",
+   "set": "home",
+   "cam": "baba",
+   "act": {
+    "zeynep": "think",
+    "can": "talk"
+   },
+   "card": {
+    "tag": "YENİ KELİME",
+    "big": "Metal yorgunluğu",
+    "sub": "Tekrar eden yük, metali çatlatır"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Yuvarlak köşede ise basınç her yöne eşit dağılır. Biriken tek bir nokta yoktur.",
+   "set": "home",
+   "cam": "wide",
+   "act": {
+    "can": "happy",
+    "zeynep": "happy"
+   },
+   "fx": {}
+  },
+  {
+   "text": "O günden beri yapılan bütün yolcu uçaklarının pencereleri yuvarlak ya da oval.",
+   "set": "street",
+   "cam": "murat",
+   "act": {
+    "zeynep": "happy"
+   },
+   "card": {
+    "tag": "BUGÜN",
+    "big": "YUVARLAK, OVAL",
+    "sub": "Bütün yolcu uçakları"
+   },
+   "sfx": [
+    "08"
+   ],
+   "fx": {}
+  },
+  {
+   "text": "Bir dahaki uçuşunda pencereye bak. O küçük yuvarlak şekil, seni koruyor.",
+   "set": "street",
+   "cam": "medium",
+   "act": {
+    "can": "happy",
+    "zeynep": "laugh"
+   },
+   "fx": {}
+  },
+  {
+   "text": "Part iki ister misin? Yorumlara yaz.",
+   "set": "school",
+   "cam": "wide",
+   "act": {
+    "can": "cheer",
+    "zeynep": "cheer"
+   },
+   "sfx": [
+    "48"
+   ],
+   "fx": {}
+  }
+ ]
+}
