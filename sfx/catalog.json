@@ -189,7 +189,7 @@
   "file": "sfx/73_huss_meme.wav",
   "url": "https://www.myinstants.com/media/sounds/huss-huss-huss_7osWTrd.mp3",
   "name": "huss_meme",
-  "use": "Namiq'in seçtiği HUSS sesi (myinstants \"huss huss huss!\") — para/eşya alma, paket kapatma, HUSS anları. Yoksa 72 kullanılır.",
+  "use": "Namiq'in myinstants \"huss huss huss!\" sesi (orijinal 2,8 sn, başında sessizlik var)",
   "fallback": "72"
  },
  "74": {
@@ -197,5 +197,26 @@
   "url": "https://www.myinstants.com/media/sounds/romanceeeeeeeeeeeeee.mp3",
   "name": "romance",
   "use": "Namiq: AŞK/romantik anlarda bu ses (myinstants \"romanceeeeeeeeeeeeee\")."
+ },
+ "75": {
+  "file": "sfx/75_huss_tek.wav",
+  "name": "huss_tek",
+  "use": "Namiq'in sesinden TEK \"huss\" — para/eşya alma, paket kapatma (otomatik)",
+  "dur": 0.22,
+  "fallback": "72"
+ },
+ "76": {
+  "file": "sfx/76_huss_uclu.wav",
+  "name": "huss_uclu",
+  "use": "Namiq'in sesinden \"huss huss huss\" (0,57 sn)",
+  "dur": 0.57,
+  "fallback": "71"
+ },
+ "77": {
+  "file": "sfx/77_huss_tam.wav",
+  "name": "huss_tam",
+  "use": "Namiq'in sesi tam (iki kez huss-huss-huss, 1,6 sn) — çok para / huss serisi anları",
+  "dur": 1.59,
+  "fallback": "71"
  }
 }

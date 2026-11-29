@@ -29,5 +29,5 @@ DURDURULDU: Kaan 20 bölüm dizisi (aile20) — 2. bölüm YOK. glowup10 ve lily
 
 ## 29 Kasım 22:10 ek kurallar
 - Videolar 60 fps (4K). (YouTube en fazla 60 fps oynatıyor; 90 fps yüklense de 60'a düşer.)
-- HUSS sesi = Namiq'in seçtiği myinstants "huss huss huss!" (sfx 73, render sırasında indirilir; inmezse 72). Para/eşya alma ve paket kapatmada otomatik.
+- HUSS sesi = SADECE Namiq'in seçtiği myinstants "huss huss huss!" sesi (depoda): 75 tek huss (para/eşya alma, paket kapatma — otomatik), 76 üçlü, 77 tam seri. Benim sentetik seslerimi (70-72) kullanma.
 - AŞK / romantik anlarda (biri birine aşık olunca, kalp, utangaç bakış) sfx 74 "romanceeeee" kullan: satıra "sfx": ["74"].
