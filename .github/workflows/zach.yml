@@ -1,0 +1,33 @@
+name: zach
+# Renders a /zach-d-films (three.js) project in headless Chromium with software WebGL.
+# Push jobs/zach.txt with "<project_dir> [fps] [from] [to]" (project dir inside the repo, e.g. animation-skills/skills/zach-d-films/engine).
+on:
+  push:
+    paths: ['jobs/zach.txt']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: kit
+        run: |
+          cd animation-skills/kit && npm install --silent --no-audit --no-fund && npx --yes playwright install --with-deps chromium > /dev/null
+      - name: render
+        run: |
+          read P FPS FROM TO < jobs/zach.txt
+          ln -s "$GITHUB_WORKSPACE/animation-skills/kit/node_modules" "$P/node_modules"
+          mkdir -p out
+          cd "$P"
+          GL=swiftshader node render.mjs stills 1.5,6.8,14 "$GITHUB_WORKSPACE/out/stills" 2>&1 | tail -20
+          GL=swiftshader node render.mjs video "$GITHUB_WORKSPACE/out/clip.mp4" ${FPS:-30} ${FROM:-0} ${TO:-} 2>&1 | tail -40
+      - name: publish
+        if: always()
+        run: gh release create "zach-${{ github.run_id }}" out/clip.mp4 out/stills/* --title zach --notes "zach-d-films render" --latest=false || true
