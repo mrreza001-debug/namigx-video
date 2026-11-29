@@ -1,0 +1,28 @@
+name: fetchsfx
+on:
+  push:
+    paths: ['jobs/fetchsfx.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: download sounds listed with "url" in sfx/catalog.json and save them in the repo
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          for k, v in json.load(open('sfx/catalog.json')).items():
+              if not v.get('url'): continue
+              subprocess.run(['curl', '-sSfL', '-m', '60', '-A', 'Mozilla/5.0', '-e', 'https://www.myinstants.com/', '-o', f'/tmp/{k}.mp3', v['url']], check=True)
+              subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'/tmp/{k}.mp3', '-ar', '48000', '-ac', '1', v['file']], check=True)
+              print('saved', k, v['file'])
+          PY
+          ls -la sfx/7*.wav
+          git config user.name namigx-bot; git config user.email namigx@users.noreply.github.com
+          git add sfx/ && git commit -qm "myinstants sounds saved" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
