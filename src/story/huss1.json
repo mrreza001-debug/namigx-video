@@ -1,0 +1,794 @@
+{
+ "id": "huss1",
+ "engine": "mult",
+ "charStyle": "block",
+ "note": "12:00 (30 Kas) — PARODİ / kurgu: HUSS şehri. Namiq 29 Kas 15:12 isteği.",
+ "grade": "b2",
+ "room": "b",
+ "voice_engine": "voicestudio",
+ "vs_voice": "en_erkek1",
+ "vs_lang": "en",
+ "looks": {
+  "me": {
+   "skin": "#e9b98c",
+   "hair": {
+    "style": "side",
+    "color": "#3b2414"
+   },
+   "top": {
+    "type": "hoodie",
+    "color": "#2f6fd1"
+   },
+   "bottom": {
+    "type": "jeans",
+    "color": "#33415e"
+   },
+   "shoes": "#f2f2f2",
+   "sneakers": 1,
+   "seed": 1
+  },
+  "nana": {
+   "age": "old",
+   "gender": "f",
+   "skin": "#efc3a0",
+   "hair": {
+    "style": "bun",
+    "color": "#e2e2e2"
+   },
+   "glasses": 1,
+   "top": {
+    "type": "cardigan",
+    "color": "#b26fa8",
+    "inner": "#f6e8f0"
+   },
+   "bottom": {
+    "type": "longskirt",
+    "color": "#6a4a7a"
+   },
+   "seed": 2
+  },
+  "baby": {
+   "build": "kid",
+   "skin": "#f3c9a0",
+   "hair": {
+    "style": "curly",
+    "color": "#4a2d18"
+   },
+   "top": {
+    "type": "tshirt",
+    "color": "#ffcf1a",
+    "print": "$",
+    "color2": "#2fae4a"
+   },
+   "bottom": {
+    "type": "shorts",
+    "color": "#3a7be0"
+   },
+   "sneakers": 1,
+   "shoes": "#e8302a",
+   "seed": 3
+  },
+  "dad": {
+   "skin": "#e2a878",
+   "hair": {
+    "style": "short",
+    "color": "#2a1a10"
+   },
+   "moustache": "#2a1a10",
+   "top": {
+    "type": "shirt",
+    "color": "#7a8a9a"
+   },
+   "bottom": {
+    "type": "trousers",
+    "color": "#3a3a3a"
+   },
+   "seed": 4
+  },
+  "huss": {
+   "build": "tall",
+   "skin": "#d8a070",
+   "hair": {
+    "style": "short",
+    "color": "#111"
+   },
+   "glasses": 1,
+   "sunglasses": 1,
+   "top": {
+    "type": "suit",
+    "color": "#1d1d2a",
+    "tie": "#ffcc1a"
+   },
+   "bottom": {
+    "type": "trousers",
+    "color": "#1d1d2a"
+   },
+   "shoes": "#111",
+   "watch": 1,
+   "hat": "crown",
+   "seed": 5
+  },
+  "worker": {
+   "skin": "#c98c5f",
+   "hair": {
+    "style": "short",
+    "color": "#1a1008"
+   },
+   "top": {
+    "type": "uniform",
+    "color": "#e8302a",
+    "badge": "CREW"
+   },
+   "bottom": {
+    "type": "trousers",
+    "color": "#2a2a2a"
+   },
+   "hat": "cap",
+   "hatColor": "#ffcc1a",
+   "apron": "#2a2a2a",
+   "seed": 6
+  }
+ },
+ "lines": [
+  {
+   "text": "In my town, you get one dollar for every second you sleep.",
+   "scene": {
+    "bg": "living",
+    "props": [
+     {
+      "type": "bed",
+      "x": 540,
+      "y": 1350,
+      "s": 1.1
+     },
+     {
+      "type": "zzz",
+      "x": 330,
+      "y": 1150
+     },
+     {
+      "type": "counter",
+      "x": 540,
+      "y": 420,
+      "from": 0,
+      "to": 9,
+      "prefix": "$",
+      "dur": 3.5,
+      "label": "SLEEP = $1 / SECOND"
+     }
+    ],
+    "actors": [
+     {
+      "id": "me",
+      "x": 740,
+      "y": 1262,
+      "s": 0.52,
+      "rot": -90,
+      "face": "exhausted",
+      "pose": "idle",
+      "mouth": 0,
+      "z": 1400
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.2,
+      1.0
+     ],
+     "center": [
+      540,
+      1150
+     ]
+    }
+   },
+   "sfx": [
+    "53"
+   ]
+  },
+  {
+   "text": "And one more dollar every single time you say HUSS!",
+   "scene": {
+    "bg": "living",
+    "props": [
+     {
+      "type": "pop",
+      "text": "HUSS!",
+      "at": 1.9,
+      "y": 620
+     },
+     {
+      "type": "money",
+      "x": 540,
+      "y": 900,
+      "n": 6
+     }
+    ],
+    "actors": [
+     {
+      "id": "me",
+      "x": 540,
+      "y": 1650,
+      "s": 0.75,
+      "pose": "cheer",
+      "face": "excited",
+      "holdR": "money"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.15
+     ],
+     "center": [
+      540,
+      1200
+     ]
+    }
+   },
+   "grab": 1.9
+  },
+  {
+   "text": "My grandma passed away fifteen years ago. So technically, she has been sleeping for fifteen years.",
+   "scene": {
+    "bg": "sky",
+    "props": [
+     {
+      "type": "cloud",
+      "x": 540,
+      "y": 1300,
+      "s": 3.2
+     },
+     {
+      "type": "zzz",
+      "x": 260,
+      "y": 1000
+     },
+     {
+      "type": "svg",
+      "x": 330,
+      "y": 1080,
+      "svg": "<ellipse cx=\"0\" cy=\"0\" rx=\"90\" ry=\"20\" fill=\"none\" stroke=\"#ffcc1a\" stroke-width=\"14\"/>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "nana",
+      "x": 760,
+      "y": 1215,
+      "s": 0.55,
+      "rot": -90,
+      "face": "happy",
+      "mouth": 0,
+      "z": 1400
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "center": [
+      540,
+      1100
+     ]
+    }
+   },
+   "card": {
+    "tag": "GRANDMA",
+    "big": "15 YEARS"
+   }
+  },
+  {
+   "text": "Fifteen years, times three hundred sixty five days, times twenty four hours, times thirty six hundred seconds.",
+   "scene": {
+    "bg": "street",
+    "props": [
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 420,
+      "value": "15 × 365",
+      "label": "YEARS × DAYS"
+     },
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 720,
+      "value": "× 24 × 3600",
+      "label": "HOURS × SECONDS"
+     }
+    ],
+    "actors": [
+     {
+      "id": "me",
+      "x": 540,
+      "y": 1650,
+      "s": 0.7,
+      "pose": "explain",
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.05,
+      1.0
+     ],
+     "center": [
+      540,
+      1000
+     ]
+    }
+   }
+  },
+  {
+   "text": "That is four hundred seventy three million, three hundred sixty four thousand dollars.",
+   "scene": {
+    "bg": "living",
+    "props": [
+     {
+      "type": "counter",
+      "x": 540,
+      "y": 520,
+      "from": 0,
+      "to": 473364000,
+      "prefix": "$",
+      "dur": 3.2,
+      "label": "GRANDMA'S MONEY"
+     },
+     {
+      "type": "money",
+      "x": 540,
+      "y": 1000,
+      "n": 14
+     }
+    ],
+    "actors": [
+     {
+      "id": "me",
+      "x": 540,
+      "y": 1700,
+      "s": 0.72,
+      "pose": "shock",
+      "face": "dollar"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "center": [
+      540,
+      1100
+     ],
+     "shake": [
+      0,
+      0.4
+     ]
+    }
+   },
+   "sfx": [
+    "48"
+   ]
+  },
+  {
+   "text": "Huss huss huss huss huss huss huss huss!",
+   "scene": {
+    "bg": "sky",
+    "props": [
+     {
+      "type": "cloud",
+      "x": 540,
+      "y": 1300,
+      "s": 3.2
+     },
+     {
+      "type": "money",
+      "x": 540,
+      "y": 900,
+      "n": 22
+     },
+     {
+      "type": "pop",
+      "text": "HUSS!",
+      "at": 0.1,
+      "y": 520
+     },
+     {
+      "type": "pop",
+      "text": "HUSS!",
+      "at": 0.7,
+      "x": 360,
+      "y": 700
+     },
+     {
+      "type": "pop",
+      "text": "HUSS!",
+      "at": 1.3,
+      "x": 720,
+      "y": 560
+     },
+     {
+      "type": "pop",
+      "text": "HUSS!",
+      "at": 1.9,
+      "y": 760
+     }
+    ],
+    "actors": [
+     {
+      "id": "nana",
+      "x": 540,
+      "y": 1350,
+      "s": 0.65,
+      "pose": "excited",
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.1,
+      1.25
+     ],
+     "center": [
+      540,
+      1100
+     ],
+     "shake": 0.5
+    }
+   },
+   "sfx": [
+    {
+     "id": "71",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "My little brother is two years old. His very first word was HUSS.",
+   "scene": {
+    "bg": "living",
+    "props": [
+     {
+      "type": "pop",
+      "text": "HUSS!",
+      "at": 2.6,
+      "y": 760
+     }
+    ],
+    "actors": [
+     {
+      "id": "baby",
+      "x": 540,
+      "y": 1620,
+      "s": 0.62,
+      "pose": "cheer",
+      "face": "happy",
+      "holdR": "money"
+     },
+     {
+      "id": "dad",
+      "x": 860,
+      "y": 1660,
+      "s": 0.6,
+      "pose": "surprised",
+      "face": "surprised"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.2
+     ],
+     "center": [
+      600,
+      1350
+     ]
+    }
+   },
+   "grab": 2.6
+  },
+  {
+   "text": "Now every time he talks, he gets paid. He is richer than my dad.",
+   "scene": {
+    "bg": "living",
+    "props": [
+     {
+      "type": "money",
+      "x": 300,
+      "y": 1200,
+      "n": 10
+     },
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 420,
+      "value": "$ 8,402",
+      "label": "BABY: TODAY"
+     }
+    ],
+    "actors": [
+     {
+      "id": "baby",
+      "x": 330,
+      "y": 1620,
+      "s": 0.62,
+      "pose": "excited",
+      "face": "dollar"
+     },
+     {
+      "id": "dad",
+      "x": 780,
+      "y": 1660,
+      "s": 0.66,
+      "pose": "cry",
+      "face": "cry"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.08
+     ],
+     "center": [
+      540,
+      1300
+     ]
+    }
+   }
+  },
+  {
+   "text": "But who pays all this money? One man. His name is Huss.",
+   "scene": {
+    "bg": "street",
+    "props": [
+     {
+      "type": "money",
+      "x": 540,
+      "y": 800,
+      "n": 8
+     }
+    ],
+    "actors": [
+     {
+      "id": "huss",
+      "x": 540,
+      "y": 1650,
+      "s": 0.78,
+      "pose": "evil",
+      "face": "evil"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.3,
+      1.0
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   },
+   "card": {
+    "tag": "THE MAN",
+    "big": "MR. HUSS"
+   }
+  },
+  {
+   "text": "So every time we say HUSS, we are just calling his name.",
+   "scene": {
+    "bg": "street",
+    "props": [
+     {
+      "type": "pop",
+      "text": "HUSS?",
+      "at": 1.2,
+      "y": 640,
+      "color": "#ffffff"
+     }
+    ],
+    "actors": [
+     {
+      "id": "huss",
+      "x": 760,
+      "y": 1650,
+      "s": 0.72,
+      "pose": "shrug",
+      "face": "confused",
+      "flip": 1
+     },
+     {
+      "id": "me",
+      "x": 280,
+      "y": 1650,
+      "s": 0.66,
+      "pose": "wave",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "center": [
+      540,
+      1300
+     ]
+    }
+   }
+  },
+  {
+   "text": "Even at McDonald's.",
+   "scene": {
+    "bg": "burgerExt",
+    "bgOpt": {
+     "name": "McDonald's"
+    },
+    "cam": {
+     "zoom": [
+      1.0,
+      1.3
+     ],
+     "center": [
+      540,
+      1000
+     ]
+    }
+   }
+  },
+  {
+   "text": "Every time the worker closes a bag, he says HUSS.",
+   "scene": {
+    "bg": "burgerIn",
+    "bgOpt": {
+     "name": "McDonald's"
+    },
+    "props": [
+     {
+      "type": "bagRain",
+      "x": 540,
+      "y": 1320,
+      "y0": 520,
+      "n": 6,
+      "every": 0.5,
+      "s": 0.8
+     },
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 3000,
+      "svg": "<rect x=\"0\" y=\"1320\" width=\"1080\" height=\"80\" fill=\"#e8302a\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"0\" y=\"1400\" width=\"1080\" height=\"520\" fill=\"#c4221c\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"0\" y=\"1300\" width=\"1080\" height=\"30\" fill=\"#f2f2f2\" stroke=\"#2a1608\" stroke-width=\"6\"/>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "worker",
+      "x": 800,
+      "y": 1760,
+      "s": 0.7,
+      "pose": "hold",
+      "face": "determined",
+      "z": 2000
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.08
+     ],
+     "center": [
+      540,
+      1100
+     ]
+    }
+   }
+  },
+  {
+   "text": "Huss. Huss. Huss. Huss. Huss.",
+   "scene": {
+    "bg": "burgerIn",
+    "bgOpt": {
+     "name": "McDonald's"
+    },
+    "props": [
+     {
+      "type": "bagRain",
+      "x": 540,
+      "y": 1320,
+      "y0": 520,
+      "n": 8,
+      "every": 0.3,
+      "s": 0.8
+     },
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 3000,
+      "svg": "<rect x=\"0\" y=\"1320\" width=\"1080\" height=\"80\" fill=\"#e8302a\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"0\" y=\"1400\" width=\"1080\" height=\"520\" fill=\"#c4221c\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"0\" y=\"1300\" width=\"1080\" height=\"30\" fill=\"#f2f2f2\" stroke=\"#2a1608\" stroke-width=\"6\"/>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "worker",
+      "x": 800,
+      "y": 1760,
+      "s": 0.7,
+      "pose": "hold",
+      "face": "excited",
+      "z": 2000
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.1,
+      1.2
+     ],
+     "center": [
+      540,
+      1100
+     ],
+     "shake": 0.3
+    }
+   }
+  },
+  {
+   "text": "So next time someone says HUSS, now you know. Somebody just got paid.",
+   "scene": {
+    "bg": "street",
+    "props": [
+     {
+      "type": "money",
+      "x": 540,
+      "y": 900,
+      "n": 12
+     },
+     {
+      "type": "pop",
+      "text": "HUSS!",
+      "at": 2.8,
+      "y": 600
+     }
+    ],
+    "actors": [
+     {
+      "id": "me",
+      "x": 360,
+      "y": 1650,
+      "s": 0.68,
+      "pose": "point",
+      "face": "happy",
+      "holdR": "money"
+     },
+     {
+      "id": "huss",
+      "x": 800,
+      "y": 1650,
+      "s": 0.7,
+      "pose": "cheer",
+      "face": "laugh",
+      "flip": 1
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.15,
+      1.0
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   },
+   "grab": 2.8
+  }
+ ],
+ "meta": {
+  "title": "Get Paid $1 Every Time You Say HUSS 💸 (Parody)",
+  "desc": "In this town, sleeping pays $1 a second and every HUSS pays $1… so how rich is grandma? 😂 This is a PARODY / fiction — not real."
+ }
+}

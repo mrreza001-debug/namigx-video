@@ -323,99 +323,6 @@ export function sparkle(x, y, t, s = 1) { const k = (S(t * 6 + x) + 1) / 2; retu
 export function speedLines(t, cx = 540, cy = 960, o = 0.6) { let s = ''; for (let i = 0; i < 26; i++) { const a = i * 13.8 * R + t, r0 = 520 + (i % 3) * 60; s += `<path d="M${cx + Math.cos(a) * r0} ${cy + Math.sin(a) * r0} L${cx + Math.cos(a) * 1400} ${cy + Math.sin(a) * 1400}" stroke="#fff" stroke-width="${6 + (i % 3) * 4}" opacity="${o}"/>`; } return s; }
 export function impact(t, x, y) { const k = clamp(t / 0.4); return `<g transform="translate(${x} ${y}) scale(${0.3 + k * 1.4})" opacity="${1 - k}"><path d="M0 -120 L30 -40 L120 -60 L50 10 L110 90 L20 50 L0 130 L-20 50 L-110 90 L-50 10 L-120 -60 L-30 -40Z" fill="#ffe14a" stroke="${OL}" stroke-width="8"/></g>`; }
 
-// ================================================================ BLOCKY AVATARS (Namiq 29 Nov: "Roblox-like" characters)
-// Original blocky avatar style (NOT any specific Roblox character, no logos): cube head, box torso/limbs, pseudo-3D sides.
-// Same look/st interface as person(). Feet at (0,0); height ≈ 620 at s=1.
-function cube(x, y, w, h, d, c, extra = '') { // front rect at (x,y) w*h, side depth d to the right/up (pseudo 3D)
-  return `<path d="M${x + w} ${y} L${x + w + d} ${y - d * .6} L${x + w + d} ${y + h - d * .6} L${x + w} ${y + h}Z" fill="${shade(c, -.28)}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`
-    + `<path d="M${x} ${y} L${x + d} ${y - d * .6} L${x + w + d} ${y - d * .6} L${x + w} ${y}Z" fill="${shade(c, .22)}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`
-    + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}" stroke="${OL}" stroke-width="7"/>${extra}`;
-}
-function blockLimb(px, py, ang, w, h, c, lower = null, hand = null) { // limb hanging from pivot (px,py), rotated by ang deg
-  return `<g transform="translate(${px} ${py}) rotate(${-ang})">${cube(-w / 2, 0, w, h, 14, c)}${lower ? `<rect x="${-w / 2}" y="${h * lower.from}" width="${w}" height="${h * (1 - lower.from)}" rx="6" fill="${lower.c}" stroke="${OL}" stroke-width="7"/>` : ''}${hand ? `<rect x="${-w / 2 + 2}" y="${h - 4}" width="${w - 4}" height="${w * .7}" rx="10" fill="${hand}" stroke="${OL}" stroke-width="6"/>` : ''}</g>`;
-}
-const BPOSE = { idle: [6, 6], talk: [8, 40], explain: [55, 50], point: [6, 88], wave: [6, 160], cheer: [165, 165], shock: [120, 120], scared: [100, 100], cry: [140, 140], sad: [2, 2], tired: [0, 0], think: [10, 130], angry: [40, 40], hug: [80, 80], carry: [70, 70], phone: [6, 140], shy: [20, 20], eat: [6, 110], hold: [60, 60], pray: [150, 150], stop: [6, 90] };
-export function blocky(look, st = {}) {
-  const L = { gender: 'm', age: 'adult', skin: '#f2c49a', ...look };
-  const t = st.t || 0, face = st.face || 'neutral', pose = st.pose || 'idle';
-  const top = L.top || { type: 'tshirt', color: '#3f6fb5' }, bot = L.bottom || { type: 'trousers', color: '#2c3550' };
-  const kid = L.age === 'kid', old = L.age === 'old', fem = L.gender === 'f';
-  const k = kid ? 0.78 : 1, walk = st.walk;
-  const bob = walk != null ? -Math.abs(S(walk)) * 10 : (pose === 'cheer' ? -Math.abs(S(t * 7)) * 18 : S(t * 2.2) * 2);
-  let s = `<g transform="scale(${st.flip ? -1 : 1} 1)"><ellipse cx="10" cy="4" rx="${120 * k}" ry="18" fill="#2a1004" opacity=".22"/><g transform="translate(0 ${bob}) scale(${k})">`;
-  // legs
-  const legC = bot.type === 'shorts' || bot.type === 'skirt' ? (L.tights || L.skin) : bot.color;
-  for (const side of [-1, 1]) {
-    const a = walk != null ? S(walk + (side > 0 ? Math.PI : 0)) * 28 : (pose.startsWith('sit') ? 80 * -1 : 0);
-    s += blockLimb(side * 34, -250, a * (side > 0 ? 1 : 1), 62, 250, legC, bot.type === 'shorts' ? null : null);
-    if (bot.type === 'shorts') s += `<g transform="translate(${side * 34} -250) rotate(${-a})">${cube(-31, 0, 62, 90, 14, bot.color)}</g>`;
-    s += `<g transform="translate(${side * 34} -250) rotate(${-a})"><rect x="-34" y="214" width="76" height="40" rx="12" fill="${L.shoes || '#1d1d1d'}" stroke="${OL}" stroke-width="6"/>${L.sneakers ? '<rect x="-34" y="242" width="76" height="10" rx="4" fill="#fff"/>' : ''}</g>`;
-  }
-  if (bot.type === 'skirt' || bot.type === 'longskirt' || top.type === 'dress') { const c = top.type === 'dress' ? top.color : bot.color, len = bot.type === 'longskirt' || old ? 200 : 110; s += `<path d="M-72 -262 L72 -262 L${96} ${-262 + len} L-96 ${-262 + len}Z" fill="${c}" stroke="${OL}" stroke-width="7"/><path d="M72 -262 L86 -270 L110 ${-270 + len} L96 ${-262 + len}Z" fill="${shade(c, -.28)}" stroke="${OL}" stroke-width="6"/>`; }
-  // torso
-  const tc = top.color;
-  let torsoX = '';
-  if (top.type === 'suit' || top.type === 'uniform') torsoX = `<path d="M-30 -500 L0 -420 L30 -500Z" fill="#fbf6ec" stroke="${OL}" stroke-width="5"/>${top.tie ? `<path d="M-10 -490 L-14 -400 L0 -384 L14 -400 L10 -490Z" fill="${top.tie}" stroke="${OL}" stroke-width="5"/>` : ''}<path d="M-30 -500 L-50 -430 L-20 -420 L0 -380 M30 -500 L50 -430 L20 -420 L0 -380" stroke="${shade(tc, -.35)}" stroke-width="7" fill="none"/>`;
-  else if (top.type === 'hoodie') torsoX = `<path d="M-50 -500 Q0 -540 50 -500" stroke="${shade(tc, -.3)}" stroke-width="16" fill="none"/><rect x="-50" y="-340" width="100" height="44" rx="8" fill="${shade(tc, -.12)}" stroke="${OL}" stroke-width="5"/>`;
-  else if (top.type === 'shirt' || top.type === 'blouse') torsoX = `<path d="M-28 -500 L-6 -470 L-34 -460Z M28 -500 L6 -470 L34 -460Z" fill="#fff" stroke="${OL}" stroke-width="4"/>` + [0, 1, 2].map(i => `<circle cx="0" cy="${-450 + i * 50}" r="5" fill="#fff" stroke="${OL}" stroke-width="2"/>`).join('');
-  else if (top.type === 'tshirt' && top.print) torsoX = `<text x="0" y="-380" font-family="Arial Black,'Liberation Sans',sans-serif" font-weight="900" font-size="46" text-anchor="middle" fill="${top.color2 || '#fff'}" stroke="${OL}" stroke-width="2">${top.print}</text>`;
-  if (L.apron) torsoX += `<rect x="-62" y="-470" width="124" height="230" rx="10" fill="${L.apron}" stroke="${OL}" stroke-width="6"/>`;
-  s += cube(-78, -510, 156, 260, 20, tc, torsoX);
-  // arms
-  const P = BPOSE[pose] || BPOSE.idle;
-  for (const side of [-1, 1]) {
-    let a = side < 0 ? P[0] : P[1];
-    if (pose === 'talk' && side > 0) a += S(t * 4) * 18;
-    if (pose === 'explain') a += S(t * 3 + side) * 14;
-    if (pose === 'wave' && side > 0) a += S(t * 10) * 20;
-    if (walk != null) a = S(walk + (side > 0 ? 0 : Math.PI)) * 30;
-    const sleeveShort = top.type === 'tshirt' || top.type === 'dress';
-    s += blockLimb(side * 106, -500, side * a, 56, 230, sleeveShort ? L.skin : tc, sleeveShort ? null : null, L.skin);
-    if (sleeveShort) s += `<g transform="translate(${side * 106} -500) rotate(${-side * a})">${cube(-30, 0, 60, 80, 14, tc)}</g>`;
-    const hold = side > 0 ? st.holdR : st.holdL;
-    if (hold) { const ang = side * a * R; s += `<g transform="translate(${side * 106 + S(ang) * 250} ${-500 + Cc(ang) * 250}) scale(.9)">${hold}</g>`; }
-  }
-  // head (cube) + face
-  const tilt = (pose === 'sad' || pose === 'cry' ? 6 : 0) + (pose === 'think' ? -6 : 0) + S(t * 1.3) * 1.5;
-  s += `<g transform="translate(0 -520) rotate(${tilt})">`;
-  s += `<rect x="-22" y="-26" width="44" height="30" fill="${shade(L.skin, -.12)}" stroke="${OL}" stroke-width="6"/>`;
-  const hx = -92, hy = -196, hw = 184, hh = 176;
-  if (L.hat === 'headscarf') s += cube(hx - 16, hy - 16, hw + 32, hh + 50, 22, L.hatColor || '#8a4a6a');
-  s += cube(hx, hy, hw, hh, 22, L.skin);
-  // hair
-  const hc = (L.hair && L.hair.color) || '#2a1a10', hs = (L.hair && L.hair.style) || (fem ? 'long' : 'short');
-  if (L.hat !== 'headscarf' && hs !== 'bald' && hs !== 'none') {
-    s += `<path d="M${hx - 6} ${hy + 40} L${hx - 6} ${hy - 6} L${hx + hw + 6} ${hy - 6} L${hx + hw + 6} ${hy + 30} L${hx + hw - 30} ${hy + 18} L${hx + 40} ${hy + 30} Z" fill="${hc}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><path d="M${hx - 6} ${hy - 6} L${hx + 16} ${hy - 20} L${hx + hw + 28} ${hy - 20} L${hx + hw + 6} ${hy - 6}Z" fill="${shade(hc, .2)}" stroke="${OL}" stroke-width="6"/>`;
-    if (hs === 'long' || hs === 'ponytail' || hs === 'bun') s += `<rect x="${hx - 14}" y="${hy}" width="24" height="${hh + 60}" rx="8" fill="${hc}" stroke="${OL}" stroke-width="6"/><rect x="${hx + hw - 4}" y="${hy}" width="24" height="${hh + 60}" rx="8" fill="${shade(hc, -.2)}" stroke="${OL}" stroke-width="6"/>`;
-    if (hs === 'ponytail') s += `<rect x="${hx + hw + 10}" y="${hy + 10}" width="34" height="110" rx="14" fill="${hc}" stroke="${OL}" stroke-width="6"/><rect x="${hx + hw + 6}" y="${hy + 6}" width="42" height="18" rx="6" fill="${L.bow || '#e0336b'}" stroke="${OL}" stroke-width="4"/>`;
-    if (hs === 'spiky' || hs === 'curly') for (let i = 0; i < 5; i++) s += `<path d="M${hx + i * 36} ${hy - 6} L${hx + 18 + i * 36} ${hy - 44} L${hx + 36 + i * 36} ${hy - 6}Z" fill="${hc}" stroke="${OL}" stroke-width="5"/>`;
-  }
-  if (old) s += `<path d="M${hx + 20} ${hy + 40} l24 0 M${hx + hw - 44} ${hy + 40} l24 0 M${hx + 26} ${hy + 118} l14 10 M${hx + hw - 40} ${hy + 118} l-14 10" stroke="${shade(L.skin, -.35)}" stroke-width="4"/>`;
-  // face (classic blocky avatar face: oval eyes, curved smile) — expressions
-  const ex = [-34, 34], ey = hy + 74, blink = ((t * 1000 + (look.seed || 0) * 777) % 3700) < 130;
-  for (const x of ex) {
-    if (blink || face === 'happy' || face === 'laugh') s += `<path d="M${x - 14} ${ey + 4} Q${x} ${ey - 12} ${x + 14} ${ey + 4}" stroke="${OL}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
-    else if (face === 'dollar') s += `<text x="${x}" y="${ey + 14}" font-family="Arial Black,sans-serif" font-size="40" font-weight="900" text-anchor="middle" fill="#2f9a3a">$</text>`;
-    else { const big = face === 'shock' || face === 'scared'; s += `<ellipse cx="${x}" cy="${ey}" rx="${big ? 15 : 11}" ry="${big ? 20 : 16}" fill="#1a0e06"/><circle cx="${x + 4}" cy="${ey - 6}" r="4.5" fill="#fff"/>`; }
-  }
-  const BR = { angry: [[-50, -20, ey - 30, ey - 22], [20, 50, ey - 22, ey - 30]], sad: [[-50, -20, ey - 24, ey - 32], [20, 50, ey - 32, ey - 24]], cry: [[-50, -20, ey - 24, ey - 34], [20, 50, ey - 34, ey - 24]], shock: [[-50, -20, ey - 38, ey - 38], [20, 50, ey - 38, ey - 38]], think: [[-50, -20, ey - 28, ey - 28], [20, 50, ey - 36, ey - 30]] }[face];
-  if (BR) for (const [x1, x2, y1, y2] of BR) s += `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${OL}" stroke-width="8" stroke-linecap="round"/>`;
-  if (L.glasses) s += `<g fill="none" stroke="#111" stroke-width="6"><rect x="-56" y="${ey - 20}" width="44" height="38" rx="10"/><rect x="12" y="${ey - 20}" width="44" height="38" rx="10"/><path d="M-12 ${ey - 4} L12 ${ey - 4}"/></g>`;
-  const my = hy + 124, m = Math.max(st.mouth || 0, face === 'shock' || face === 'scared' ? 0.6 : 0, face === 'laugh' ? 0.7 : 0);
-  if (L.moustache) s += `<path d="M-34 ${my - 14} L34 ${my - 14} L28 ${my - 2} L-28 ${my - 2}Z" fill="${L.moustache}" stroke="${OL}" stroke-width="4"/>`;
-  if (L.beard) s += `<path d="M${hx} ${hy + 100} L${hx + hw} ${hy + 100} L${hx + hw} ${hy + hh} L${hx} ${hy + hh}Z" fill="${L.beard}" opacity="${L.stubble ? .35 : .95}"/>`;
-  const smile = { happy: 1, laugh: 1, shy: .6, dollar: .8, neutral: .55, talk: .5 }[face] ?? .15, frown = { sad: 1, cry: 1, angry: .7, tired: .4 }[face] || 0, cv = (smile - frown) * 18;
-  if (m < 0.08) s += `<path d="M-30 ${my} Q0 ${my + cv} 30 ${my}" stroke="${L.lipstick || OL}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
-  else { const o = 8 + m * 34; s += `<path d="M-30 ${my - 4} Q0 ${my - 4 + cv * .5} 30 ${my - 4} Q22 ${my + o} 0 ${my + o} Q-22 ${my + o} -30 ${my - 4}Z" fill="#5a1010" stroke="${L.lipstick || OL}" stroke-width="6"/><path d="M-24 ${my - 2} L24 ${my - 2} L22 ${my + 6} L-22 ${my + 6}Z" fill="#fff"/>${o > 26 ? `<ellipse cx="0" cy="${my + o - 8}" rx="12" ry="6" fill="#e0646a"/>` : ''}`; }
-  if (face === 'cry') { const d = (t * 1.6) % 1; s += `<path d="M-34 ${ey + 14} Q-38 ${ey + 40 + d * 60} -34 ${ey + 50 + d * 70} Q-30 ${ey + 40 + d * 60} -34 ${ey + 14}Z" fill="#7ac8ff" stroke="${OL}" stroke-width="3"/>`; }
-  if (face === 'shy' || fem) s += `<ellipse cx="-56" cy="${my - 18}" rx="14" ry="8" fill="#ff7a7a" opacity="${face === 'shy' ? .7 : .4}"/><ellipse cx="56" cy="${my - 18}" rx="14" ry="8" fill="#ff7a7a" opacity="${face === 'shy' ? .7 : .4}"/>`;
-  if (L.hat === 'cap') s += cube(hx - 6, hy - 40, hw + 12, 44, 22, L.hatColor || '#c0392b') + `<path d="M${hx + 30} ${hy + 4} L${hx + hw + 70} ${hy + 4} L${hx + hw + 56} ${hy + 20} L${hx + 30} ${hy + 20}Z" fill="${shade(L.hatColor || '#c0392b', -.15)}" stroke="${OL}" stroke-width="6"/>`;
-  if (L.hat === 'flatcap') s += cube(hx - 8, hy - 30, hw + 16, 36, 22, L.hatColor || '#5a5046');
-  if (L.hat === 'pilot' || L.hat === 'chef') s += L.hat === 'chef' ? `<rect x="${hx + 10}" y="${hy - 110}" width="${hw - 20}" height="110" rx="40" fill="#fff" stroke="${OL}" stroke-width="7"/><rect x="${hx}" y="${hy - 20}" width="${hw}" height="30" rx="8" fill="#fff" stroke="${OL}" stroke-width="7"/>` : cube(hx - 8, hy - 40, hw + 16, 44, 22, L.hatColor || '#1a2a50');
-  s += `</g></g></g>`;
-  return s;
-}
-
 // ================================================================ MAPS, STRUCTURES, FOOD (Namiq 29 Nov learning videos)
 let TR = null, WORLD = null;
 export async function loadMaps(base = '/mult/data/') { try { TR = await (await fetch(base + 'turkey.json')).json(); WORLD = await (await fetch(base + 'world.json')).json(); } catch (e) { console.error('maps', e.message); } }
@@ -489,3 +396,123 @@ ${swim ? `<path d="M-160 -40 Q-80 -60 0 -40 Q80 -20 160 -40" stroke="#fff" strok
 export function statCard({ x = 540, y = 420, s = 1, value = '', label = '', color = '#ffcc00' } = {}) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-380" y="-120" width="760" height="240" rx="40" fill="#fff" stroke="${OL}" stroke-width="9"/><rect x="-380" y="-120" width="760" height="70" rx="34" fill="${color}" stroke="${OL}" stroke-width="9"/><text x="0" y="-70" font-family="Arial Black,'Liberation Sans',sans-serif" font-weight="900" font-size="44" text-anchor="middle" fill="${OL}">${label}</text><text x="0" y="70" font-family="Arial Black,'Liberation Sans',sans-serif" font-weight="900" font-size="104" text-anchor="middle" fill="${OL}">${value}</text></g>`;
 }
+
+// ================================================================ BOSPHORUS CUTAWAY (Namiq 29 Kasım düzeltmesi)
+// Yakın plan İstanbul Boğazı: üst yarı şehir (Ortaköy Camii, yalılar, apartmanlar, avlulu evler, ağaçlar, asfalt yol, arabalar,
+// martılar, vapur), köprü iki yakada KARAYA oturur; alt yarı cam gibi toprak kesiti, deniz yatağı.
+// o.dig 0..1 sincabın tünel ilerlemesi (5 m derinlik), o.flood 0..1 suya ulaşınca tünele dolan su, o.sink 0..1 sincap suda
+// o.build 0..1 köprü yapım ilerlemesi (1 = bitmiş), o.label5m göster/gizle, o.ships, o.noSquirrel
+export const BOS = { gy: 940, seaL: 300, seaR: 780, tunnelY: 1150, tunnel: [[140, 940], [160, 1150], [332, 1150]] };
+function apt(x, y, w, h, c, roof = '#b8452e', rows = 0) { let s = `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${c}" stroke="${OL}" stroke-width="5"/><path d="M${x - 6} ${y - h} L${x + w / 2} ${y - h - 26} L${x + w + 6} ${y - h}Z" fill="${roof}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`; const nr = rows || Math.floor((h - 20) / 38), nc = Math.max(2, Math.floor(w / 34)); for (let r = 0; r < nr; r++) for (let k = 0; k < nc; k++) s += `<rect x="${x + 8 + k * (w - 16) / nc}" y="${y - h + 14 + r * 38}" width="${(w - 16) / nc - 8}" height="22" fill="#cfeaff" stroke="${OL}" stroke-width="2.5"/>`; return s; }
+function yali(x, y, w, c) { return `<rect x="${x}" y="${y - 90}" width="${w}" height="90" fill="${c}" stroke="${OL}" stroke-width="5"/><path d="M${x - 14} ${y - 90} L${x + w / 2} ${y - 132} L${x + w + 14} ${y - 90}Z" fill="#9a3a22" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>` + [0, 1, 2].map(k => `<rect x="${x + 10 + k * (w - 20) / 3}" y="${y - 76}" width="${(w - 20) / 3 - 10}" height="30" rx="4" fill="#cfeaff" stroke="${OL}" stroke-width="3"/>`).join('') + `<rect x="${x + w / 2 - 12}" y="${y - 40}" width="24" height="40" fill="#7a4a22" stroke="${OL}" stroke-width="3"/>`; }
+function tree(x, y, s = 1) { return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-7" y="-50" width="14" height="50" fill="#7a4a22" stroke="${OL}" stroke-width="4"/><circle cx="0" cy="-74" r="38" fill="#3fae4a" stroke="${OL}" stroke-width="5"/><circle cx="-22" cy="-58" r="24" fill="#4cc157" stroke="${OL}" stroke-width="4"/><circle cx="20" cy="-60" r="22" fill="#36a043" stroke="${OL}" stroke-width="4"/></g>`; }
+function mosque(x, y, s = 1) { return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-70" y="-110" width="140" height="110" fill="#f6efe0" stroke="${OL}" stroke-width="5"/><path d="M-62 -110 Q0 -200 62 -110Z" fill="#9cb4c8" stroke="${OL}" stroke-width="5"/><path d="M0 -168 l0 -22" stroke="#d8b040" stroke-width="5"/><circle cx="0" cy="-194" r="5" fill="#d8b040"/>${[-1, 1].map(k => `<rect x="${k * 92 - 9}" y="-210" width="18" height="210" fill="#f6efe0" stroke="${OL}" stroke-width="4"/><path d="M${k * 92 - 9} -210 L${k * 92} -250 L${k * 92 + 9} -210Z" fill="#9cb4c8" stroke="${OL}" stroke-width="4"/><rect x="${k * 92 - 13}" y="-150" width="26" height="8" fill="#e6dccb" stroke="${OL}" stroke-width="3"/>`).join('')}${[-40, 0, 40].map(wx => `<path d="M${wx - 12} -20 l0 -50 a12 12 0 0 1 24 0 l0 50Z" fill="#cfeaff" stroke="${OL}" stroke-width="3"/>`).join('')}</g>`; }
+function gull(x, y, t, s = 1) { const f = S(t * 10) * 10; return `<path transform="translate(${x} ${y}) scale(${s})" d="M-30 ${-f} Q-15 -14 0 0 Q15 -14 30 ${-f}" stroke="${OL}" stroke-width="5" fill="none" stroke-linecap="round"/><path transform="translate(${x} ${y}) scale(${s})" d="M-30 ${-f} l6 3 M30 ${-f} l-6 3" stroke="#111" stroke-width="7"/>`; }
+function ferry(x, y, s, t) { const b = S(t * 2 + x) * 3; return `<g transform="translate(${x} ${y + b}) scale(${s})"><path d="M-120 0 L120 0 L100 34 L-104 34Z" fill="#fff" stroke="${OL}" stroke-width="6"/><rect x="-104" y="0" width="208" height="10" fill="#1a3a6a"/><rect x="-80" y="-40" width="150" height="40" fill="#fff" stroke="${OL}" stroke-width="5"/>${[-64, -36, -8, 20, 48].map(wx => `<rect x="${wx}" y="-30" width="18" height="16" rx="3" fill="#2a5a8a"/>`).join('')}<rect x="-10" y="-78" width="22" height="38" fill="#111" stroke="${OL}" stroke-width="4"/><path d="M1 -80 q-10 -20 6 -30 q16 -10 4 -26" stroke="#ddd" stroke-width="8" fill="none" opacity=".7"/></g>`; }
+BG.bosphorus = function (t = 0, o = {}) {
+  const { gy, seaL, seaR } = BOS, seaBot = 1380;
+  let s = `<defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc2ff"/><stop offset="1" stop-color="#c9f0ff"/></linearGradient><linearGradient id="bsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fa0e6"/><stop offset="1" stop-color="#0f5c9e"/></linearGradient><linearGradient id="bsoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07a3e"/><stop offset=".5" stop-color="#8a5a2c"/><stop offset="1" stop-color="#5e3a1c"/></linearGradient></defs>`;
+  s += `<rect width="${W}" height="${gy}" fill="url(#bsky)"/><circle cx="900" cy="150" r="70" fill="#fff4b0" opacity=".9"/>`;
+  s += cloud(160 + (t * 10) % 300, 130, .8) + cloud(620 + (t * 6) % 200, 230, .6);
+  // far hills with tiny houses (both shores)
+  s += `<path d="M0 ${gy - 230} Q140 ${gy - 330} 300 ${gy - 250} L300 ${gy} L0 ${gy}Z" fill="#6cbf6a" stroke="${OL}" stroke-width="4"/><path d="M780 ${gy - 260} Q940 ${gy - 360} 1080 ${gy - 270} L1080 ${gy} L780 ${gy}Z" fill="#6cbf6a" stroke="${OL}" stroke-width="4"/>`;
+  for (let i = 0; i < 14; i++) { const left = i < 7, x = left ? 20 + i * 40 : 790 + (i - 7) * 40, y = gy - 250 + ((i * 37) % 60); s += `<rect x="${x}" y="${y}" width="30" height="24" fill="${['#f6d6a8', '#fff', '#f2b8a0', '#e8e0c8'][i % 4]}" stroke="${OL}" stroke-width="3"/><path d="M${x - 3} ${y} l18 -12 l18 12Z" fill="#b8452e" stroke="${OL}" stroke-width="3"/>`; }
+  // sea surface strip (above ground level, between shores)
+  s += `<rect x="${seaL}" y="${gy - 30}" width="${seaR - seaL}" height="30" fill="#2fa0e6"/>`;
+  // buildings LEFT shore (Avrupa: Ortaköy)
+  s += apt(10, gy - 34, 78, 210, '#f3c98a') + apt(92, gy - 34, 70, 260, '#e9a07a', '#8a3a22') + tree(186, gy - 30, .8) + apt(200, gy - 34, 64, 170, '#d8e4f0', '#5a6a7a');
+  s += mosque(250, gy - 30, .62) + yali(20, gy - 30, 100, '#e8d0a8') + tree(140, gy - 26, .7);
+  // RIGHT shore (Asya: Beylerbeyi)
+  s += apt(800, gy - 34, 72, 240, '#cfe3c8') + apt(878, gy - 34, 90, 300, '#f0b8a0', '#8a3a22') + apt(972, gy - 34, 100, 200, '#f6e2b0');
+  s += `<rect x="800" y="${gy - 110}" width="180" height="80" fill="#fbf8f0" stroke="${OL}" stroke-width="5"/>${[0, 1, 2, 3, 4].map(k => `<rect x="${812 + k * 34}" y="${gy - 96}" width="20" height="40" rx="8" fill="#cfeaff" stroke="${OL}" stroke-width="3"/>`).join('')}<rect x="796" y="${gy - 118}" width="188" height="12" fill="#e8e0cc" stroke="${OL}" stroke-width="4"/>` + tree(1000, gy - 26, .75) + yali(940, gy - 30, 110, '#d8b88a') + tree(1060, gy - 26, .6);
+  // asphalt roads + cars at ground level
+  for (const [a, b] of [[0, seaL], [seaR, W]]) { s += `<rect x="${a}" y="${gy - 30}" width="${b - a}" height="30" fill="#4a4d55" stroke="${OL}" stroke-width="4"/><path d="M${a + 10} ${gy - 15} L${b - 10} ${gy - 15}" stroke="#fff" stroke-width="4" stroke-dasharray="18 14"/>`; }
+  for (let i = 0; i < 4; i++) { const left = i < 2, span = left ? seaL : W - seaR, x0 = left ? 0 : seaR, cx = x0 + ((i * 140 + t * (left ? 90 : -90)) % span + span) % span; s += car_s(cx, gy - 28, ['#e8302a', '#ffcf1a', '#2f7fd8', '#fff'][i]); }
+  // BRIDGE (lands on the ground at both edges)
+  const b = clamp(o.build ?? 1), tw = clamp(b / .3), cb = clamp((b - .3) / .3), dk = clamp((b - .6) / .4), dy = 760, top = 470;
+  for (const tx of [seaL - 10, seaR + 10]) s += `<g opacity="${tw > 0 ? 1 : 0}"><rect x="${tx - 16}" y="${gy - (gy - top) * tw}" width="32" height="${(gy - top) * tw}" fill="#dfe4ea" stroke="${OL}" stroke-width="6"/>${tw >= 1 ? `<rect x="${tx - 22}" y="${top + 40}" width="44" height="14" fill="#c8ced6" stroke="${OL}" stroke-width="4"/><rect x="${tx - 22}" y="${dy - 26}" width="44" height="14" fill="#c8ced6" stroke="${OL}" stroke-width="4"/>` : ''}</g>`;
+  const cable = `M10 ${gy - 34} Q${seaL * .55} ${top + 160} ${seaL - 10} ${top} Q540 ${dy - 10} ${seaR + 10} ${top} Q${seaR + (W - seaR) * .45} ${top + 160} ${W - 10} ${gy - 34}`;
+  if (cb > 0) s += `<path d="${cable}" fill="none" stroke="${OL}" stroke-width="12" stroke-dasharray="${2400 * cb} 4000"/><path d="${cable}" fill="none" stroke="#e0463a" stroke-width="6" stroke-dasharray="${2400 * cb} 4000"/>`;
+  if (dk > 0) {
+    for (let x = seaL + 20; x < seaR - 10; x += 26) { const k = (x - seaL) / (seaR - seaL), cy = top + (dy - 10 - top) * (1 - Math.pow(2 * k - 1, 2)) * 1; s += `<line x1="${x}" y1="${cy}" x2="${x}" y2="${dy}" stroke="${OL}" stroke-width="2.5" opacity="${dk}"/>`; }
+    const deck = `M0 ${gy - 30} L${seaL - 10} ${dy} L${seaR + 10} ${dy} L${W} ${gy - 30}`;
+    s += `<path d="${deck}" fill="none" stroke="${OL}" stroke-width="30" stroke-dasharray="${1400 * dk} 3000"/><path d="${deck}" fill="none" stroke="#d6dbe2" stroke-width="20" stroke-dasharray="${1400 * dk} 3000"/>`;
+    if (dk >= 1) for (let i = 0; i < 6; i++) { const k = ((i / 6 + t * .08) % 1), x = seaL - 10 + k * (seaR - seaL + 20); s += `<rect x="${x - 14}" y="${dy - 24}" width="28" height="16" rx="5" fill="${['#e8302a', '#2f7fd8', '#ffcf1a', '#2fae4a', '#fff', '#f08a24'][i]}" stroke="${OL}" stroke-width="3"/>`; }
+  }
+  // gulls
+  for (let i = 0; i < 5; i++) s += gull(((i * 230 + t * 70) % 1240) - 80, 300 + (i * 61) % 160 + S(t + i) * 12, t + i, .8 + (i % 2) * .3);
+  // ===== UNDERGROUND (glass cutaway) =====
+  s += `<rect y="${gy}" width="${W}" height="${H - gy}" fill="url(#bsoil)"/>`;
+  s += `<path d="M0 ${gy + 60} Q300 ${gy + 80} 540 ${gy + 60} T1080 ${gy + 70}" stroke="#7a4a22" stroke-width="5" fill="none" opacity=".6"/><path d="M0 ${gy + 520} Q300 ${gy + 500} 540 ${gy + 530} T1080 ${gy + 510}" stroke="#4a2c14" stroke-width="6" fill="none" opacity=".6"/>`;
+  for (let i = 0; i < 46; i++) { const x = (i * 97 + 31) % W, y = gy + 30 + (i * 59) % (H - gy - 60); if (x > seaL - 10 && x < seaR + 10 && y < seaBot) continue; s += `<ellipse cx="${x}" cy="${y}" rx="${8 + (i % 4) * 4}" ry="${6 + (i % 3) * 3}" fill="${i % 3 ? '#9a6a3a' : '#7a7a7a'}" stroke="${OL}" stroke-width="2" opacity=".85"/>`; }
+  // roots under trees
+  s += `<path d="M186 ${gy} q-10 40 -30 60 M186 ${gy} q10 50 24 70 M1000 ${gy} q-14 50 -30 64 M1000 ${gy} q12 40 30 58" stroke="#5a3418" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  // building foundations
+  for (const [x, w] of [[10, 78], [92, 70], [878, 90], [972, 100]]) s += `<rect x="${x + 6}" y="${gy}" width="${w - 12}" height="70" fill="#9aa0a8" stroke="${OL}" stroke-width="4" opacity=".9"/>`;
+  // tower foundations into the bedrock
+  for (const tx of [seaL - 10, seaR + 10]) s += `<rect x="${tx - 34}" y="${gy}" width="68" height="120" fill="#b8bec6" stroke="${OL}" stroke-width="5"/><path d="M${tx - 34} ${gy + 120} l68 0" stroke="${OL}" stroke-width="5"/>`;
+  // sea basin
+  s += `<path d="M${seaL} ${gy} L${seaL + 50} ${seaBot} L${seaR - 50} ${seaBot} L${seaR} ${gy}Z" fill="url(#bsea)" stroke="${OL}" stroke-width="7" stroke-linejoin="round"/>`;
+  for (let i = 0; i < 5; i++) { const fx = seaL + 70 + ((i * 90 + t * 40 * (i % 2 ? 1 : -1)) % 340 + 340) % 340, fy = gy + 120 + i * 50; s += `<g transform="translate(${fx} ${fy}) scale(${i % 2 ? 1 : -1} 1)"><ellipse rx="22" ry="11" fill="${['#ffb02e', '#ff6f6f', '#ffe066', '#8ae0ff', '#c8a0ff'][i]}" stroke="${OL}" stroke-width="3"/><path d="M-20 0 l-14 -10 l0 20Z" fill="${['#ffb02e', '#ff6f6f', '#ffe066', '#8ae0ff', '#c8a0ff'][i]}" stroke="${OL}" stroke-width="3"/><circle cx="10" cy="-3" r="3" fill="${OL}"/></g>`; }
+  for (let i = 0; i < 6; i++) s += `<path d="M${seaL + 80 + i * 60} ${seaBot} q${S(t * 2 + i) * 10} -30 0 -60" stroke="#2f9a3a" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  // ships on the surface
+  if (o.ships !== 0) s += ferry(seaL + 120 + ((t * 25) % 260), gy - 32, .55, t) + ship({ x: seaR - 110 - ((t * 18) % 200), y: gy - 40, s: .38, color: '#c0392b', t });
+  // tunnel
+  const P = o.tunnel || BOS.tunnel, segL = [Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]), Math.hypot(P[2][0] - P[1][0], P[2][1] - P[1][1])], tot = segL[0] + segL[1];
+  const dig = clamp(o.dig ?? 0), at = (k) => { const dd = k * tot; if (dd <= segL[0]) { const u = dd / segL[0]; return [lerp(P[0][0], P[1][0], u), lerp(P[0][1], P[1][1], u)]; } const u = (dd - segL[0]) / segL[1]; return [lerp(P[1][0], P[2][0], u), lerp(P[1][1], P[2][1], u)]; };
+  if (dig > 0) s += `<polyline points="${P.map(p => p.join(',')).join(' ')}" fill="none" stroke="#3a2010" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${tot * dig} 3000"/><polyline points="${P.map(p => p.join(',')).join(' ')}" fill="none" stroke="#2a1608" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${tot * dig} 3000"/>`;
+  const flood = clamp(o.flood ?? 0);
+  if (flood > 0) { s += `<polyline points="${P.slice().reverse().map(p => p.join(',')).join(' ')}" fill="none" stroke="#2fa0e6" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${tot * flood * .5} 3000"/>`; for (let i = 0; i < 6; i++) { const k = (t * 1.5 + i / 6) % 1; s += `<circle cx="${P[2][0] - 10 - k * 120}" cy="${P[2][1] + S(t * 9 + i) * 8}" r="${5 + (i % 3) * 3}" fill="none" stroke="#fff" stroke-width="3"/>`; } s += `<path d="M${P[2][0] - 4} ${P[2][1] - 24} l30 -10 M${P[2][0] - 4} ${P[2][1]} l34 0 M${P[2][0] - 4} ${P[2][1] + 24} l30 10" stroke="#9ad8ff" stroke-width="7" stroke-linecap="round"/>`; }
+  // squirrel
+  if (!o.noSquirrel) {
+    const sink = clamp(o.sink ?? 0);
+    if (sink > 0) { const x = P[2][0] + 70 + sink * 60, y = P[2][1] - 10 + S(t * 3) * 10 + sink * 80; s += squirrel({ x, y, s: .4, t, swim: 1, face: 'scared' }); for (let i = 0; i < 5; i++) { const k = (t * .9 + i / 5) % 1; s += `<circle cx="${x + 20 + S(t * 4 + i) * 10}" cy="${y - 60 - k * 220}" r="${6 + (i % 3) * 4}" fill="none" stroke="#fff" stroke-width="3" opacity="${1 - k}"/>`; } }
+    else { const [x, y] = at(Math.max(.02, dig)); s += squirrel({ x: x - 10, y: y + 24, s: .38, t, dig: dig > 0 && dig < 1 ? 1 : 0, face: flood > 0 ? 'scared' : 'happy' }); }
+  }
+  if (o.label5m !== 0 && dig > 0) s += `<g><path d="M60 ${gy + 8} L60 ${BOS.tunnelY - 4}" stroke="#fff" stroke-width="6" marker-end=""/><path d="M48 ${gy + 22} l12 -16 l12 16 M48 ${BOS.tunnelY - 18} l12 16 l12 -16" stroke="#fff" stroke-width="6" fill="none"/><rect x="74" y="${(gy + BOS.tunnelY) / 2 - 30}" width="90" height="56" rx="14" fill="#fff" stroke="${OL}" stroke-width="5"/><text x="119" y="${(gy + BOS.tunnelY) / 2 + 12}" font-family="Arial Black,'Liberation Sans',sans-serif" font-weight="900" font-size="36" text-anchor="middle" fill="${OL}">5 m</text></g>`;
+  // glass panel effect over the cutaway
+  s += `<rect x="6" y="${gy + 4}" width="${W - 12}" height="${H - gy - 10}" rx="18" fill="none" stroke="#e8f6ff" stroke-width="8" opacity=".85"/><path d="M80 ${gy + 40} L260 ${gy + 40} L120 ${H - 40} L-60 ${H - 40}Z" fill="#fff" opacity=".08"/><path d="M760 ${gy + 40} L820 ${gy + 40} L680 ${H - 40} L620 ${H - 40}Z" fill="#fff" opacity=".1"/><rect x="0" y="${gy - 4}" width="${W}" height="10" fill="${OL}"/>`;
+  return s;
+};
+function car_s(x, y, c) { return `<g transform="translate(${x} ${y})"><rect x="-24" y="-18" width="48" height="18" rx="6" fill="${c}" stroke="${OL}" stroke-width="3"/><rect x="-12" y="-30" width="26" height="14" rx="4" fill="${c}" stroke="${OL}" stroke-width="3"/><circle cx="-13" cy="0" r="6" fill="#222"/><circle cx="13" cy="0" r="6" fill="#222"/></g>`; }
+
+// ================================================================ BURGER RESTAURANT (McDonald's parodisi için) — logo ÇİZİLMEZ, isim düz yazı
+// o.name: tabela yazısı (ör. "McDonald's"), o.t
+BG.burgerExt = function (t = 0, o = {}) {
+  const gy = 1500, name = o.name || 'BURGER';
+  let s = `<rect width="${W}" height="${gy}" fill="#7fd0ff"/>` + cloud(200 + (t * 10) % 400, 200, .8) + cloud(760, 330, .6);
+  s += `<rect y="${gy}" width="${W}" height="${H - gy}" fill="#4a4d55"/><path d="M0 ${gy + 160} L1080 ${gy + 160}" stroke="#fff" stroke-width="10" stroke-dasharray="60 40"/><rect y="${gy - 20}" width="${W}" height="26" fill="#cfd3d8" stroke="${OL}" stroke-width="4"/>`;
+  s += tree(80, gy - 20, 1.1) + tree(1000, gy - 20, 1);
+  // building
+  s += `<rect x="150" y="${gy - 560}" width="780" height="540" fill="#e8302a" stroke="${OL}" stroke-width="8"/><path d="M120 ${gy - 560} L960 ${gy - 560} L930 ${gy - 640} L150 ${gy - 640}Z" fill="#c4221c" stroke="${OL}" stroke-width="8" stroke-linejoin="round"/>`;
+  s += `<rect x="150" y="${gy - 700}" width="780" height="110" rx="16" fill="#ffcc1a" stroke="${OL}" stroke-width="8"/><text x="540" y="${gy - 618}" font-family="Arial Black,'Liberation Sans',sans-serif" font-weight="900" font-size="84" text-anchor="middle" fill="#c4221c" stroke="${OL}" stroke-width="3">${name}</text>`;
+  for (let i = 0; i < 3; i++) s += `<rect x="${190 + i * 250}" y="${gy - 470}" width="200" height="250" rx="10" fill="#bfe6ff" stroke="${OL}" stroke-width="6"/><path d="M${210 + i * 250} ${gy - 450} l60 0 l-60 80Z" fill="#fff" opacity=".5"/>`;
+  s += `<rect x="440" y="${gy - 200}" width="200" height="180" fill="#9ad6ff" stroke="${OL}" stroke-width="7"/><path d="M540 ${gy - 200} L540 ${gy - 20}" stroke="${OL}" stroke-width="6"/><rect x="430" y="${gy - 214}" width="220" height="18" fill="#ffcc1a" stroke="${OL}" stroke-width="5"/>`;
+  s += `<rect x="150" y="${gy - 140}" width="260" height="30" fill="#ffcc1a" stroke="${OL}" stroke-width="5"/><text x="280" y="${gy - 117}" font-family="Arial Black,sans-serif" font-weight="900" font-size="22" text-anchor="middle" fill="${OL}">DRIVE-THRU →</text>`;
+  s += car_s(((t * 120) % 1300) - 100, gy + 90, '#2f7fd8').replace('translate(', 'scale(2.2) translate(').replace(/translate\(([-\d.]+) ([-\d.]+)\)/, (m, a, b) => `translate(${a / 2.2} ${b / 2.2})`);
+  return s;
+};
+BG.burgerIn = function (t = 0, o = {}) {
+  let s = `<rect width="${W}" height="${H}" fill="#fff3d6"/><rect width="${W}" height="520" fill="#ffd84a"/>`;
+  for (let i = 0; i < 12; i++) s += `<rect x="${i * 90}" y="520" width="90" height="70" fill="${i % 2 ? '#e8302a' : '#fff'}"/>`;
+  s += `<rect x="60" y="120" width="420" height="200" rx="14" fill="#2a1608" stroke="${OL}" stroke-width="6"/><text x="270" y="190" font-family="Arial Black,sans-serif" font-weight="900" font-size="44" text-anchor="middle" fill="#ffcc1a">MENU</text>` + [0, 1, 2].map(i => `<rect x="${90 + i * 130}" y="220" width="100" height="70" rx="10" fill="#ffcc1a"/><circle cx="${140 + i * 130}" cy="255" r="22" fill="#c86a2a"/>`).join('');
+  s += `<rect x="600" y="120" width="420" height="200" rx="14" fill="#2a1608" stroke="${OL}" stroke-width="6"/><text x="810" y="${200}" font-family="Arial Black,sans-serif" font-weight="900" font-size="40" text-anchor="middle" fill="#fff">${o.name || 'BURGER'}</text><text x="810" y="270" font-family="Arial Black,sans-serif" font-weight="900" font-size="40" text-anchor="middle" fill="#ffcc1a">ORDER #${100 + Math.floor(t * 3)}</text>`;
+  // chute from the ceiling + counter
+  s += `<rect x="440" y="330" width="200" height="200" fill="#c8ced6" stroke="${OL}" stroke-width="7"/><rect x="460" y="500" width="160" height="40" fill="#8a9098" stroke="${OL}" stroke-width="5"/>`;
+  s += `<rect x="0" y="1320" width="${W}" height="80" fill="#e8302a" stroke="${OL}" stroke-width="8"/><rect x="0" y="1400" width="${W}" height="520" fill="#c4221c" stroke="${OL}" stroke-width="8"/><rect x="0" y="1300" width="${W}" height="30" fill="#f2f2f2" stroke="${OL}" stroke-width="6"/>`;
+  return s;
+};
+// paper bag: o.closed 0..1 (folding the top), o.label
+export function bag({ x = 540, y = 1300, s = 1, closed = 0, rot = 0 } = {}) {
+  const c = clamp(closed), fold = 70 * (1 - c);
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-80 0 L80 0 L70 -170 L-70 -170Z" fill="#c8945a" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><path d="M-70 -170 L70 -170 L${70 - c * 10} ${-170 - fold} L${-70 + c * 10} ${-170 - fold}Z" fill="#d8a46a" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>${c > .8 ? `<path d="M-60 -176 L60 -176" stroke="${OL}" stroke-width="6"/><rect x="-14" y="-190" width="28" height="22" rx="4" fill="#ffcc1a" stroke="${OL}" stroke-width="3"/>` : ''}<rect x="-30" y="-110" width="60" height="50" rx="8" fill="#e8302a" opacity=".85"/></g>`;
+}
+// "HUSS!" pop text: o.at (seconds into line) — pops & fades in 0.5 s
+export function popText(lt, { x = 540, y = 700, text = 'HUSS!', at = 0, color = '#ffcc1a', size = 120 } = {}) {
+  const k = (lt - at) / .5; if (k < 0 || k > 1) return '';
+  const sc = k < .25 ? .4 + k / .25 * .8 : 1.2 - (k - .25) * .27, op = k > .7 ? (1 - k) / .3 : 1;
+  return `<g transform="translate(${x} ${y}) scale(${sc}) rotate(-6)" opacity="${op}"><text x="0" y="0" font-family="Arial Black,'Liberation Sans',sans-serif" font-weight="900" font-size="${size}" text-anchor="middle" fill="${color}" stroke="${OL}" stroke-width="10" paint-order="stroke">${text}</text></g>`;
+}
+// bed (side view) for a lying actor
+export function bed({ x = 540, y = 1400, s = 1, color = '#6aa0e8' } = {}) { return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-330" y="-160" width="40" height="200" rx="10" fill="#8a5a2c" stroke="${OL}" stroke-width="6"/><rect x="290" y="-110" width="40" height="150" rx="10" fill="#8a5a2c" stroke="${OL}" stroke-width="6"/><rect x="-300" y="-90" width="600" height="80" rx="16" fill="#fff" stroke="${OL}" stroke-width="6"/><rect x="-60" y="-110" width="340" height="70" rx="20" fill="${color}" stroke="${OL}" stroke-width="6"/><ellipse cx="-220" cy="-104" rx="70" ry="30" fill="#fff" stroke="${OL}" stroke-width="5"/></g>`; }
+export function zzz(t, x, y) { return [0, 1, 2].map(i => { const k = (t * .6 + i / 3) % 1; return `<text x="${x + k * 80}" y="${y - k * 160}" font-family="Arial Black,sans-serif" font-weight="900" font-size="${40 + k * 40}" fill="#fff" stroke="${OL}" stroke-width="4" opacity="${1 - k}">Z</text>`; }).join(''); }

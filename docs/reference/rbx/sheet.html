@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#eef3f8}</style></head><body><div id="o"></div>
+<script type="module">
+import { rbx, RBX_FACES } from '/mult/rbx.js';
+const W = 3200, H = 2400; const F = "Arial Black,'Liberation Sans',sans-serif";
+const T = (x, y, s, z = 40, a = 'middle', c = '#2a1608') => `<text x="${x}" y="${y}" font-family="${F}" font-weight="900" font-size="${z}" text-anchor="${a}" fill="${c}">${s}</text>`;
+const hero = { skin: '#e9b98c', hair: { style: 'side', color: '#3b2414' }, top: { type: 'jacket', color: '#2f6fd1', inner: '#f4f4f4' }, bottom: { type: 'jeans', color: '#33415e' }, shoes: '#f2f2f2', sneakers: 1, seed: 3 };
+const ch = (x, y, s, look, st) => `<g transform="translate(${x} ${y}) scale(${s})">${rbx(look, { t: 0.4, ...st })}</g>`;
+let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#f4f7fb"/>`;
+s += `<rect x="0" y="0" width="${W}" height="120" fill="#2a1608"/>` + T(60, 82, 'BLOCK AVATAR — CHARACTER REFERENCE SHEET (original, Roblox-inspired)', 54, 'start', '#ffd23f');
+// panel helper
+const panel = (x, y, w, h, title) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="#fff" stroke="#cfd8e3" stroke-width="4"/>` + T(x + 30, y + 56, title, 36, 'start', '#e2542b');
+// 1. views
+s += panel(40, 150, 1260, 1000, '1 · VIEWS (FRONT · 3/4 · SIDE · BACK)');
+[['front', 'FRONT'], ['3q', '3/4'], ['side', 'SIDE'], ['back', 'BACK']].forEach(([v, n], i) => { s += ch(195 + i * 305, 1060, .66, hero, { view: v, face: 'happy' }) + T(190 + i * 300, 1110, n, 30); });
+// 2. proportions
+s += panel(1330, 150, 830, 1000, '2 · PROPORTIONS (1 U = 110 px)');
+s += ch(1640, 1060, .82, hero, { view: 'front', face: 'neutral' });
+const pr = [['HEAD 1.5U × 1.3U', 1060 - .82 * 600], ['TORSO 2U × 2U', 1060 - .82 * 330], ['ARM 1U × 2U', 1060 - .82 * 260], ['LEG 1U × 2U', 1060 - .82 * 110]];
+pr.forEach(([n, y], i) => { s += `<line x1="1780" y1="${y}" x2="1890" y2="${y}" stroke="#e2542b" stroke-width="5" stroke-dasharray="10 6"/>` + T(1900, y + 12, n, 30, 'start'); });
+s += T(1745, 1120, 'total ≈ 5.4U · head ≈ 1/4 of height', 28);
+// 3. body types
+s += panel(2190, 150, 970, 1000, '3 · BODY TYPES');
+const bt = [['kid', { skin: '#f3c9a0', hair: { style: 'spiky', color: '#2a1a10' }, top: { type: 'hoodie', color: '#ef5a2f' }, bottom: { type: 'shorts', color: '#2f3b5c' }, sneakers: 1, shoes: '#3a7be0' }],
+ ['teen', { skin: '#c98c5f', gender: 'f', hair: { style: 'ponytail', color: '#1d120a' }, top: { type: 'tshirt', color: '#7a4fd8', print: '★' }, bottom: { type: 'jeans', color: '#36507a' }, sneakers: 1 }],
+ ['adult', hero], ['heavy', { skin: '#e2a878', hair: { style: 'short', color: '#4a2d18' }, beard: '#4a2d18', top: { type: 'shirt', color: '#2fa36b' }, bottom: { type: 'trousers', color: '#3a3a3a' } }],
+ ['tall', { skin: '#8a5a3a', hair: { style: 'short', color: '#111' }, top: { type: 'suit', color: '#2b3552', tie: '#d9363e' }, bottom: { type: 'trousers', color: '#2b3552' }, shoes: '#111' }],
+ ['old', { age: 'old', skin: '#e8b890', hair: { style: 'bald', color: '#d6d6d6' }, moustache: '#e6e6e6', glasses: 1, hat: 'flatcap', hatColor: '#6b5a48', top: { type: 'cardigan', color: '#8a6e52', inner: '#efe3cf' }, bottom: { type: 'trousers', color: '#4c443c' }, cane: 1 }]];
+bt.forEach(([n, lk], i) => { const x = 2290 + (i % 3) * 310, y = i < 3 ? 640 : 1090; s += ch(x, y, .62, { ...lk, build: n === 'old' ? 'old' : n }, { face: 'happy', pose: 'idle' }) + T(x, y + 44, n.toUpperCase(), 28); });
+// 4. emotions (head close-ups)
+s += panel(40, 1180, 1960, 1180, '4 · EXPRESSIONS (16)');
+const faces = ['neutral', 'happy', 'laugh', 'sad', 'cry', 'angry', 'scared', 'surprised', 'shock', 'confused', 'nervous', 'embarrassed', 'excited', 'disgust', 'exhausted', 'determined', 'evil', 'dollar'];
+faces.slice(0, 18).forEach((f, i) => { const col = i % 6, row = Math.floor(i / 6), x = 80 + col * 318, y = 1260 + row * 360;
+  s += `<svg x="${x}" y="${y}" width="300" height="290" viewBox="-150 -700 300 290"><rect x="-150" y="-700" width="300" height="290" fill="#eef4fb"/>${rbx(hero, { t: 0.7, face: f, view: '3q', noShadow: 1 })}</svg>` + T(x + 150, y + 326, f.toUpperCase(), 26); });
+// 5. poses
+s += panel(2030, 1180, 1130, 1180, '5 · BODY LANGUAGE');
+const poses = [['wave', 'happy'], ['point', 'determined'], ['cheer', 'excited'], ['cry', 'cry'], ['scared', 'scared'], ['think', 'confused'], ['angry', 'angry'], ['tired', 'exhausted'], ['fight', 'determined'], ['run', 'happy'], ['jump', 'excited'], ['sit', 'neutral']];
+poses.forEach(([p, f], i) => { const col = i % 4, row = Math.floor(i / 4), x = 2150 + col * 270, y = 1530 + row * 370; const st = { pose: p, face: f, t: 0.5 }; if (p === 'run') st.walk = 1.2; s += ch(x, y, .4, hero, st) + T(x, y + 36, p.toUpperCase(), 24); });
+s += `</svg>`;
+document.getElementById('o').innerHTML = s; window.done = true;
+</script></body></html>

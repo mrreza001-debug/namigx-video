@@ -1,6 +1,7 @@
 // mult/player.js — turns a timeline (public/<id>_tl.json: lines with s/e + scene, words, env) into frames.
 // window.renderAt(t) draws the frame for time t; window.DURATION; window.ready (promise)
 import * as L from './lib.js';
+import { rbx } from './rbx.js';
 const q = new URLSearchParams(location.search);
 const tl = await (await fetch(q.get('tl'))).json();
 await L.loadMaps('/mult/data/');
@@ -30,7 +31,7 @@ function actorSvg(a, t, lt, k, line) {
     holdR: a.holdR ? (L.PROPS[a.holdR] ? L.PROPS[a.holdR]() : a.holdR) : null, holdL: a.holdL ? (L.PROPS[a.holdL] ? L.PROPS[a.holdL]() : a.holdL) : null,
   };
   const style = look.style || tl.charStyle || 'block'; // Namiq 29 Kasım: tüm karakterler blok (Roblox-benzeri, orijinal) stil
-  return `<g transform="translate(${x} ${y}) scale(${s})">${style === 'person' ? L.person(look, st) : L.blocky(look, st)}</g>`;
+  return `<g transform="translate(${x} ${y}) rotate(${V(a.rot ?? 0, k, lt)}) scale(${s})">${style === 'person' ? L.person(look, st) : rbx(look, { ...st, view: a.view, noShadow: !!a.rot })}</g>`;
 }
 function propSvg(p, t, lt, k) {
   const P = {}; for (const key in p) P[key] = V(p[key], k, lt);
@@ -55,6 +56,12 @@ function propSvg(p, t, lt, k) {
     case 'ingredient': return L.ingredient({ ...P });
     case 'squirrel': return L.squirrel({ ...P, t });
     case 'stat': return L.statCard({ ...P });
+    case 'bag': return L.bag({ ...P });
+    case 'bagRain': { let o = ''; const n = p.n || 6, per = p.every || 0.45; for (let i = 0; i < n; i++) { const t0 = i * per, kk = L.clamp((lt - t0) / 0.35); if (lt < t0) continue; const yy = L.lerp(P.y0 ?? 520, P.y ?? 1300, L.easeIn(kk)), closed = L.clamp((lt - t0 - 0.35) / 0.12), sent = L.clamp((lt - t0 - 0.5) / 0.3); o += L.bag({ x: (P.x ?? 540) + sent * 700, y: yy, s: P.s ?? .8, closed }); o += L.popText(lt, { x: (P.x ?? 540), y: (P.y ?? 1300) - 260, at: t0 + 0.35, size: 110 }); } return o; }
+    case 'pop': return L.popText(lt, { ...p, x, y });
+    case 'bed': return L.bed({ ...P });
+    case 'zzz': return L.zzz(t, x, y);
+    case 'counter': { const v = Math.round(L.lerp(p.from ?? 0, p.to ?? 0, L.easeOut(L.clamp(lt / (p.dur || 1.5))))); return L.statCard({ x, y, s, label: p.label || '', value: (p.prefix || '') + v.toLocaleString('en-US') + (p.suffix || ''), color: p.color || '#7ee07a' }); }
     case 'svg': return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${p.svg}</g>`;
     default: return L.PROPS[p.type] ? `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${L.PROPS[p.type](p.arg)}</g>` : '';
   }
@@ -80,8 +87,9 @@ window.renderAt = (t) => {
   }
   // camera: zoom/pan/shake over the line; default gentle push-in
   const cam = sc.cam || {};
-  const z = V(cam.zoom ?? [1.0, 1.07], k, lt), c = V(cam.center ?? [540, 960], k, lt);
-  const cx = Array.isArray(c) ? c[0] : 540, cy = Array.isArray(c) ? c[1] : 960;
+  const z = V(cam.zoom ?? [1.0, 1.07], k, lt), c = (Array.isArray(cam.center) && typeof cam.center[0] === 'number') ? cam.center : V(cam.center ?? [540, 960], k, lt); // [x,y] = sabit nokta; [[x,y],[x,y]] = kaydır
+  const hzx = 540 / Math.max(1, z), hzy = 960 / Math.max(1, z); // kamera sahne dışını göstermesin
+  const cx = L.clamp(Array.isArray(c) ? c[0] : 540, hzx, 1080 - hzx), cy = L.clamp(Array.isArray(c) ? c[1] : 960, hzy, 1920 - hzy);
   const sh = V(cam.shake ?? 0, k, lt), shx = sh ? Math.sin(t * 47) * 14 * sh : 0, shy = sh ? Math.cos(t * 53) * 12 * sh : 0;
   const rot = V(cam.rot ?? 0, k, lt);
   const prev = li > 0 ? (lines[li - 1].scene || {}) : null;

@@ -7,7 +7,7 @@ TÜM videolar bir şey ÖĞRETİR. Ekranda ne anlatılıyorsa O görünür (uça
 |---|---|---|---|
 | 10:00 | 06:00 | TR — ElevenLabs Emin (eleven_v4) | Ünlü yapılar nasıl yapıldı → series/yapilar.md (~20 gün, kredi ~20 video) |
 | 11:00 | 00:00 | TR — VoiceStudio ses1 | 81 İl 81 Yemek → series/81il81yemek.md (tarih + son 15 sn yapılışı) |
-| 12:00 | 02:00 | EN — VoiceStudio en_erkek1 (erkek) | Bir şeyin tarihi → series/en_history.md |
+| 12:00 | 02:00 | EN — VoiceStudio en_erkek1 (erkek) | PARA KAZANMA PARODİSİ (kurgu, abartılı) → series/en_money_parody.md; 30 Kas = src/story/huss1.json (HAZIR) |
 | 13:00 | 04:00 | EN — VoiceStudio en_erkek1 (erkek) | Bir şeyin tarihi → series/en_history.md |
 
 DURDURULDU: Kaan 20 bölüm dizisi (aile20) — 2. bölüm YOK. glowup10 ve lily/jar devamları iptal. Kız sesi (en_kiz1) kullanılmıyor.
@@ -19,3 +19,10 @@ DURDURULDU: Kaan 20 bölüm dizisi (aile20) — 2. bölüm YOK. glowup10 ve lily
 - Müzik yok (rüzgar/hüzünlü fon YASAK). Karanlık ekran yok, korku/gerilim yok, komedi yok.
 - Kanca 1–3 sn, 4–12 sn arası özet yok, like/abone çağrısı yok.
 - Gerçek kişiler (Trump vb.): sadece doğrulanmış olgular, karikatür/alay yok, iftira yok. Marka logoları çizilmez, sadece isim yazılır.
+
+## 29 Kasım 15:12 ek kurallar
+- Karakter motoru: mult/rbx.js (referans: docs/reference/rbx/karakter_referans.jpg). 18 ifade, ~40 poz, görünüm view: 3q/front/side/back, vücut tipi build: kid/teen/adult/tall/heavy/slim/old. Yatan karakter: actor "rot": -90 ve z > yatak.
+- Boğaz/köprü: bg "bosphorus" (bgOpt: dig, flood, sink, build) — alt yarı cam gibi toprak kesiti, tünel denize girer.
+- McDonald's: bg "burgerExt"/"burgerIn" (bgOpt.name = "McDonald's"; logo/kemer ÇİZİLMEZ, isim düz yazı) + prop "bagRain" (her paket kapanınca HUSS yazısı + ses 72 otomatik).
+- HUSS sesleri: 72 = tek hızlı HUSS (2x), 71 = 2-3 sn art arda huss-huss-huss serisi, 70 = normal.
+- Kamera: cam.center [x,y] sabit nokta; [[x,y],[x,y]] kaydırma. Sahne dışı gösterilmez (otomatik sınır).
