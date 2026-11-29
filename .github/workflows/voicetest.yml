@@ -31,18 +31,27 @@ jobs:
           mkdir -p out; curl -s -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/engines > out/engines.json; python3 -c "
           import json;d=json.load(open('out/engines.json'));rows=d.get('tts',d) if isinstance(d,dict) else d
           print(json.dumps(rows)[:3000])"
-      - name: English voice designs
+      - name: character voice designs (keys in voices/narrator.json without a file)
         run: |
-          curl -s -o out/Kiz_1.wav -w "Kiz_1 %{http_code}\n" -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/generate -F "text=Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat." -F language=en -F engine=voxcpm2 -F "instruct=Young American woman, natural engaging warm voice, clear storyteller, studio microphone" -F seed=90 -F effect_preset=raw --max-time 1500
-          curl -s -o out/Kiz_2.wav -w "Kiz_2 %{http_code}\n" -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/generate -F "text=Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat." -F language=en -F engine=voxcpm2 -F "instruct=American woman, calm documentary narrator, clean clear studio voice" -F seed=91 -F effect_preset=raw --max-time 1500
-          curl -s -o out/Erkek_1.wav -w "Erkek_1 %{http_code}\n" -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/generate -F "text=Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat." -F language=en -F engine=voxcpm2 -F "instruct=Young American man, energetic clear YouTube narrator, bright tone, studio microphone" -F seed=93 -F effect_preset=raw --max-time 1500
-          curl -s -o out/Erkek_2.wav -w "Erkek_2 %{http_code}\n" -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/generate -F "text=Did you know that honey never spoils? Archaeologists found three thousand year old honey in Egyptian tombs, and it was still perfectly good to eat." -F language=en -F engine=voxcpm2 -F "instruct=American man, calm deep narrator voice, clean studio quality" -F seed=94 -F effect_preset=raw --max-time 1500
-          mkdir -p out2; for f in out/*.wav; do ffmpeg -y -loglevel error -i $f -af 'highpass=f=80,equalizer=f=3000:t=q:w=1.5:g=2,loudnorm' -ar 48000 out2/$(basename $f .wav).mp3; done; rm -f out/*.wav; mv out2/*.mp3 out/; rm -f out/engines.json
+          python3 - <<'PY'
+          import json, subprocess, time
+          d = json.load(open('voices/narrator.json'))
+          for k, v in d.items():
+              if v.get('file') or not v.get('instruct'): continue
+              for sd in [v.get('seed', 11), v.get('seed', 11) + 50]:
+                  t = time.time()
+                  code = subprocess.run(['curl', '-s', '-o', f'out/{k}.wav', '-w', '%{http_code}', '--max-time', '900', '-H', 'Authorization: Bearer ' + __import__('os').environ['KEY'],
+                      'http://127.0.0.1:3900/generate', '-F', 'text=' + v['text'], '-F', 'language=' + v.get('lang', 'tr'), '-F', 'engine=voxcpm2',
+                      '-F', 'instruct=' + v['instruct'], '-F', f'seed={sd}', '-F', 'effect_preset=raw'], capture_output=True, text=True).stdout
+                  print(k, sd, code, round(time.time() - t), 's', flush=True)
+                  if code == '200': break
+          PY
+          rm -f out/engines.json; ls -la out
       - name: logs
         if: always()
         run: docker logs vs 2>&1 | tail -80
       - name: publish
         if: always()
         run: |
-          for f in out/*.mp3; do ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | sed "s|^|$f |"; done || true
+          for f in out/*.wav; do ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | sed "s|^|$f |"; done || true
           gh release create "voicetest-${{ github.run_id }}" out/* --title voicetest --notes "VoiceStudio CPU test" --latest=false
