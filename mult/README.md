@@ -53,3 +53,6 @@ Render: `render.sh` does it automatically for `"engine":"mult"` → 4K mp4 with 
 - Props: `bridge` (build 0..1), `ship`, `skyscraper` (h, build), `pyramid` (build), `squirrel` (dig, swim, face), `stat` (value, label), `dish` (kind: meat|kebab|soup|pastry|rice|dolma|dessert|manti), `pot`, `ingredient` (tomato|onion|pepper|egg|flour|meat|butter).
 - Altyazı: beyaz + aktif kelime siyah (otomatik). HUSS (sfx 70) otomatik: yeni holdR/holdL; elle `"grab": saniye`.
 - Haritalar: mult/data/turkey.json (© OpenStreetMap contributors, ODbL — köşede yazılı), mult/data/world.json (Natural Earth, public domain).
+
+## 29 Kasım 15:27 — cool kıyafetler (Namiq: "cool kofta, okul koftaları")
+Gençlere/çocuklara/yetişkinlere DÜZ tek renk üst VERME. `top.graphic`: flame | bolt | smiley | galaxy | camo | checker | tiedye | controller | shark | star | varsity | stripes | drip | split | number | wave | dino (+ `g1`,`g2` renk, `text` harf/sayı). `top.sleeve` farklı kol rengi (varsity), `top.cuff`, `top.sleeveStripe`. Örnekler: docs/reference/rbx/outfits.html → kiyafetler.jpg. İş adamı (suit), yaşlı (cardigan), heavy (shirt) olduğu gibi kalsın.

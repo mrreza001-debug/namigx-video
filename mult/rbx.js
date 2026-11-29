@@ -12,7 +12,7 @@
 // FACES (16): neutral happy laugh sad cry angry scared surprised shock confused nervous embarrassed excited disgust exhausted determined evil (+dollar, shy, think, tired, talk aliases)
 // POSES: idle talk explain point wave cheer shock scared cry angry think shrug sad tired embarrassed excited disgust determined evil
 //        hold carry phone pray stop fight walk run jump fall sit lookup lookdown pickup facepalm hug eat
-import { OL, shade, clamp, S, Cc, R } from './lib.js';
+import { OL, shade, clamp, S, Cc, R, uid } from './lib.js';
 
 const U = 110;
 const BUILD = {
@@ -174,13 +174,45 @@ function hat(L, hx, hy, hw, hh, d) {
   }
 }
 
+
+// ---------------------------------------------------------------- COOL GRAPHICS on tops (Namiq: "cool kofta", okul/streetwear)
+// top.graphic: flame | bolt | smiley | galaxy | camo | checker | tiedye | controller | shark | star | varsity | stripes | drip | split | number | wave | dino
+// top.g1/g2 = graphic colors, top.text = text/number (varsity, number)
+export const GRAPHICS = ['flame', 'bolt', 'smiley', 'galaxy', 'camo', 'checker', 'tiedye', 'controller', 'shark', 'star', 'varsity', 'stripes', 'drip', 'split', 'number', 'wave', 'dino'];
+function graphic(T, x, y, w, h, t = 0) {
+  const g = T.graphic; if (!g) return '';
+  const id = uid('cl'), cx = x + w / 2, cy = y + h * .5, g1 = T.g1 || '#ffcf1a', g2 = T.g2 || '#ff4d2e', F = "Arial Black,'Liberation Sans',sans-serif";
+  let a = '';
+  switch (g) {
+    case 'flame': a = `<path d="M${x} ${y + h} L${x} ${y + h * .55} Q${x + w * .1} ${y + h * .35} ${x + w * .16} ${y + h * .55} Q${x + w * .22} ${y + h * .2} ${x + w * .34} ${y + h * .5} Q${x + w * .42} ${y + h * .1} ${x + w * .52} ${y + h * .48} Q${x + w * .62} ${y + h * .22} ${x + w * .7} ${y + h * .52} Q${x + w * .8} ${y + h * .28} ${x + w * .86} ${y + h * .56} Q${x + w * .94} ${y + h * .4} ${x + w} ${y + h * .58} L${x + w} ${y + h}Z" fill="${g2}" stroke="${OL}" stroke-width="5"/><path d="M${x} ${y + h} L${x} ${y + h * .75} Q${x + w * .18} ${y + h * .55} ${x + w * .3} ${y + h * .72} Q${x + w * .45} ${y + h * .45} ${x + w * .58} ${y + h * .7} Q${x + w * .75} ${y + h * .5} ${x + w} ${y + h * .76} L${x + w} ${y + h}Z" fill="${g1}"/>`; break;
+    case 'bolt': a = `<path d="M${cx + 20} ${y + 24} L${cx - 46} ${cy + 10} L${cx - 2} ${cy + 10} L${cx - 24} ${y + h - 30} L${cx + 50} ${cy - 16} L${cx + 6} ${cy - 16}Z" fill="${g1}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`; break;
+    case 'smiley': a = `<circle cx="${cx}" cy="${cy}" r="${w * .24}" fill="${g1}" stroke="${OL}" stroke-width="6"/><ellipse cx="${cx - 16}" cy="${cy - 12}" rx="7" ry="12" fill="${OL}"/><ellipse cx="${cx + 16}" cy="${cy - 12}" rx="7" ry="12" fill="${OL}"/><path d="M${cx - 28} ${cy + 10} Q${cx} ${cy + 40} ${cx + 28} ${cy + 10}" stroke="${OL}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${cx + w * .16} ${cy - w * .2} l14 -14" stroke="${g2}" stroke-width="8" stroke-linecap="round"/>`; break;
+    case 'galaxy': a = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#1b1446"/><circle cx="${x + w * .3}" cy="${y + h * .35}" r="${w * .32}" fill="#6a2fb8" opacity=".7"/><circle cx="${x + w * .72}" cy="${y + h * .68}" r="${w * .3}" fill="#2f7fd8" opacity=".6"/>` + [...Array(14)].map((_, i) => `<circle cx="${x + ((i * 53) % w)}" cy="${y + ((i * 37) % h)}" r="${2 + (i % 3)}" fill="#fff" opacity="${.5 + .5 * Math.abs(S(t * 3 + i))}"/>`).join('') + `<circle cx="${cx + 20}" cy="${cy}" r="22" fill="${g1}" stroke="${OL}" stroke-width="4"/><ellipse cx="${cx + 20}" cy="${cy}" rx="40" ry="9" fill="none" stroke="${g2}" stroke-width="5" transform="rotate(-20 ${cx + 20} ${cy})"/>`; break;
+    case 'camo': a = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${T.color}"/>` + [...Array(9)].map((_, i) => `<ellipse cx="${x + ((i * 71) % w)}" cy="${y + ((i * 47) % h)}" rx="${30 + (i % 3) * 10}" ry="${18 + (i % 2) * 10}" fill="${[g1, g2, shade(T.color, -.35)][i % 3]}" transform="rotate(${i * 37} ${x + ((i * 71) % w)} ${y + ((i * 47) % h)})"/>`).join(''); break;
+    case 'checker': { const n = 6, c = w / n; for (let r = 0; r < Math.ceil(h / c); r++) for (let k = 0; k < n; k++) if ((r + k) % 2) a += `<rect x="${x + k * c}" y="${y + r * c}" width="${c}" height="${c}" fill="${g1}"/>`; break; }
+    case 'tiedye': a = [...Array(6)].map((_, i) => `<circle cx="${cx}" cy="${cy}" r="${(6 - i) * w * .14}" fill="${['#ff4d7a', '#ffcf1a', '#3fd07a', '#2fb8ff', '#8a5cff', '#ff8a2e'][i]}"/>`).join(''); break;
+    case 'controller': a = `<rect x="${cx - 62}" y="${cy - 30}" width="124" height="60" rx="30" fill="${g1}" stroke="${OL}" stroke-width="6"/><path d="M${cx - 38} ${cy} l20 0 M${cx - 28} ${cy - 10} l0 20" stroke="${OL}" stroke-width="7"/><circle cx="${cx + 26}" cy="${cy - 6}" r="7" fill="${g2}"/><circle cx="${cx + 40}" cy="${cy + 8}" r="7" fill="#3fd07a"/><text x="${cx}" y="${cy + 70}" font-family="${F}" font-weight="900" font-size="26" text-anchor="middle" fill="${g1}" stroke="${OL}" stroke-width="2">${T.text || 'GG'}</text>`; break;
+    case 'shark': a = `<path d="M${x} ${y + h * .18} ${[...Array(8)].map((_, i) => `L${x + (i + .5) * w / 8} ${y + h * .34} L${x + (i + 1) * w / 8} ${y + h * .18}`).join(' ')} L${x + w} ${y} L${x} ${y}Z" fill="#fff" stroke="${OL}" stroke-width="4"/><circle cx="${x + w * .25}" cy="${y + h * .1}" r="9" fill="${OL}"/><circle cx="${x + w * .75}" cy="${y + h * .1}" r="9" fill="${OL}"/>`; break;
+    case 'star': a = (() => { let p = ''; for (let k = 0; k < 10; k++) { const an = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? w * .12 : w * .27; p += `${k ? 'L' : 'M'}${cx + Math.cos(an) * rr} ${cy + Math.sin(an) * rr}`; } return `<path d="${p}Z" fill="${g1}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`; })(); break;
+    case 'varsity': a = `<text x="${x + w * .3}" y="${y + h * .45}" font-family="${F}" font-weight="900" font-size="${w * .34}" text-anchor="middle" fill="${g1}" stroke="${g2}" stroke-width="5" paint-order="stroke">${(T.text || 'N')[0]}</text>` + [0, 1, 2, 3, 4].map(i => `<circle cx="${cx + 4}" cy="${y + 26 + i * (h - 50) / 4}" r="6" fill="${g1}" stroke="${OL}" stroke-width="2"/>`).join('') + `<rect x="${x}" y="${y + h - 26}" width="${w}" height="26" fill="${g1}"/><rect x="${x}" y="${y + h - 18}" width="${w}" height="7" fill="${g2}"/>`; break;
+    case 'stripes': a = [0, 1, 2].map(i => `<rect x="${x}" y="${y + h * .3 + i * 34}" width="${w}" height="18" fill="${i % 2 ? g2 : g1}"/>`).join(''); break;
+    case 'drip': a = `<path d="M${x} ${y} L${x + w} ${y} L${x + w} ${y + h * .3} ${[...Array(6)].map((_, i) => `Q${x + w - (i + .5) * w / 6} ${y + h * (.42 + (i % 3) * .14)} ${x + w - (i + 1) * w / 6} ${y + h * .3}`).join(' ')} Z" fill="${g1}" stroke="${OL}" stroke-width="4"/>` + [...Array(3)].map((_, i) => `<ellipse cx="${x + w * (.2 + i * .3)}" cy="${y + h * (.55 + (i % 2) * .12)}" rx="7" ry="10" fill="${g1}" stroke="${OL}" stroke-width="3"/>`).join(''); break;
+    case 'split': a = `<rect x="${cx}" y="${y}" width="${w / 2}" height="${h}" fill="${g1}"/><path d="M${cx} ${y} L${cx} ${y + h}" stroke="${OL}" stroke-width="4"/>`; break;
+    case 'number': a = `<text x="${cx}" y="${cy + w * .16}" font-family="${F}" font-weight="900" font-size="${w * .48}" text-anchor="middle" fill="${g1}" stroke="${g2}" stroke-width="7" paint-order="stroke">${T.text || '23'}</text>`; break;
+    case 'wave': a = [0, 1].map(i => `<path d="M${x} ${y + h * (.45 + i * .2)} ${[...Array(4)].map((_, k) => `q${w / 8} -24 ${w / 4} 0`).join(' ')}" stroke="${i ? g2 : g1}" stroke-width="16" fill="none"/>`).join(''); break;
+    case 'dino': a = `<path d="M${cx - 50} ${cy + 40} Q${cx - 56} ${cy - 10} ${cx - 10} ${cy - 20} L${cx + 10} ${cy - 50} Q${cx + 50} ${cy - 54} ${cx + 52} ${cy - 30} Q${cx + 50} ${cy - 16} ${cx + 22} ${cy - 18} L${cx + 26} ${cy + 40}Z" fill="${g1}" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><circle cx="${cx + 30}" cy="${cy - 38}" r="4" fill="${OL}"/>${[0, 1, 2].map(i => `<path d="M${cx - 40 + i * 16} ${cy - 10 - i * 4} l8 -16 l8 14" fill="${g2}" stroke="${OL}" stroke-width="3"/>`).join('')}`; break;
+  }
+  return `<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/></clipPath></defs><g clip-path="url(#${id})">${a}</g>`;
+}
+
 // ---------------------------------------------------------------- CLOTHES on the torso front face
 function torsoDeco(L, x, y, w, h) {
   const T = L.top || { type: 'tshirt', color: '#3f7fd0' }, c = T.color, mid = x + w / 2;
   let s = '';
+  if (T.graphic) s += graphic(T, x, y, w, h, L._t || 0);
   switch (T.type) {
     case 'shirt': case 'blouse': s += `<path d="M${mid - 34} ${y} L${mid} ${y + 30} L${mid + 34} ${y} L${mid + 22} ${y + 34} L${mid} ${y + 26} L${mid - 22} ${y + 34}Z" fill="${shade(c, .35)}" stroke="${OL}" stroke-width="4"/><path d="M${mid} ${y + 30} L${mid} ${y + h}" stroke="${shade(c, -.25)}" stroke-width="4"/>` + [0, 1, 2].map(i => `<circle cx="${mid + 8}" cy="${y + 58 + i * 50}" r="6" fill="#fff" stroke="${OL}" stroke-width="2"/>`).join('') + (T.pocket !== 0 ? `<rect x="${x + 26}" y="${y + 54}" width="44" height="40" rx="5" fill="none" stroke="${shade(c, -.25)}" stroke-width="4"/>` : ''); break;
-    case 'hoodie': s += `<path d="M${mid - 50} ${y + 2} Q${mid} ${y + 46} ${mid + 50} ${y + 2}" fill="${shade(c, -.2)}" stroke="${OL}" stroke-width="4"/><path d="M${mid - 14} ${y + 26} l-4 60 M${mid + 14} ${y + 26} l4 60" stroke="#f2f2f2" stroke-width="6" stroke-linecap="round"/><path d="M${x + 30} ${y + h - 30} L${x + 46} ${y + h - 90} L${x + w - 46} ${y + h - 90} L${x + w - 30} ${y + h - 30}Z" fill="${shade(c, -.1)}" stroke="${OL}" stroke-width="4"/>`; break;
+    case 'hoodie': s += `<path d="M${mid - 50} ${y + 2} Q${mid} ${y + 46} ${mid + 50} ${y + 2}" fill="${shade(c, -.2)}" stroke="${OL}" stroke-width="4"/><path d="M${mid - 14} ${y + 26} l-4 60 M${mid + 14} ${y + 26} l4 60" stroke="#f2f2f2" stroke-width="6" stroke-linecap="round"/>${T.graphic ? '' : `<path d="M${x + 30} ${y + h - 30} L${x + 46} ${y + h - 90} L${x + w - 46} ${y + h - 90} L${x + w - 30} ${y + h - 30}Z" fill="${shade(c, -.1)}" stroke="${OL}" stroke-width="4"/>`}`; break;
     case 'jacket': s += `<rect x="${mid - 34}" y="${y}" width="68" height="${h}" fill="${T.inner || '#f2f2f2'}" stroke="${OL}" stroke-width="4"/><path d="M${mid - 34} ${y} L${mid - 10} ${y + 60} M${mid + 34} ${y} L${mid + 10} ${y + 60}" stroke="${shade(c, -.3)}" stroke-width="6"/><path d="M${mid - 34} ${y} L${mid - 34} ${y + h} M${mid + 34} ${y} L${mid + 34} ${y + h}" stroke="${OL}" stroke-width="5"/><rect x="${x + 18}" y="${y + h - 70}" width="40" height="8" rx="3" fill="${shade(c, -.3)}"/><rect x="${x + w - 58}" y="${y + h - 70}" width="40" height="8" rx="3" fill="${shade(c, -.3)}"/>${T.zip ? `<path d="M${mid - 34} ${y + 10} l0 ${h - 20}" stroke="#ccc" stroke-width="3" stroke-dasharray="4 4"/>` : ''}`; break;
     case 'suit': s += `<path d="M${mid - 40} ${y} L${mid} ${y + 90} L${mid + 40} ${y}Z" fill="#f8f6f0" stroke="${OL}" stroke-width="4"/><path d="M${mid - 9} ${y + 6} L${mid - 14} ${y + 80} L${mid} ${y + 98} L${mid + 14} ${y + 80} L${mid + 9} ${y + 6}Z" fill="${T.tie || '#c0392b'}" stroke="${OL}" stroke-width="4"/><path d="M${mid - 40} ${y} L${mid - 58} ${y + 70} L${mid - 30} ${y + 76} L${mid} ${y + 120} M${mid + 40} ${y} L${mid + 58} ${y + 70} L${mid + 30} ${y + 76} L${mid} ${y + 120}" stroke="${shade(c, -.4)}" stroke-width="6" fill="none" stroke-linejoin="round"/>` + [0, 1].map(i => `<circle cx="${mid}" cy="${y + 140 + i * 34}" r="6" fill="${shade(c, -.4)}"/>`).join(''); break;
     case 'uniform': s += `<path d="M${mid - 34} ${y} L${mid} ${y + 30} L${mid + 34} ${y}" stroke="${shade(c, -.3)}" stroke-width="6" fill="none"/><rect x="${x}" y="${y + h * .62}" width="${w}" height="${T.stripe ? 22 : 0}" fill="${T.stripe || 'none'}"/>${T.badge ? `<rect x="${x + w - 82}" y="${y + 44}" width="60" height="30" rx="6" fill="#fff" stroke="${OL}" stroke-width="3"/><text x="${x + w - 52}" y="${y + 66}" font-family="Arial Black,sans-serif" font-size="18" font-weight="900" text-anchor="middle" fill="${OL}">${T.badge}</text>` : ''}`; break;
@@ -219,7 +251,7 @@ const POSE = {
 };
 
 export function rbx(look = {}, st = {}) {
-  const L = { gender: 'm', skin: '#f0c296', ...look };
+  const L = { gender: 'm', skin: '#f0c296', ...look, _t: st.t || 0 };
   if (L.age === 'old' && !L.build) L.build = 'old';
   if (L.age === 'kid' && !L.build) L.build = 'kid';
   const B = BUILD[L.build || (L.age === 'teen' ? 'teen' : 'adult')] || BUILD.adult;
@@ -276,11 +308,11 @@ export function rbx(look = {}, st = {}) {
     const rot = side < 0 ? a : -a;
     const px = SIDE ? 0 : side * (tw / 2 + aw / 2) + (side > 0 ? d * .5 : 0), py = ty + aw * .42 - (side > 0 ? d * .28 : 0);
     const top = L.top || {}, short = top.type === 'tshirt' || top.type === 'dress' || top.sleeves === 'short' || top.type === 'vest';
-    const sleeveC = top.type === 'vest' ? (top.inner || '#fff') : torsoC;
+    const sleeveC = top.type === 'vest' ? (top.inner || '#fff') : (top.sleeve || torsoC);
     let g = `<g transform="translate(${px} ${py}) rotate(${rot}) scale(1 ${f})">`;
     const ad = side > 0 ? d * .8 : 0;
     g += box(-aw / 2, -aw * .42, aw, al, L.skin, ad, 10, '', true);
-    g += box(-aw / 2, -aw * .42, aw, short ? al * .36 : al * .8, sleeveC, ad, 10, short ? '' : `<rect x="${-aw / 2}" y="${-aw * .42 + al * .8 - 14}" width="${aw}" height="14" fill="${shade(sleeveC, -.2)}" stroke="${OL}" stroke-width="4"/>`, true);
+    g += box(-aw / 2, -aw * .42, aw, short ? al * .36 : al * .8, sleeveC, ad, 10, (short ? '' : `<rect x="${-aw / 2}" y="${-aw * .42 + al * .8 - 14}" width="${aw}" height="14" fill="${top.cuff || shade(sleeveC, -.2)}" stroke="${OL}" stroke-width="4"/>`) + (top.sleeveStripe ? `<rect x="${-aw / 2}" y="${-aw * .42 + al * .25}" width="${aw}" height="12" fill="${top.sleeveStripe}"/><rect x="${-aw / 2}" y="${-aw * .42 + al * .25 + 18}" width="${aw}" height="8" fill="${top.sleeveStripe}"/>` : ''), true);
     if (L.watch && side < 0) g += `<rect x="${-aw / 2}" y="${-aw * .42 + al * .82}" width="${aw}" height="14" fill="#333"/>`;
     if (L.nails && !short) g += '';
     const hold = side > 0 ? st.holdR : st.holdL;
@@ -289,15 +321,16 @@ export function rbx(look = {}, st = {}) {
     return g + `</g>`;
   };
   // arm raised up-and-inward (cry/think/phone…) must be drawn over the torso; others drawn after torso anyway
+  const tilt = (P.tilt || 0) + S(t * 1.3) * 1.2 + (L.build === 'old' ? 4 : 0) + (st.tilt || 0);
+  const hx = -hw / 2, hy = -hh - 10, headTf = `translate(${(d * .12)} ${ty - 6 + oldHunch}) rotate(${tilt} 0 0)`;
+  const HR = hair(L, hx, hy, hw, hh, d, back);
+  if (HR.behind && !back) s += `<g transform="${headTf}">${HR.behind}</g>`;
   if (SIDE) s += armSvg(-1);
   s += box(-tw / 2, ty, tw, th, torsoC, SIDE ? 0 : d, 12, back || SIDE ? '' : torsoDeco(L, -tw / 2, ty, tw, th));
   if (back && (L.top || {}).type === 'hoodie') s += `<path d="M${-tw / 2 + 30} ${ty + 4} Q0 ${ty + 70} ${tw / 2 - 30} ${ty + 4}" fill="${shade(torsoC, -.15)}" stroke="${OL}" stroke-width="5"/>`;
   // ---------- head
-  const tilt = (P.tilt || 0) + S(t * 1.3) * 1.2 + (L.build === 'old' ? 4 : 0) + (st.tilt || 0);
-  const hx = -hw / 2, hy = -hh - 10;
-  let head = `<g transform="translate(${(d * .12)} ${ty - 6 + oldHunch}) rotate(${tilt} 0 0)">`;
-  const HR = hair(L, hx, hy, hw, hh, d, back);
-  head += HR.behind;
+  let head = `<g transform="${headTf}">`;
+  if (back) head += HR.behind;
   head += `<rect x="${-hw * .2}" y="-14" width="${hw * .4}" height="18" fill="${shade(L.skin, -.2)}" stroke="${OL}" stroke-width="4"/>`;
   if (L.hat === 'headscarf') head += hat(L, hx, hy, hw, hh, d);
   else head += box(hx, hy, hw, hh, L.skin, d, hw * .2);

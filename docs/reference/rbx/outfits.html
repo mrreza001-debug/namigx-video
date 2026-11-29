@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0"><div id="o"></div>
+<script type="module">
+import { rbx } from '/mult/rbx.js';
+const F = "Arial Black,'Liberation Sans',sans-serif";
+const T = (x, y, s, z = 30) => `<text x="${x}" y="${y}" font-family="${F}" font-weight="900" font-size="${z}" text-anchor="middle" fill="#2a1608">${s}</text>`;
+const O = [
+ ['FLAME HOODIE', { build: 'teen', skin: '#e9b98c', hair: { style: 'spiky', color: '#1d120a' }, top: { type: 'hoodie', color: '#1d1d24', graphic: 'flame', g1: '#ffcf1a', g2: '#ff4d2e' }, bottom: { type: 'jeans', color: '#2a3552' }, sneakers: 1, shoes: '#e8302a' }],
+ ['VARSITY JACKET', { build: 'teen', skin: '#c98c5f', hair: { style: 'short', color: '#111' }, top: { type: 'sweater', color: '#1f3f8a', sleeve: '#f4f1e8', graphic: 'varsity', text: 'N', g1: '#ffcf1a', g2: '#e8302a', cuff: '#ffcf1a' }, bottom: { type: 'trousers', color: '#222' }, sneakers: 1, shoes: '#fff' }],
+ ['GALAXY HOODIE', { build: 'teen', gender: 'f', skin: '#f0c8a8', hair: { style: 'ponytail', color: '#5a2d18', tie: '#8a5cff' }, top: { type: 'hoodie', color: '#1b1446', graphic: 'galaxy', g1: '#ffcf1a', g2: '#ff7ab8' }, bottom: { type: 'jeans', color: '#36507a' }, sneakers: 1, shoes: '#fff' }],
+ ['GAMER TEE', { build: 'teen', skin: '#e2a878', hair: { style: 'side', color: '#3b2414' }, top: { type: 'tshirt', color: '#2a2a35', graphic: 'controller', text: 'GG EZ', g1: '#3fd07a', g2: '#e8302a' }, bottom: { type: 'shorts', color: '#3a3a3a' }, sneakers: 1, shoes: '#3fd07a' }],
+ ['SHARK HOODIE', { build: 'kid', skin: '#f3c9a0', hair: { style: 'curly', color: '#2a1a10' }, top: { type: 'hoodie', color: '#2f8ad8', graphic: 'shark' }, bottom: { type: 'shorts', color: '#1d2a44' }, sneakers: 1, shoes: '#ffcf1a' }],
+ ['CAMO JACKET', { build: 'adult', skin: '#8a5a3a', hair: { style: 'short', color: '#111' }, top: { type: 'jacket', color: '#5a6a3a', graphic: 'camo', g1: '#3a4a26', g2: '#8a8a5a', inner: '#111' }, bottom: { type: 'trousers', color: '#2a2a2a' }, shoes: '#111', sneakers: 1, hat: 'beanie', hatColor: '#1d1d1d' }],
+ ['TIE-DYE TEE', { build: 'teen', gender: 'f', skin: '#d9a07a', hair: { style: 'long', color: '#1a1008' }, top: { type: 'tshirt', color: '#ffffff', graphic: 'tiedye' }, bottom: { type: 'jeans', color: '#2a4a7a' }, sneakers: 1, shoes: '#fff', earrings: 1 }],
+ ['CHECKER CREW', { build: 'teen', skin: '#efc3a0', hair: { style: 'mohawk', color: '#ff4d2e' }, top: { type: 'sweater', color: '#111', graphic: 'checker', g1: '#f4f4f4' }, bottom: { type: 'jeans', color: '#111' }, sneakers: 1, shoes: '#111' }],
+ ['DRIP HOODIE', { build: 'adult', skin: '#e9b98c', hair: { style: 'side', color: '#d8a050' }, top: { type: 'hoodie', color: '#7a2fd8', graphic: 'drip', g1: '#3fd07a' }, bottom: { type: 'trousers', color: '#1d1d24' }, sneakers: 1, shoes: '#fff', sunglasses: 1, glasses: 1 }],
+ ['BOLT TEE', { build: 'kid', skin: '#c98c5f', hair: { style: 'short', color: '#111' }, top: { type: 'tshirt', color: '#e8302a', graphic: 'bolt', g1: '#ffcf1a' }, bottom: { type: 'shorts', color: '#2a2a35' }, sneakers: 1, shoes: '#2f8ad8', hat: 'cap', hatColor: '#111' }],
+ ['NUMBER 23', { build: 'tall', skin: '#6a4028', hair: { style: 'short', color: '#111' }, top: { type: 'tshirt', color: '#e8302a', sleeves: 'short', graphic: 'number', text: '23', g1: '#fff', g2: '#111' }, bottom: { type: 'shorts', color: '#e8302a' }, sneakers: 1, shoes: '#fff' }],
+ ['DINO SWEATER', { build: 'kid', gender: 'f', skin: '#f3c9a0', hair: { style: 'bun', color: '#8a4a22' }, top: { type: 'sweater', color: '#ff9ac8', graphic: 'dino', g1: '#3fd07a', g2: '#ffcf1a' }, bottom: { type: 'skirt', color: '#7a4fd8' }, sneakers: 1, shoes: '#fff' }],
+];
+let s = `<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="2000"><rect width="3200" height="2000" fill="#f4f7fb"/><rect width="3200" height="110" fill="#2a1608"/><text x="60" y="76" font-family="${F}" font-weight="900" font-size="54" fill="#ffd23f">COOL OUTFITS — okul / streetwear koftaları</text>`;
+O.forEach(([n, lk], i) => { const x = 230 + (i % 6) * 500, y = i < 6 ? 960 : 1900; s += `<g transform="translate(${x} ${y - 40}) scale(.72)">${rbx({ ...lk, seed: i }, { t: .3, face: ['happy', 'determined', 'excited', 'happy', 'laugh', 'determined', 'happy', 'evil', 'excited', 'happy', 'determined', 'happy'][i], pose: 'idle' })}</g>` + T(x, y + 10, n); });
+s += `</svg>`; document.getElementById('o').innerHTML = s; window.done = true;
+</script></body></html>

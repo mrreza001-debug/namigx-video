@@ -176,13 +176,13 @@
  "71": {
   "file": "sfx/71_huss_seri.wav",
   "name": "huss_seri",
-  "use": "2-3 sn art arda hızlanan huss-huss-huss (para sayma/çok para anı)",
+  "use": "2.5 sn art arda hızlanan komik huss-huss-huss (çok para anı)",
   "dur": 2.7
  },
  "72": {
   "file": "sfx/72_huss_hizli.wav",
   "name": "huss_hizli",
-  "use": "tek HUSS, 2x hızlı (paket kapatma, her para alma)",
-  "dur": 0.17
+  "use": "tek komik HUSS! (çizgi film sesi gibi ince, yükselen, çok hızlı) — paket kapatma, her para alma",
+  "dur": 0.18
  }
 }
