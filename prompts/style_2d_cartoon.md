@@ -4,3 +4,6 @@ Create a 2D cartoon illustration in a clean, minimalist stick-figure style. Show
 ## How Claude applies it (the money scene is the example; the STYLE is the rule)
 - 2D flat cartoon, bold black outlines, flat colours, warm orange/yellow light, round-headed characters with minimal faces and exaggerated expressions, characters wear real clothes (suits, shirts, jackets, dresses... matching the story and Turkish culture), detailed rooms (wall clock, ceiling lamp, curtains, doorway, props on tables), 9:16, highly readable, no realistic textures, no 3D.
 - Together with prompts/mandatory_video_rules.md: every scene shows exactly what the narration says (plane story -> plane flying/crashing/wreck; tiger -> tiger), cinematic camera moves, consistent characters, all 6 animation skills (animation-skills/) used where they fit.
+
+## Namiq 29 Kas 13:50: "Çizgi film animasyonu gibi oluştur, multfilme benzesin"
+- Onaylanacak referans: docs/reference/style2d/multfilm_ornek.jpg (kod: multfilm_karakterler.html, person() fonksiyonu). Düz explainer değil, MULTFİLM görünümü: ten renkli büyük yuvarlak kafalar, kulak, burun, parlak büyük gözler (beyaz+iris+ışık), kaş, saç, bıyık, dişli/dilli ağız, gölgeli (cel-shaded) kıyafetler, kol-el-parmak, ayakkabı, sıcak ışık, yumuşak gölgeler, arka plan hafif bulanık (derinlik), parıltılar.
