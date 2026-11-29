@@ -201,8 +201,8 @@
  "75": {
   "file": "sfx/75_huss_tek.wav",
   "name": "huss_tek",
-  "use": "Namiq'in sesinden TEK \"huss\" — para/eşya alma, paket kapatma (otomatik)",
-  "dur": 0.22,
+  "use": "Namiq'in sesinin İLK ~0,9 sn'si (tek HUSS anı) — para/eşya alma, paket kapatma (otomatik)",
+  "dur": 0.59,
   "fallback": "72"
  },
  "76": {
