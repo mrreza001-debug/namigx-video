@@ -218,5 +218,11 @@
   "use": "Namiq'in sesi tam (iki kez huss-huss-huss, 1,6 sn) — çok para / huss serisi anları",
   "dur": 1.59,
   "fallback": "71"
+ },
+ "78": {
+  "file": "sfx/bg_maxstown.wav",
+  "name": "arka_fon_maxstown",
+  "use": "Namiq'in istediği arka plan sesi (Instagram maxstownstories sesinden konuşma çıkarıldı), 28 sn — fon/arka plan olarak düşük sesle",
+  "dur": 28.17
  }
 }
