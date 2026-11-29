@@ -30,6 +30,7 @@ Son güncelleme: 29 Kasım 2026 02:40 (Bakü). Çelişki olursa EN YENİ kural g
 - Konu seçmeden önce YouTube'da şu an çok izlenen Shorts temalarına bak (tubealfred); kopyalama yok, özgün hikaye.
 
 ## 4. Görsel stil
+- **29 Kas 13:45 — EN YENİ, ZORUNLU:** `prompts/mandatory_video_rules.md` (görüntü anlatılanı birebir göstermeli, 6 animasyon skill'i `animation-skills/`, sinematik kamera, tutarlı karakterler, kültüre uygun kıyafet) + `prompts/style_2d_cartoon.md` (2D düz çizgi film, kalın siyah çizgiler, sıcak turuncu-sarı ışık, yuvarlak kafalı ama kıyafetli karakterler, detaylı odalar, 3D yok). Aşağıdaki eski stil maddeleriyle çelişirse bunlar geçerli.
 - Namiq'in iki prompt'u HER videoda: `prompts/studio_prompt.md` (stilize 3D çizgi film stickman stüdyosu) ve `prompts/cinematic_effects.md` (dinamik kamera, vurgu, zoom, efektler).
 - Stickman: siyah çubuk kollar/bacaklar, beyaz yuvarlak kafa, ifadeli yüz; kıyafet/saç/aksesuarla ayrışan karakterler.
 - Seçilen stiller: **1, 2, 3 beğenildi; 4 (kıyafetli çizgi film) kötü**. `voices/choice.json`.
