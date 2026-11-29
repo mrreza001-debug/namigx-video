@@ -7,3 +7,6 @@ Create a 2D cartoon illustration in a clean, minimalist stick-figure style. Show
 
 ## Namiq 29 Kas 13:50: "Çizgi film animasyonu gibi oluştur, multfilme benzesin"
 - Onaylanacak referans: docs/reference/style2d/multfilm_ornek.jpg (kod: multfilm_karakterler.html, person() fonksiyonu). Düz explainer değil, MULTFİLM görünümü: ten renkli büyük yuvarlak kafalar, kulak, burun, parlak büyük gözler (beyaz+iris+ışık), kaş, saç, bıyık, dişli/dilli ağız, gölgeli (cel-shaded) kıyafetler, kol-el-parmak, ayakkabı, sıcak ışık, yumuşak gölgeler, arka plan hafif bulanık (derinlik), parıltılar.
+
+## Namiq 29 Kas 13:53: 4K, PARLAK, her yer multfilm gibi
+- Referans: docs/reference/style2d/multfilm_4k_parlak.jpg. Videolarda daha parlak, canlı, sıcak renkler (karanlık köşe/vinyet yok), render sonrası parlaklık +%12, renk doygunluğu +%25, kontrast +%8, keskinlik. Mümkünse 4K (2160x3840) çıktı; GitHub yükü fazlaysa 1080x1920.
