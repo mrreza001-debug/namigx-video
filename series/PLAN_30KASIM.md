@@ -31,3 +31,4 @@ DURDURULDU: Kaan 20 bölüm dizisi (aile20) — 2. bölüm YOK. glowup10 ve lily
 - Videolar 60 fps (4K). (YouTube en fazla 60 fps oynatıyor; 90 fps yüklense de 60'a düşer.)
 - HUSS sesi = SADECE Namiq'in seçtiği myinstants "huss huss huss!" sesi (depoda): 75 tek huss (para/eşya alma, paket kapatma — otomatik), 76 üçlü, 77 tam seri. Benim sentetik seslerimi (70-72) kullanma.
 - AŞK / romantik anlarda (biri birine aşık olunca, kalp, utangaç bakış) sfx 74 "romanceeeee" kullan: satıra "sfx": ["74"].
+- Arka fon sesi: sfx 78 (Namiq'in Instagram'dan seçtiği ses, konuşması silinmiş). 12:00 para parodilerinde story'ye "bed": {"id": "78", "vol": 0.16} koy — videonun altında kısık, döngüyle çalar (huss1'de var). Diğer videolarda gerekirse kullan; anlatımı bastırmasın.

@@ -28,12 +28,21 @@ def _ok(k):  # indirilemeyen uzak sesler (myinstants) için yedek
     while k in cat and not os.path.exists(cat[k]['file']): k = cat[k].get('fallback')
     return k
 cues = [(_ok(k), t, v) for k, t, v in cues]; cues = [c for c in cues if c[0]]
-if not cues: print('SFX none'); sys.exit(0)
+# Namiq 29 Kas: story'de "bed": "78" (veya {"id": "78", "vol": 0.15}) -> o ses tüm videonun altında döngüyle, kısık çalar
+try: st = json.load(open(f'src/story/{sid}.json'))
+except Exception: st = {}
+bed = st.get('bed'); bed = ({'id': bed} if isinstance(bed, str) else bed) if bed else None
+if bed and not os.path.exists(cat.get(bed['id'], {}).get('file', '')): bed = None
+if not cues and not bed: print('SFX none'); sys.exit(0)
 args = ['ffmpeg', '-y', '-loglevel', 'error', '-i', mix]; fl = []
 for i, (k, t, v) in enumerate(cues):
     args += ['-i', cat[k]['file']]; ms = int(t * 1000)
     fl.append(f'[{i+1}:a]volume={v},adelay={ms}|{ms}[s{i}]')
-fl.append('[0:a]' + ''.join(f'[s{i}]' for i in range(len(cues))) + f'amix=inputs={len(cues)+1}:duration=first:normalize=0,alimiter=limit=0.95[o]')
+extra = ''
+if bed:
+    args += ['-stream_loop', '-1', '-i', cat[bed['id']]['file']]; j = len(cues) + 1
+    fl.append(f"[{j}:a]volume={float(bed.get('vol', 0.15))}[bed]"); extra = '[bed]'
+fl.append('[0:a]' + ''.join(f'[s{i}]' for i in range(len(cues))) + extra + f'amix=inputs={len(cues)+1+(1 if bed else 0)}:duration=first:normalize=0,alimiter=limit=0.95[o]')
 out = mix.replace('.wav', '_fx.wav')
 subprocess.run(args + ['-filter_complex', ';'.join(fl), '-map', '[o]', '-ar', '48000', '-ac', '1', out], check=True)
 subprocess.run(['mv', out, mix], check=True)
