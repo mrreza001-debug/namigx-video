@@ -40,3 +40,9 @@ HER videoda üçü de olacak:
 3. ARKA FON (78) — tüm videonun altında kısık döngü (varsayılan vol 0.14; story "bed" ile değiştirilebilir). Otomatik.
 Otomatik ekleme sadece güvenlik ağı: senaryo yazarken bu anları BİLEREK yerleştir.
 - (22:49) Tek HUSS = Namiq'in sesinin ilk ~0,9 sn'si (sfx 75, baştaki sessizlik kırpıldı). Sesler rastgele değil, ekrandaki olayla TAM aynı anda: tık/çık anı, bir şey alınınca, biri bir şey söyleyince.
+
+## 29 Kasım 23:36 — YENİ ANLATICI SESLERİ (Namiq seçti: "ince" versiyonlar)
+- Türkçe VoiceStudio videoları (11:00): "vs_voice": "tr_huss"  (eski ses1 yerine)
+- İngilizce videolar (12:00, 13:00): "vs_voice": "en_huss", "vs_lang": "en"  (eski en_erkek1 yerine)
+- "ince" efekti (perde ×1,33, biraz hızlı) voices/narrator.json "post" alanıyla otomatik uygulanır.
+- 10:00 ElevenLabs Emin olarak kalır (krediler bitene kadar); kredi biterse tr_huss.

@@ -66,5 +66,8 @@ for f in parts:
 open(lst, 'w').write(''.join(f"file '{os.path.basename(g)}'\nfile 'gap.wav'\n" for g in norm))
 # clarity EQ: VoxCPM2 on CPU comes out boomy/muffled (almost nothing above 1 kHz); cut mud, lift presence + air
 EQ = story.get('vs_eq', 'highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-3,equalizer=f=3000:t=q:w=1.5:g=3,acompressor=threshold=-20dB:ratio=2:attack=8:release=120,alimiter=limit=0.95')
+# voice post-filter (Namiq 29 Kas 23:36: en_huss/tr_huss 'ince' = higher pitch + a bit faster)
+POST = VOICES.get(MAINKEY, {}).get('post')
+if POST: EQ = POST + ',' + EQ
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-af', EQ, '-c:a', 'pcm_s16le', out], check=True)
 print('VoiceStudio 200', round(time.time() - t0), 's', sum(len(l['text']) for l in story['lines']), 'chars')

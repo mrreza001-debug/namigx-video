@@ -122,13 +122,15 @@
   "lang": "en",
   "seed": 21,
   "text": "In my town, you get one dollar for every second you sleep. And one more dollar every single time you say huss!",
-  "file": "voices/en_huss.wav"
+  "file": "voices/en_huss.wav",
+  "post": "asetrate=64000,aresample=48000,atempo=0.85"
  },
  "tr_huss": {
   "instruct": "Turkish young boy narrator, about thirteen years old, high-pitched bright squeaky playful voice, fast energetic funny cartoon delivery, excited and expressive, clear close studio microphone, no background noise",
   "lang": "tr",
   "seed": 21,
   "text": "Bu şehirde uyuduğun her saniye için bir dolar kazanıyorsun. Ve her huss dediğinde bir dolar daha!",
-  "file": "voices/tr_huss.wav"
+  "file": "voices/tr_huss.wav",
+  "post": "asetrate=64000,aresample=48000,atempo=0.85"
  }
 }
