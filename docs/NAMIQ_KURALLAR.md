@@ -1,3 +1,6 @@
+# >>> 30 Kasım 2026'dan itibaren geçerli plan: series/PLAN_30KASIM.md (bunu ÖNCE oku) <<<
+# Altyazı: beyaz kelimeler, söylenen kelime SİYAH, boşluklu · Karakterler: blok (Roblox-benzeri, orijinal) · Eşya alınca HUSS! (sfx 70) · Kaan dizisi DURDU
+
 # @namigx — Namiq'in bütün kuralları, planı ve kaynakları (tek dosya)
 
 Son güncelleme: 29 Kasım 2026 02:40 (Bakü). Çelişki olursa EN YENİ kural geçerlidir. Bu dosya, bugüne kadar Namiq'in sohbette verdiği her şeyin özetidir (prompt dosyaları, resimler, linkler, ses paketi `docs/reference/` ve `prompts/` içinde).

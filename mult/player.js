@@ -3,6 +3,7 @@
 import * as L from './lib.js';
 const q = new URLSearchParams(location.search);
 const tl = await (await fetch(q.get('tl'))).json();
+await L.loadMaps('/mult/data/');
 let custom = {};
 if (tl.scenes_js) { try { custom = await import('/' + tl.scenes_js.replace(/^\//, '')); } catch (e) { console.error('scenes_js', e.message); } }
 const fps = tl.fps || 30, root = document.getElementById('stage');
@@ -28,7 +29,8 @@ function actorSvg(a, t, lt, k, line) {
     mouth: speaking ? Math.min(1, envAt(t) * 2.2) : (a.mouth || 0), walk: walking ? lt * 7 : null, look: a.look ?? 0, tilt: a.tilt || 0,
     holdR: a.holdR ? (L.PROPS[a.holdR] ? L.PROPS[a.holdR]() : a.holdR) : null, holdL: a.holdL ? (L.PROPS[a.holdL] ? L.PROPS[a.holdL]() : a.holdL) : null,
   };
-  return `<g transform="translate(${x} ${y}) scale(${s})">${L.person(look, st)}</g>`;
+  const style = look.style || tl.charStyle || 'block'; // Namiq 29 Kasım: tüm karakterler blok (Roblox-benzeri, orijinal) stil
+  return `<g transform="translate(${x} ${y}) scale(${s})">${style === 'person' ? L.person(look, st) : L.blocky(look, st)}</g>`;
 }
 function propSvg(p, t, lt, k) {
   const P = {}; for (const key in p) P[key] = V(p[key], k, lt);
@@ -44,6 +46,15 @@ function propSvg(p, t, lt, k) {
     case 'money': { let o = ''; const n = P.n || 8; for (let i = 0; i < n; i++) { const fall = ((lt * 0.6 + i / n) % 1); o += L.bill(x - 400 + (i * 137) % 800, y - 600 + fall * 1200, i * 40 + lt * 90, 0.9); } return o; }
     case 'sparkles': return [0, 1, 2, 3].map(i => L.sparkle(x - 200 + i * 130, y + (i % 2) * 60, t, s)).join('');
     case 'impact': return L.impact(lt - (P.at || 0), x, y);
+    case 'bridge': return L.suspensionBridge({ ...P, t });
+    case 'ship': return L.ship({ ...P, t });
+    case 'skyscraper': return L.skyscraper({ ...P });
+    case 'pyramid': return L.pyramid({ ...P });
+    case 'dish': return L.dish({ ...P, t });
+    case 'pot': return L.pot({ ...P, t });
+    case 'ingredient': return L.ingredient({ ...P });
+    case 'squirrel': return L.squirrel({ ...P, t });
+    case 'stat': return L.statCard({ ...P });
     case 'svg': return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${p.svg}</g>`;
     default: return L.PROPS[p.type] ? `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${L.PROPS[p.type](p.arg)}</g>` : '';
   }
@@ -53,8 +64,9 @@ function subs(t) {
   let i = W.findIndex(w => t >= w.s && t < w.e); if (i < 0) { i = W.findIndex(w => w.s > t) - 1; if (i < 0) return ''; }
   const st = Math.floor(i / 4) * 4, chunk = W.slice(st, st + 4);
   const len = chunk.reduce((a, w) => a + w.w.length + 1, 0), fs = Math.min(76, Math.floor(1900 / Math.max(10, len)));
-  const txt = chunk.map((w, j) => { const on = st + j === i; return `<tspan dx="${j ? Math.round(fs * 0.32) : 0}" fill="${on ? '#FFD400' : '#FFFFFF'}" font-size="${on ? Math.round(fs * 1.1) : fs}">${w.w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</tspan>`; }).join(' ');
-  return `<text xml:space="preserve" x="540" y="1700" text-anchor="middle" font-family="${FONT}" font-weight="900" stroke="#000" stroke-width="16" paint-order="stroke" stroke-linejoin="round">${txt}</text>`;
+  // Namiq 29 Kasım: kelimeler BEYAZ (siyah kontur), söylenen kelime SİYAH (beyaz kontur), aralarında boşluk
+  const txt = chunk.map((w, j) => { const on = st + j === i; return `<tspan dx="${j ? Math.round(fs * 0.34) : 0}" fill="${on ? '#000000' : '#FFFFFF'}" stroke="${on ? '#FFFFFF' : '#000000'}" font-size="${on ? Math.round(fs * 1.12) : fs}">${w.w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</tspan>`; }).join(' ');
+  return `<text xml:space="preserve" x="540" y="1700" text-anchor="middle" font-family="${FONT}" font-weight="900" stroke-width="16" paint-order="stroke" stroke-linejoin="round">${txt}</text>`;
 }
 window.renderAt = (t) => {
   const lines = tl.lines; let li = lines.findIndex(l => t >= l.s && t < l.e); if (li < 0) li = lines.length - 1;

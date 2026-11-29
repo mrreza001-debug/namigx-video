@@ -322,3 +322,170 @@ export function cardOverlay(t, card) { // fact card that pops in (tag / big / su
 export function sparkle(x, y, t, s = 1) { const k = (S(t * 6 + x) + 1) / 2; return `<g transform="translate(${x} ${y}) scale(${s * (0.6 + k * 0.6)}) rotate(${t * 60})"><path d="M0 -22 L6 -6 L22 0 L6 6 L0 22 L-6 6 L-22 0 L-6 -6Z" fill="#fff8c0" stroke="${OL}" stroke-width="3"/></g>`; }
 export function speedLines(t, cx = 540, cy = 960, o = 0.6) { let s = ''; for (let i = 0; i < 26; i++) { const a = i * 13.8 * R + t, r0 = 520 + (i % 3) * 60; s += `<path d="M${cx + Math.cos(a) * r0} ${cy + Math.sin(a) * r0} L${cx + Math.cos(a) * 1400} ${cy + Math.sin(a) * 1400}" stroke="#fff" stroke-width="${6 + (i % 3) * 4}" opacity="${o}"/>`; } return s; }
 export function impact(t, x, y) { const k = clamp(t / 0.4); return `<g transform="translate(${x} ${y}) scale(${0.3 + k * 1.4})" opacity="${1 - k}"><path d="M0 -120 L30 -40 L120 -60 L50 10 L110 90 L20 50 L0 130 L-20 50 L-110 90 L-50 10 L-120 -60 L-30 -40Z" fill="#ffe14a" stroke="${OL}" stroke-width="8"/></g>`; }
+
+// ================================================================ BLOCKY AVATARS (Namiq 29 Nov: "Roblox-like" characters)
+// Original blocky avatar style (NOT any specific Roblox character, no logos): cube head, box torso/limbs, pseudo-3D sides.
+// Same look/st interface as person(). Feet at (0,0); height ≈ 620 at s=1.
+function cube(x, y, w, h, d, c, extra = '') { // front rect at (x,y) w*h, side depth d to the right/up (pseudo 3D)
+  return `<path d="M${x + w} ${y} L${x + w + d} ${y - d * .6} L${x + w + d} ${y + h - d * .6} L${x + w} ${y + h}Z" fill="${shade(c, -.28)}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`
+    + `<path d="M${x} ${y} L${x + d} ${y - d * .6} L${x + w + d} ${y - d * .6} L${x + w} ${y}Z" fill="${shade(c, .22)}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`
+    + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}" stroke="${OL}" stroke-width="7"/>${extra}`;
+}
+function blockLimb(px, py, ang, w, h, c, lower = null, hand = null) { // limb hanging from pivot (px,py), rotated by ang deg
+  return `<g transform="translate(${px} ${py}) rotate(${-ang})">${cube(-w / 2, 0, w, h, 14, c)}${lower ? `<rect x="${-w / 2}" y="${h * lower.from}" width="${w}" height="${h * (1 - lower.from)}" rx="6" fill="${lower.c}" stroke="${OL}" stroke-width="7"/>` : ''}${hand ? `<rect x="${-w / 2 + 2}" y="${h - 4}" width="${w - 4}" height="${w * .7}" rx="10" fill="${hand}" stroke="${OL}" stroke-width="6"/>` : ''}</g>`;
+}
+const BPOSE = { idle: [6, 6], talk: [8, 40], explain: [55, 50], point: [6, 88], wave: [6, 160], cheer: [165, 165], shock: [120, 120], scared: [100, 100], cry: [140, 140], sad: [2, 2], tired: [0, 0], think: [10, 130], angry: [40, 40], hug: [80, 80], carry: [70, 70], phone: [6, 140], shy: [20, 20], eat: [6, 110], hold: [60, 60], pray: [150, 150], stop: [6, 90] };
+export function blocky(look, st = {}) {
+  const L = { gender: 'm', age: 'adult', skin: '#f2c49a', ...look };
+  const t = st.t || 0, face = st.face || 'neutral', pose = st.pose || 'idle';
+  const top = L.top || { type: 'tshirt', color: '#3f6fb5' }, bot = L.bottom || { type: 'trousers', color: '#2c3550' };
+  const kid = L.age === 'kid', old = L.age === 'old', fem = L.gender === 'f';
+  const k = kid ? 0.78 : 1, walk = st.walk;
+  const bob = walk != null ? -Math.abs(S(walk)) * 10 : (pose === 'cheer' ? -Math.abs(S(t * 7)) * 18 : S(t * 2.2) * 2);
+  let s = `<g transform="scale(${st.flip ? -1 : 1} 1)"><ellipse cx="10" cy="4" rx="${120 * k}" ry="18" fill="#2a1004" opacity=".22"/><g transform="translate(0 ${bob}) scale(${k})">`;
+  // legs
+  const legC = bot.type === 'shorts' || bot.type === 'skirt' ? (L.tights || L.skin) : bot.color;
+  for (const side of [-1, 1]) {
+    const a = walk != null ? S(walk + (side > 0 ? Math.PI : 0)) * 28 : (pose.startsWith('sit') ? 80 * -1 : 0);
+    s += blockLimb(side * 34, -250, a * (side > 0 ? 1 : 1), 62, 250, legC, bot.type === 'shorts' ? null : null);
+    if (bot.type === 'shorts') s += `<g transform="translate(${side * 34} -250) rotate(${-a})">${cube(-31, 0, 62, 90, 14, bot.color)}</g>`;
+    s += `<g transform="translate(${side * 34} -250) rotate(${-a})"><rect x="-34" y="214" width="76" height="40" rx="12" fill="${L.shoes || '#1d1d1d'}" stroke="${OL}" stroke-width="6"/>${L.sneakers ? '<rect x="-34" y="242" width="76" height="10" rx="4" fill="#fff"/>' : ''}</g>`;
+  }
+  if (bot.type === 'skirt' || bot.type === 'longskirt' || top.type === 'dress') { const c = top.type === 'dress' ? top.color : bot.color, len = bot.type === 'longskirt' || old ? 200 : 110; s += `<path d="M-72 -262 L72 -262 L${96} ${-262 + len} L-96 ${-262 + len}Z" fill="${c}" stroke="${OL}" stroke-width="7"/><path d="M72 -262 L86 -270 L110 ${-270 + len} L96 ${-262 + len}Z" fill="${shade(c, -.28)}" stroke="${OL}" stroke-width="6"/>`; }
+  // torso
+  const tc = top.color;
+  let torsoX = '';
+  if (top.type === 'suit' || top.type === 'uniform') torsoX = `<path d="M-30 -500 L0 -420 L30 -500Z" fill="#fbf6ec" stroke="${OL}" stroke-width="5"/>${top.tie ? `<path d="M-10 -490 L-14 -400 L0 -384 L14 -400 L10 -490Z" fill="${top.tie}" stroke="${OL}" stroke-width="5"/>` : ''}<path d="M-30 -500 L-50 -430 L-20 -420 L0 -380 M30 -500 L50 -430 L20 -420 L0 -380" stroke="${shade(tc, -.35)}" stroke-width="7" fill="none"/>`;
+  else if (top.type === 'hoodie') torsoX = `<path d="M-50 -500 Q0 -540 50 -500" stroke="${shade(tc, -.3)}" stroke-width="16" fill="none"/><rect x="-50" y="-340" width="100" height="44" rx="8" fill="${shade(tc, -.12)}" stroke="${OL}" stroke-width="5"/>`;
+  else if (top.type === 'shirt' || top.type === 'blouse') torsoX = `<path d="M-28 -500 L-6 -470 L-34 -460Z M28 -500 L6 -470 L34 -460Z" fill="#fff" stroke="${OL}" stroke-width="4"/>` + [0, 1, 2].map(i => `<circle cx="0" cy="${-450 + i * 50}" r="5" fill="#fff" stroke="${OL}" stroke-width="2"/>`).join('');
+  else if (top.type === 'tshirt' && top.print) torsoX = `<text x="0" y="-380" font-family="Arial Black,'Liberation Sans',sans-serif" font-weight="900" font-size="46" text-anchor="middle" fill="${top.color2 || '#fff'}" stroke="${OL}" stroke-width="2">${top.print}</text>`;
+  if (L.apron) torsoX += `<rect x="-62" y="-470" width="124" height="230" rx="10" fill="${L.apron}" stroke="${OL}" stroke-width="6"/>`;
+  s += cube(-78, -510, 156, 260, 20, tc, torsoX);
+  // arms
+  const P = BPOSE[pose] || BPOSE.idle;
+  for (const side of [-1, 1]) {
+    let a = side < 0 ? P[0] : P[1];
+    if (pose === 'talk' && side > 0) a += S(t * 4) * 18;
+    if (pose === 'explain') a += S(t * 3 + side) * 14;
+    if (pose === 'wave' && side > 0) a += S(t * 10) * 20;
+    if (walk != null) a = S(walk + (side > 0 ? 0 : Math.PI)) * 30;
+    const sleeveShort = top.type === 'tshirt' || top.type === 'dress';
+    s += blockLimb(side * 106, -500, side * a, 56, 230, sleeveShort ? L.skin : tc, sleeveShort ? null : null, L.skin);
+    if (sleeveShort) s += `<g transform="translate(${side * 106} -500) rotate(${-side * a})">${cube(-30, 0, 60, 80, 14, tc)}</g>`;
+    const hold = side > 0 ? st.holdR : st.holdL;
+    if (hold) { const ang = side * a * R; s += `<g transform="translate(${side * 106 + S(ang) * 250} ${-500 + Cc(ang) * 250}) scale(.9)">${hold}</g>`; }
+  }
+  // head (cube) + face
+  const tilt = (pose === 'sad' || pose === 'cry' ? 6 : 0) + (pose === 'think' ? -6 : 0) + S(t * 1.3) * 1.5;
+  s += `<g transform="translate(0 -520) rotate(${tilt})">`;
+  s += `<rect x="-22" y="-26" width="44" height="30" fill="${shade(L.skin, -.12)}" stroke="${OL}" stroke-width="6"/>`;
+  const hx = -92, hy = -196, hw = 184, hh = 176;
+  if (L.hat === 'headscarf') s += cube(hx - 16, hy - 16, hw + 32, hh + 50, 22, L.hatColor || '#8a4a6a');
+  s += cube(hx, hy, hw, hh, 22, L.skin);
+  // hair
+  const hc = (L.hair && L.hair.color) || '#2a1a10', hs = (L.hair && L.hair.style) || (fem ? 'long' : 'short');
+  if (L.hat !== 'headscarf' && hs !== 'bald' && hs !== 'none') {
+    s += `<path d="M${hx - 6} ${hy + 40} L${hx - 6} ${hy - 6} L${hx + hw + 6} ${hy - 6} L${hx + hw + 6} ${hy + 30} L${hx + hw - 30} ${hy + 18} L${hx + 40} ${hy + 30} Z" fill="${hc}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><path d="M${hx - 6} ${hy - 6} L${hx + 16} ${hy - 20} L${hx + hw + 28} ${hy - 20} L${hx + hw + 6} ${hy - 6}Z" fill="${shade(hc, .2)}" stroke="${OL}" stroke-width="6"/>`;
+    if (hs === 'long' || hs === 'ponytail' || hs === 'bun') s += `<rect x="${hx - 14}" y="${hy}" width="24" height="${hh + 60}" rx="8" fill="${hc}" stroke="${OL}" stroke-width="6"/><rect x="${hx + hw - 4}" y="${hy}" width="24" height="${hh + 60}" rx="8" fill="${shade(hc, -.2)}" stroke="${OL}" stroke-width="6"/>`;
+    if (hs === 'ponytail') s += `<rect x="${hx + hw + 10}" y="${hy + 10}" width="34" height="110" rx="14" fill="${hc}" stroke="${OL}" stroke-width="6"/><rect x="${hx + hw + 6}" y="${hy + 6}" width="42" height="18" rx="6" fill="${L.bow || '#e0336b'}" stroke="${OL}" stroke-width="4"/>`;
+    if (hs === 'spiky' || hs === 'curly') for (let i = 0; i < 5; i++) s += `<path d="M${hx + i * 36} ${hy - 6} L${hx + 18 + i * 36} ${hy - 44} L${hx + 36 + i * 36} ${hy - 6}Z" fill="${hc}" stroke="${OL}" stroke-width="5"/>`;
+  }
+  if (old) s += `<path d="M${hx + 20} ${hy + 40} l24 0 M${hx + hw - 44} ${hy + 40} l24 0 M${hx + 26} ${hy + 118} l14 10 M${hx + hw - 40} ${hy + 118} l-14 10" stroke="${shade(L.skin, -.35)}" stroke-width="4"/>`;
+  // face (classic blocky avatar face: oval eyes, curved smile) — expressions
+  const ex = [-34, 34], ey = hy + 74, blink = ((t * 1000 + (look.seed || 0) * 777) % 3700) < 130;
+  for (const x of ex) {
+    if (blink || face === 'happy' || face === 'laugh') s += `<path d="M${x - 14} ${ey + 4} Q${x} ${ey - 12} ${x + 14} ${ey + 4}" stroke="${OL}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+    else if (face === 'dollar') s += `<text x="${x}" y="${ey + 14}" font-family="Arial Black,sans-serif" font-size="40" font-weight="900" text-anchor="middle" fill="#2f9a3a">$</text>`;
+    else { const big = face === 'shock' || face === 'scared'; s += `<ellipse cx="${x}" cy="${ey}" rx="${big ? 15 : 11}" ry="${big ? 20 : 16}" fill="#1a0e06"/><circle cx="${x + 4}" cy="${ey - 6}" r="4.5" fill="#fff"/>`; }
+  }
+  const BR = { angry: [[-50, -20, ey - 30, ey - 22], [20, 50, ey - 22, ey - 30]], sad: [[-50, -20, ey - 24, ey - 32], [20, 50, ey - 32, ey - 24]], cry: [[-50, -20, ey - 24, ey - 34], [20, 50, ey - 34, ey - 24]], shock: [[-50, -20, ey - 38, ey - 38], [20, 50, ey - 38, ey - 38]], think: [[-50, -20, ey - 28, ey - 28], [20, 50, ey - 36, ey - 30]] }[face];
+  if (BR) for (const [x1, x2, y1, y2] of BR) s += `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${OL}" stroke-width="8" stroke-linecap="round"/>`;
+  if (L.glasses) s += `<g fill="none" stroke="#111" stroke-width="6"><rect x="-56" y="${ey - 20}" width="44" height="38" rx="10"/><rect x="12" y="${ey - 20}" width="44" height="38" rx="10"/><path d="M-12 ${ey - 4} L12 ${ey - 4}"/></g>`;
+  const my = hy + 124, m = Math.max(st.mouth || 0, face === 'shock' || face === 'scared' ? 0.6 : 0, face === 'laugh' ? 0.7 : 0);
+  if (L.moustache) s += `<path d="M-34 ${my - 14} L34 ${my - 14} L28 ${my - 2} L-28 ${my - 2}Z" fill="${L.moustache}" stroke="${OL}" stroke-width="4"/>`;
+  if (L.beard) s += `<path d="M${hx} ${hy + 100} L${hx + hw} ${hy + 100} L${hx + hw} ${hy + hh} L${hx} ${hy + hh}Z" fill="${L.beard}" opacity="${L.stubble ? .35 : .95}"/>`;
+  const smile = { happy: 1, laugh: 1, shy: .6, dollar: .8, neutral: .55, talk: .5 }[face] ?? .15, frown = { sad: 1, cry: 1, angry: .7, tired: .4 }[face] || 0, cv = (smile - frown) * 18;
+  if (m < 0.08) s += `<path d="M-30 ${my} Q0 ${my + cv} 30 ${my}" stroke="${L.lipstick || OL}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  else { const o = 8 + m * 34; s += `<path d="M-30 ${my - 4} Q0 ${my - 4 + cv * .5} 30 ${my - 4} Q22 ${my + o} 0 ${my + o} Q-22 ${my + o} -30 ${my - 4}Z" fill="#5a1010" stroke="${L.lipstick || OL}" stroke-width="6"/><path d="M-24 ${my - 2} L24 ${my - 2} L22 ${my + 6} L-22 ${my + 6}Z" fill="#fff"/>${o > 26 ? `<ellipse cx="0" cy="${my + o - 8}" rx="12" ry="6" fill="#e0646a"/>` : ''}`; }
+  if (face === 'cry') { const d = (t * 1.6) % 1; s += `<path d="M-34 ${ey + 14} Q-38 ${ey + 40 + d * 60} -34 ${ey + 50 + d * 70} Q-30 ${ey + 40 + d * 60} -34 ${ey + 14}Z" fill="#7ac8ff" stroke="${OL}" stroke-width="3"/>`; }
+  if (face === 'shy' || fem) s += `<ellipse cx="-56" cy="${my - 18}" rx="14" ry="8" fill="#ff7a7a" opacity="${face === 'shy' ? .7 : .4}"/><ellipse cx="56" cy="${my - 18}" rx="14" ry="8" fill="#ff7a7a" opacity="${face === 'shy' ? .7 : .4}"/>`;
+  if (L.hat === 'cap') s += cube(hx - 6, hy - 40, hw + 12, 44, 22, L.hatColor || '#c0392b') + `<path d="M${hx + 30} ${hy + 4} L${hx + hw + 70} ${hy + 4} L${hx + hw + 56} ${hy + 20} L${hx + 30} ${hy + 20}Z" fill="${shade(L.hatColor || '#c0392b', -.15)}" stroke="${OL}" stroke-width="6"/>`;
+  if (L.hat === 'flatcap') s += cube(hx - 8, hy - 30, hw + 16, 36, 22, L.hatColor || '#5a5046');
+  if (L.hat === 'pilot' || L.hat === 'chef') s += L.hat === 'chef' ? `<rect x="${hx + 10}" y="${hy - 110}" width="${hw - 20}" height="110" rx="40" fill="#fff" stroke="${OL}" stroke-width="7"/><rect x="${hx}" y="${hy - 20}" width="${hw}" height="30" rx="8" fill="#fff" stroke="${OL}" stroke-width="7"/>` : cube(hx - 8, hy - 40, hw + 16, 44, 22, L.hatColor || '#1a2a50');
+  s += `</g></g></g>`;
+  return s;
+}
+
+// ================================================================ MAPS, STRUCTURES, FOOD (Namiq 29 Nov learning videos)
+let TR = null, WORLD = null;
+export async function loadMaps(base = '/mult/data/') { try { TR = await (await fetch(base + 'turkey.json')).json(); WORLD = await (await fetch(base + 'world.json')).json(); } catch (e) { console.error('maps', e.message); } }
+// Turkey map with 81 provinces; o.city = province name to highlight ("İstanbul"), o.label, o.pin, o.t for pulse
+BG.turkey = function (t = 0, o = {}) {
+  let s = `<rect width="${W}" height="${H}" fill="#8fd0f4"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${-60 + ((i * 220 + t * 20) % 1200)} ${1000 + i * 120} q40 -20 80 0" stroke="#c8ecff" stroke-width="6" fill="none"/>`).join('')}<g transform="translate(0 ${o.y ?? 560})">`;
+  if (!TR) return s + '</g>';
+  for (const [n, p] of Object.entries(TR.provinces)) { const hi = o.city === n; s += `<path d="${p.d}" fill="${hi ? '#ff6a3a' : '#f6e2b0'}" stroke="${hi ? OL : '#c89a5a'}" stroke-width="${hi ? 4 : 1.6}"/>`; }
+  s += `<path d="${Object.values(TR.provinces).map(p => p.d).join(' ')}" fill="none" stroke="${OL}" stroke-width="0"/>`;
+  if (o.city && TR.provinces[o.city]) { const [x, y] = TR.provinces[o.city].c, pu = 1 + .15 * S(t * 6); s += `<circle cx="${x}" cy="${y}" r="${46 * pu}" fill="none" stroke="#e03a3a" stroke-width="6" opacity=".7"/><g transform="translate(${x} ${y - 6}) scale(.9)"><path d="M0 0 Q-34 -50 -34 -80 A34 34 0 1 1 34 -80 Q34 -50 0 0Z" fill="#e03a3a" stroke="${OL}" stroke-width="6"/><circle cx="0" cy="-82" r="12" fill="#fff"/></g><g transform="translate(${Math.min(820, Math.max(260, x))} ${y + 70})"><rect x="-200" y="0" width="400" height="76" rx="20" fill="#fff" stroke="${OL}" stroke-width="6"/><text x="0" y="54" font-family="Arial Black,'Liberation Sans',sans-serif" font-weight="900" font-size="44" text-anchor="middle" fill="${OL}">${o.label || o.city}</text></g>`; }
+  return s + `</g><text x="1060" y="1900" font-family="sans-serif" font-size="18" text-anchor="end" fill="#2a4a6a" opacity=".7">© OpenStreetMap contributors</text>`;
+};
+// World map; o.country highlight (English name as in Natural Earth), o.pin [lon,lat], o.label
+BG.world = function (t = 0, o = {}) {
+  let s = `<rect width="${W}" height="${H}" fill="#7cc4f0"/><g transform="translate(0 ${o.y ?? 300}) scale(${o.zoom || 1})">`;
+  if (WORLD) for (const [n, d] of Object.entries(WORLD.countries)) s += `<path d="${d}" fill="${o.country === n ? '#ff6a3a' : '#f2e2b8'}" stroke="${o.country === n ? OL : '#b8925a'}" stroke-width="${o.country === n ? 3 : 1}"/>`;
+  if (o.pin) { const x = 540 + o.pin[0] * 3, y = 700 - o.pin[1] * 3, pu = 1 + .15 * S(t * 6); s += `<circle cx="${x}" cy="${y}" r="${22 * pu}" fill="none" stroke="#e03a3a" stroke-width="4"/><g transform="translate(${x} ${y}) scale(.5)"><path d="M0 0 Q-34 -50 -34 -80 A34 34 0 1 1 34 -80 Q34 -50 0 0Z" fill="#e03a3a" stroke="${OL}" stroke-width="8"/></g>`; }
+  s += `</g>`;
+  if (o.label) s += `<g transform="translate(540 1460)"><rect x="-260" y="0" width="520" height="86" rx="24" fill="#fff" stroke="${OL}" stroke-width="7"/><text x="0" y="60" font-family="Arial Black,'Liberation Sans',sans-serif" font-weight="900" font-size="48" text-anchor="middle" fill="${OL}">${o.label}</text></g>`;
+  return s;
+};
+// suspension bridge (Boğaziçi-style generic): o.build 0..1 shows construction progress (towers → cables → deck), o.cars
+export function suspensionBridge({ x = 540, y = 900, s = 1, build = 1, t = 0, cars = 1, color = '#d8dde3' } = {}) {
+  const b = clamp(build), tw = clamp(b / .3), cb = clamp((b - .3) / .3), dk = clamp((b - .6) / .4);
+  let g = `<g transform="translate(${x} ${y}) scale(${s})">`;
+  for (const tx of [-330, 330]) g += `<g transform="translate(${tx} 0) scale(1 ${tw})" style="transform-origin:${tx}px 160px"><rect x="-26" y="-420" width="52" height="580" fill="${color}" stroke="${OL}" stroke-width="7"/><rect x="-34" y="-300" width="68" height="20" fill="${shade(color, -.2)}" stroke="${OL}" stroke-width="5"/><rect x="-34" y="-60" width="68" height="20" fill="${shade(color, -.2)}" stroke="${OL}" stroke-width="5"/></g>`;
+  if (cb > 0) { g += `<path d="M-700 40 Q-520 -140 -330 -410 Q0 -60 330 -410 Q520 -140 700 40" fill="none" stroke="${OL}" stroke-width="12" stroke-dasharray="${2600 * cb} 3000"/><path d="M-700 40 Q-520 -140 -330 -410 Q0 -60 330 -410 Q520 -140 700 40" fill="none" stroke="#c0392b" stroke-width="6" stroke-dasharray="${2600 * cb} 3000"/>`;
+    for (let i = -11; i <= 11; i++) { if (i === 0) continue; const hx = i * 28 + (i > 0 ? 0 : 0), cy = -410 + (1 - Math.cos(Math.abs(hx) / 330 * Math.PI / 2)) * 350; if (Math.abs(hx) < 330) g += `<line x1="${hx}" y1="${-60 - (330 - Math.abs(hx)) * 1.06 + 0}" x2="${hx}" y2="20" stroke="${OL}" stroke-width="3" opacity="${dk}"/>`; } }
+  if (dk > 0) { g += `<rect x="${-700}" y="16" width="${1400 * dk}" height="34" fill="${color}" stroke="${OL}" stroke-width="7"/><rect x="${-700}" y="50" width="${1400 * dk}" height="14" fill="${shade(color, -.3)}"/>`;
+    if (cars && dk >= 1) for (let i = 0; i < 5; i++) { const cx = ((i * 290 + t * 160) % 1400) - 700; g += `<rect x="${cx}" y="-6" width="56" height="24" rx="8" fill="${['#e03a3a', '#2e6ea8', '#f2b700', '#2f9a3a', '#fff'][i]}" stroke="${OL}" stroke-width="4"/>`; } }
+  return g + `</g>`;
+}
+export function ship({ x = 540, y = 1100, s = 1, color = '#c0392b', t = 0 } = {}) { const bob = S(t * 2 + x) * 6; return `<g transform="translate(${x} ${y + bob}) scale(${s})"><path d="M-160 0 L160 0 L120 60 L-130 60Z" fill="${color}" stroke="${OL}" stroke-width="7"/><rect x="-90" y="-60" width="150" height="60" fill="#fff" stroke="${OL}" stroke-width="6"/>${[-70, -36, -2, 32].map(wx => `<circle cx="${wx}" cy="-30" r="9" fill="#2a4a6a"/>`).join('')}<rect x="20" y="-110" width="26" height="50" fill="#333" stroke="${OL}" stroke-width="5"/></g>`; }
+export function skyscraper({ x = 540, y = 1500, s = 1, h = 900, w = 160, color = '#9fc4e8', spire = 1, build = 1 } = {}) { const hh = h * clamp(build); let g = `<g transform="translate(${x} ${y}) scale(${s})"><path d="M${-w / 2} 0 L${-w / 2} ${-hh} L${w / 2} ${-hh} L${w / 2} 0Z" fill="${color}" stroke="${OL}" stroke-width="7"/><path d="M${w / 2} 0 L${w / 2 + 30} -18 L${w / 2 + 30} ${-hh - 18} L${w / 2} ${-hh}Z" fill="${shade(color, -.25)}" stroke="${OL}" stroke-width="6"/>`; for (let r = 40; r < hh - 20; r += 46) for (let c = 0; c < 3; c++) g += `<rect x="${-w / 2 + 16 + c * (w - 32) / 3}" y="${-r - 26}" width="${(w - 32) / 3 - 10}" height="26" fill="#e8f6ff" opacity=".85"/>`; if (spire && build >= 1) g += `<path d="M-14 ${-hh} L0 ${-hh - 220 * spire} L14 ${-hh}Z" fill="#d8dde3" stroke="${OL}" stroke-width="6"/>`; return g + `</g>`; }
+export function pyramid({ x = 540, y = 1300, s = 1, build = 1, c = '#e8c27a' } = {}) { const b = clamp(build); let g = `<g transform="translate(${x} ${y}) scale(${s})">`; const rows = 10, shown = Math.ceil(rows * b); for (let i = 0; i < shown; i++) { const w = 760 - i * 70, yy = -i * 48; g += `<rect x="${-w / 2}" y="${yy - 48}" width="${w}" height="48" fill="${i % 2 ? c : shade(c, -.08)}" stroke="${OL}" stroke-width="4"/>`; } return g + `</g>`; }
+// cutaway: top half above ground (o.above svg), bottom half underground soil with a tunnel (o.dig 0..1)
+BG.cutaway = function (t = 0, o = {}) { const gy = o.groundY ?? 980; let s = `<defs><linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8703a"/><stop offset="1" stop-color="#6a4020"/></linearGradient></defs><rect width="${W}" height="${gy}" fill="#8fd0f4"/>${cloud(240 + (t * 8) % 700, 160, .9)}<rect y="${gy}" width="${W}" height="${H - gy}" fill="url(#soil)" stroke="${OL}" stroke-width="8"/>`; for (let i = 0; i < 40; i++) s += `<circle cx="${(i * 97) % W}" cy="${gy + 60 + (i * 53) % (H - gy - 80)}" r="${6 + (i % 4) * 3}" fill="#8a5a2a" opacity=".6"/>`; if (o.water) s += `<path d="M${o.water[0]} ${gy} L${o.water[1]} ${gy} L${o.water[1] - 60} ${gy + 240} L${o.water[0] + 60} ${gy + 240}Z" fill="#2a8ad0" stroke="${OL}" stroke-width="7"/>`; if (o.dig != null) { const d = clamp(o.dig), path = o.tunnel || [[100, gy], [160, gy + 320], [540, gy + 380], [920, gy + 320], [980, gy]]; s += `<polyline points="${path.map(p => p.join(',')).join(' ')}" fill="none" stroke="#3a2010" stroke-width="70" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${2000 * d} 3000"/>`; } return s; };
+// food: a plate of a dish; kind: 'meat'|'kebab'|'soup'|'pastry'|'rice'|'dolma'|'dessert'|'manti' + o.color accents
+export function dish({ x = 540, y = 1300, s = 1, kind = 'meat', steam = 1, t = 0 } = {}) {
+  let g = `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="20" rx="300" ry="70" fill="#fff" stroke="${OL}" stroke-width="8"/><ellipse cx="0" cy="12" rx="230" ry="48" fill="#f6f2ea"/>`;
+  const F = {
+    meat: `<path d="M-160 0 Q-150 -90 -20 -96 Q150 -100 170 -10 Q100 30 -160 0Z" fill="#8a3a1a" stroke="${OL}" stroke-width="7"/><path d="M-110 -40 Q0 -70 120 -40" stroke="#c86a3a" stroke-width="10" fill="none"/>`,
+    kebab: [0, 1, 2, 3].map(i => `<rect x="${-180 + i * 90}" y="-50" width="80" height="44" rx="14" fill="#9a4a20" stroke="${OL}" stroke-width="6"/>`).join('') + `<path d="M-230 -28 L230 -28" stroke="#bbb" stroke-width="6"/><circle cx="160" cy="-10" r="24" fill="#2f9a3a" stroke="${OL}" stroke-width="5"/>`,
+    soup: `<ellipse cx="0" cy="-10" rx="190" ry="44" fill="#e06a2a" stroke="${OL}" stroke-width="7"/><circle cx="-60" cy="-14" r="10" fill="#f2d000"/><circle cx="40" cy="-6" r="8" fill="#2f9a3a"/>`,
+    pastry: `<path d="M-200 0 Q-190 -80 0 -90 Q190 -80 200 0Z" fill="#e8b860" stroke="${OL}" stroke-width="7"/><path d="M-150 -30 Q0 -70 150 -30 M-120 -10 Q0 -40 120 -10" stroke="#c88a30" stroke-width="7" fill="none"/>`,
+    rice: `<ellipse cx="0" cy="-30" rx="170" ry="70" fill="#fdf8e8" stroke="${OL}" stroke-width="7"/>` + [0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="${-90 + i * 36}" cy="${-40 + (i % 2) * 20}" rx="10" ry="5" fill="#e8dcc0"/>`).join(''),
+    dolma: [0, 1, 2, 3, 4].map(i => `<ellipse cx="${-140 + i * 70}" cy="-24" rx="34" ry="24" fill="#5a8a2a" stroke="${OL}" stroke-width="6"/><path d="M${-160 + i * 70} -24 l40 0" stroke="#3a6a1a" stroke-width="4"/>`).join(''),
+    dessert: [0, 1, 2, 3, 4, 5].map(i => `<path d="M${-170 + i * 62} -6 L${-140 + i * 62} -70 L${-110 + i * 62} -6Z" fill="#e8a030" stroke="${OL}" stroke-width="6"/>`).join('') + `<path d="M-160 -50 L160 -50" stroke="#3a8a3a" stroke-width="6" stroke-dasharray="10 20"/>`,
+    manti: [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${-170 + (i % 4) * 100} ${-20 - Math.floor(i / 4) * 40} q20 -34 40 0 q-20 16 -40 0Z" fill="#fff4dc" stroke="${OL}" stroke-width="5"/>`).join('') + `<path d="M-180 -10 Q0 -40 180 -10" stroke="#d84a2a" stroke-width="12" fill="none" opacity=".8"/>`,
+  };
+  g += F[kind] || F.meat;
+  if (steam) for (let i = 0; i < 3; i++) { const k2 = (t * .6 + i / 3) % 1; g += `<path d="M${-80 + i * 80} ${-90 - k2 * 140} q-20 -30 0 -60 q20 -30 0 -60" stroke="#fff" stroke-width="10" fill="none" opacity="${(1 - k2) * .8}" stroke-linecap="round"/>`; }
+  return g + `</g>`;
+}
+export function pot({ x = 540, y = 1300, s = 1, t = 0, fire = 1, content = '#e06a2a' } = {}) { let g = `<g transform="translate(${x} ${y}) scale(${s})">`; if (fire) g += [0, 1, 2, 3].map(i => `<path d="M${-90 + i * 60} 100 q-14 ${-40 - S(t * 12 + i) * 14} 0 -70 q14 30 0 70Z" fill="#ff8a1a" stroke="${OL}" stroke-width="4"/>`).join(''); g += `<rect x="-150" y="-80" width="300" height="180" rx="20" fill="#7a8a9a" stroke="${OL}" stroke-width="8"/><ellipse cx="0" cy="-80" rx="150" ry="30" fill="${content}" stroke="${OL}" stroke-width="7"/><rect x="-190" y="-60" width="40" height="22" rx="8" fill="#333"/><rect x="150" y="-60" width="40" height="22" rx="8" fill="#333"/>`; for (let i = 0; i < 4; i++) g += `<circle cx="${-80 + i * 50}" cy="${-82 + S(t * 8 + i) * 6}" r="${8 + (i % 2) * 4}" fill="${shade(content, .3)}"/>`; return g + `</g>`; }
+export function ingredient({ x = 540, y = 1300, s = 1, kind = 'tomato' } = {}) { const K = { tomato: `<circle r="60" fill="#e8302a" stroke="${OL}" stroke-width="7"/><path d="M-20 -54 L0 -70 L20 -54 L0 -46Z" fill="#2f9a3a" stroke="${OL}" stroke-width="4"/>`, onion: `<path d="M0 -80 Q60 -20 50 30 Q0 70 -50 30 Q-60 -20 0 -80Z" fill="#c88ab8" stroke="${OL}" stroke-width="7"/>`, pepper: `<path d="M-20 -80 Q40 -60 30 40 Q0 80 -30 40 Q-50 -40 -20 -80Z" fill="#2f9a3a" stroke="${OL}" stroke-width="7"/>`, egg: `<ellipse rx="44" ry="58" fill="#fffaf0" stroke="${OL}" stroke-width="7"/>`, flour: `<path d="M-60 -80 L60 -80 L70 60 L-70 60Z" fill="#f4efe4" stroke="${OL}" stroke-width="7"/><text y="10" font-family="Arial Black,sans-serif" font-size="30" text-anchor="middle" fill="${OL}">UN</text>`, meat: `<path d="M-70 -30 Q-60 -70 0 -70 Q70 -70 70 -10 Q60 40 -10 40 Q-70 40 -70 -30Z" fill="#d84a4a" stroke="${OL}" stroke-width="7"/><path d="M-40 -30 Q0 -50 40 -20" stroke="#fff" stroke-width="8" fill="none"/>`, butter: `<rect x="-60" y="-30" width="120" height="60" rx="8" fill="#f8e070" stroke="${OL}" stroke-width="7"/>` }; return `<g transform="translate(${x} ${y}) scale(${s})">${K[kind] || K.tomato}</g>`; }
+// squirrel (sincap) — o.dig: digging pose (paws forward), o.swim: in water, o.walk phase via t
+export function squirrel({ x = 540, y = 1300, s = 1, t = 0, flip = 0, dig = 0, swim = 0, face = 'happy' } = {}) {
+  const c = '#c8742a', d = shade(c, -.25), hop = dig ? 0 : -Math.abs(S(t * 8)) * 14 * (swim ? 0 : 1), paw = dig ? S(t * 18) * 20 : 0;
+  return `<g transform="translate(${x} ${y + hop}) scale(${flip ? -s : s} ${s})">${swim ? '' : `<ellipse cx="0" cy="6" rx="110" ry="14" fill="#2a1004" opacity=".2"/>`}
+<path d="M-60 -60 Q-200 -120 -150 -260 Q-90 -330 -40 -250 Q-80 -180 -30 -110Z" fill="${c}" stroke="${OL}" stroke-width="7"/><path d="M-120 -230 Q-90 -270 -60 -240" stroke="${shade(c, .3)}" stroke-width="10" fill="none"/>
+<ellipse cx="10" cy="-70" rx="80" ry="70" fill="${c}" stroke="${OL}" stroke-width="7"/><ellipse cx="30" cy="-60" rx="40" ry="44" fill="#f6dcb0"/>
+<rect x="${40 + paw}" y="-60" width="46" height="22" rx="10" fill="${d}" stroke="${OL}" stroke-width="5"/><rect x="${30 - paw}" y="-30" width="46" height="22" rx="10" fill="${d}" stroke="${OL}" stroke-width="5"/>
+<rect x="-40" y="-30" width="40" height="34" rx="10" fill="${d}" stroke="${OL}" stroke-width="5"/>
+<g transform="translate(60 -160)"><path d="M-30 -50 L-20 -90 L0 -56Z M20 -56 L40 -90 L46 -46Z" fill="${c}" stroke="${OL}" stroke-width="5"/><ellipse cx="0" cy="0" rx="64" ry="58" fill="${c}" stroke="${OL}" stroke-width="7"/><ellipse cx="30" cy="20" rx="36" ry="26" fill="#f6dcb0"/>
+${face === 'scared' ? `<circle cx="10" cy="-10" r="14" fill="#fff" stroke="${OL}" stroke-width="4"/><circle cx="12" cy="-10" r="6" fill="${OL}"/>` : `<ellipse cx="12" cy="-10" rx="9" ry="12" fill="${OL}"/><circle cx="15" cy="-14" r="3.5" fill="#fff"/>`}
+<circle cx="62" cy="12" r="9" fill="${OL}"/><path d="M40 34 Q50 ${face === 'scared' ? 26 : 44} 60 34" stroke="${OL}" stroke-width="4" fill="none"/><rect x="44" y="34" width="14" height="14" rx="3" fill="#fff" stroke="${OL}" stroke-width="3"/></g>
+${swim ? `<path d="M-160 -40 Q-80 -60 0 -40 Q80 -20 160 -40" stroke="#fff" stroke-width="10" fill="none" opacity=".8"/>` : ''}</g>`;
+}
+// big stat card: o.value ("1.560 m"), o.label ("Uzunluk"), o.icon (emoji-free simple shapes: 'ruler'|'clock'|'people'|'money'|'weight')
+export function statCard({ x = 540, y = 420, s = 1, value = '', label = '', color = '#ffcc00' } = {}) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-380" y="-120" width="760" height="240" rx="40" fill="#fff" stroke="${OL}" stroke-width="9"/><rect x="-380" y="-120" width="760" height="70" rx="34" fill="${color}" stroke="${OL}" stroke-width="9"/><text x="0" y="-70" font-family="Arial Black,'Liberation Sans',sans-serif" font-weight="900" font-size="44" text-anchor="middle" fill="${OL}">${label}</text><text x="0" y="70" font-family="Arial Black,'Liberation Sans',sans-serif" font-weight="900" font-size="104" text-anchor="middle" fill="${OL}">${value}</text></g>`;
+}

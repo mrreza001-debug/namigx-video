@@ -46,3 +46,10 @@ a survivor waking up, an exploded view, a tiger jump, a historical scene.
 ## Check before rendering
 `node mult/render.mjs public/<id>_tl.json stills /tmp/s 1,5,9,...` (needs the timeline; on Actions this runs inside render).
 Render: `render.sh` does it automatically for `"engine":"mult"` → 4K mp4 with audio.
+
+## 29 Kasım eklemeleri
+- `blocky(look, st)` — blok karakter (varsayılan; `look.style:"person"` eski stil). Ek look alanları: `apron`, `hat:"chef"|"cap"|"flatcap"|"pilot"|"headscarf"`, `sneakers`, `top.print`.
+- BG: `turkey` (`bgOpt: {city:"İstanbul", label}`), `world` (`bgOpt: {country:"Egypt", pin:[lon,lat], label}`), `cutaway` (`bgOpt: {groundY, water:[x1,x2], dig:0..1, tunnel:[[x,y]..]}`).
+- Props: `bridge` (build 0..1), `ship`, `skyscraper` (h, build), `pyramid` (build), `squirrel` (dig, swim, face), `stat` (value, label), `dish` (kind: meat|kebab|soup|pastry|rice|dolma|dessert|manti), `pot`, `ingredient` (tomato|onion|pepper|egg|flour|meat|butter).
+- Altyazı: beyaz + aktif kelime siyah (otomatik). HUSS (sfx 70) otomatik: yeni holdR/holdL; elle `"grab": saniye`.
+- Haritalar: mult/data/turkey.json (© OpenStreetMap contributors, ODbL — köşede yazılı), mult/data/world.json (Natural Earth, public domain).

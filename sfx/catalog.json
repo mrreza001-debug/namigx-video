@@ -166,5 +166,11 @@
   "name": "bildirim",
   "use": "telefon bildirimi, mesaj gelmesi",
   "dur": 0.94
+ },
+ "70": {
+  "file": "sfx/70_huss.wav",
+  "name": "huss",
+  "use": "karakter bir eşya/para kaptığında hızlı \"HUSS!\" (Namiq 29 Kasım kuralı: her alma anında)",
+  "dur": 0.34
  }
 }

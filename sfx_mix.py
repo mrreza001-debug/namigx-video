@@ -4,11 +4,17 @@
 import json, sys, subprocess
 sid = sys.argv[1]; cat = json.load(open('sfx/catalog.json'))
 tl = json.load(open(f'public/{sid}_tl.json')); mix = f'public/{sid}_mix.wav'
-cues = []; last_set = None; last_cut = -99
+cues = []; last_set = None; last_cut = -99; prev_held = set()
 for l in tl['lines']:
     if last_set is not None and l.get('set') != last_set and l['s'] - last_cut > 12:
         cues.append(('39', l['s'], 0.5)); last_cut = l['s']
     last_set = l.get('set')
+    # Namiq 29 Kasım: karakter bir eşya/para aldığında hızlı "HUSS!" (70). Yeni beliren holdR/holdL veya "grab": true / saniye
+    held = {(a.get('id'), a.get('holdR'), a.get('holdL')) for a in (l.get('scene') or {}).get('actors', []) if a.get('holdR') or a.get('holdL')}
+    g = l.get('grab')
+    if g or (held - prev_held):
+        cues.append(('70', l['s'] + (float(g) if isinstance(g, (int, float)) and not isinstance(g, bool) else 0.15), 0.8))
+    prev_held = held
     for c in l.get('sfx', []):
         c = {'id': c} if isinstance(c, str) else c
         if c['id'] in cat: cues.append((c['id'], l['s'] + float(c.get('at', 0)), float(c.get('vol', 0.55))))
