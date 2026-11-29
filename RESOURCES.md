@@ -248,3 +248,7 @@ Toplam: 100 depo.
 | calcom/cal.diy | 50.4k | MIT | Scheduling links (Cal.com community edition). |
 | chatwoot/chatwoot | 40.7k | Custom (MIT core) | Support inbox; YouTube comments are handled via Composio instead. |
 | CapSoftware/Cap | 25.7k | Custom (AGPL core) | Loom-style screen recorder (desktop). |
+
+## Open-Generative-AI (Namiq, 29 Kas 2026) — github.com/Anil-matcha/Open-Generative-AI
+- MIT, Next.js + Electron AI image/video studio. Cloud generation needs a paid Muapi.ai key (YASAK: para harcatmaz kuralı). Local models: sd.cpp on CPU (SD 1.5/SDXL/Z-Image, 16 GB RAM recommended) or Wan2GP (needs NVIDIA/AMD GPU) — desktop app only.
+- Karar: üretim hattına eklenmedi (para/kredi kuralı + GitHub Actions'ta ağır CPU üretimi hesabı riske atar). Namiq kendi bilgisayarında masaüstü uygulaması olarak kurabilir.
