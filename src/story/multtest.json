@@ -1,0 +1,194 @@
+{
+ "id": "multtest",
+ "engine": "mult",
+ "looks": {
+  "can": {
+   "gender": "m",
+   "age": "teen",
+   "skin": "#f0c098",
+   "hair": {
+    "style": "short",
+    "color": "#3a2414"
+   },
+   "top": {
+    "type": "hoodie",
+    "color": "#2e6ea8"
+   },
+   "bottom": {
+    "type": "jeans",
+    "color": "#34507a"
+   },
+   "shoes": "#f4f4f4",
+   "sneakers": true
+  },
+  "pilot": {
+   "gender": "m",
+   "age": "adult",
+   "skin": "#e8b48a",
+   "hair": {
+    "style": "side",
+    "color": "#2a1a10"
+   },
+   "moustache": "#2a1a10",
+   "top": {
+    "type": "uniform",
+    "color": "#1a2a50",
+    "tie": "#111"
+   },
+   "bottom": {
+    "type": "trousers",
+    "color": "#1a2a50"
+   },
+   "hat": "pilot"
+  },
+  "eng": {
+   "gender": "f",
+   "age": "adult",
+   "skin": "#f2c49a",
+   "hair": {
+    "style": "bun",
+    "color": "#5a3420"
+   },
+   "top": {
+    "type": "blouse",
+    "color": "#ffffff"
+   },
+   "bottom": {
+    "type": "trousers",
+    "color": "#3a4a5a"
+   },
+   "glasses": true,
+   "lipstick": "#c0505a",
+   "nails": "#d0505a",
+   "apron": "#f4f4f4"
+  }
+ },
+ "lines": [
+  {
+   "text": "Uçak pencereleri neden hep yuvarlak?",
+   "scene": {
+    "bg": "sky",
+    "props": [
+     {
+      "type": "airplane",
+      "x": [
+       700,
+       380
+      ],
+      "y": 900,
+      "s": 0.85,
+      "windows": "square",
+      "rot": -4
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.25,
+      1.0
+     ],
+     "center": [
+      600,
+      960
+     ]
+    }
+   },
+   "card": {
+    "tag": "BUNU BİLİYOR MUYDUN?",
+    "big": "KARE → YUVARLAK"
+   }
+  },
+  {
+   "text": "Yıl bin dokuz yüz elli dört. Dünyanın ilk yolcu jeti Comet, Akdeniz üzerinde aniden parçalandı.",
+   "scene": {
+    "bg": "sky",
+    "bgOpt": {
+     "sea": true
+    },
+    "props": [
+     {
+      "type": "airplane",
+      "x": [
+       300,
+       700
+      ],
+      "y": [
+       700,
+       1250
+      ],
+      "rot": [
+       10,
+       38
+      ],
+      "s": 0.7,
+      "windows": "square",
+      "smoke": 1,
+      "fire": 1,
+      "broken": 1
+     }
+    ],
+    "cam": {
+     "shake": [
+      0.4,
+      1.0
+     ],
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "center": [
+      540,
+      1000
+     ]
+    }
+   },
+   "card": {
+    "tag": "1954",
+    "big": "COMET",
+    "sub": "Dünyanın ilk yolcu jeti"
+   }
+  },
+  {
+   "text": "Mühendisler bir uçağı dev bir su havuzuna koyup tekrar tekrar şişirdiler.",
+   "scene": {
+    "bg": "blank",
+    "bgOpt": {
+     "color": "#cfe8f8"
+    },
+    "props": [
+     {
+      "type": "svg",
+      "x": 540,
+      "y": 1100,
+      "svg": "<rect x='-480' y='-260' width='960' height='520' rx='30' fill='#5ab0e8' stroke='#2a1608' stroke-width='10'/><path d='M-480 -150 Q0 -190 480 -150' stroke='#bfe6ff' stroke-width='10' fill='none'/>"
+     },
+     {
+      "type": "airplane",
+      "x": 540,
+      "y": 1120,
+      "s": [
+       0.62,
+       0.68
+      ],
+      "windows": "square"
+     }
+    ],
+    "actors": [
+     {
+      "id": "eng",
+      "x": 200,
+      "y": 1560,
+      "s": 0.8,
+      "pose": "point",
+      "face": "think"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.1
+     ]
+    }
+   }
+  }
+ ]
+}
