@@ -1,0 +1,528 @@
+{
+ "id": "igd1",
+ "engine": "mult",
+ "charStyle": "block",
+ "voice_engine": "voicestudio",
+ "vs_voice": "tr_huss",
+ "vs_lang": "tr",
+ "grade": "b2",
+ "room": "b",
+ "looks": {
+  "usta": {
+   "build": "heavy",
+   "skin": "#d8a070",
+   "hair": {
+    "style": "short",
+    "color": "#1a1008"
+   },
+   "moustache": "#1a1008",
+   "top": {
+    "type": "shirt",
+    "color": "#ffffff"
+   },
+   "bottom": {
+    "type": "trousers",
+    "color": "#2a2a2a"
+   },
+   "hat": "chef",
+   "apron": "#8a3a1a",
+   "seed": 11
+  },
+  "dede": {
+   "age": "old",
+   "skin": "#d8a878",
+   "hair": {
+    "style": "bald",
+    "color": "#d6d6d6"
+   },
+   "moustache": "#e6e6e6",
+   "hat": "flatcap",
+   "hatColor": "#3a3a3a",
+   "top": {
+    "type": "cardigan",
+    "color": "#6a5a4a",
+    "inner": "#efe3cf"
+   },
+   "bottom": {
+    "type": "trousers",
+    "color": "#3c3830"
+   },
+   "seed": 12
+  },
+  "genc": {
+   "build": "teen",
+   "skin": "#e2a878",
+   "hair": {
+    "style": "spiky",
+    "color": "#111"
+   },
+   "top": {
+    "type": "hoodie",
+    "color": "#1f3f8a",
+    "graphic": "galaxy",
+    "g1": "#ffcf1a",
+    "g2": "#ff7ab8"
+   },
+   "bottom": {
+    "type": "jeans",
+    "color": "#2a3552"
+   },
+   "sneakers": 1,
+   "shoes": "#fff",
+   "seed": 13
+  }
+ },
+ "lines": [
+  {
+   "text": "Iğdır'da bu yemeği tabakta değil, bakır bir maşrapada pişiriyorlar ve iki ayrı yemek gibi yiyorlar.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1300,
+      "svg": "<g transform=\"translate(540 1330) scale(1.1)\"><path d=\"M-110 0 L-90 -230 L90 -230 L110 0Z\" fill=\"#c8662e\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-100\" y=\"-250\" width=\"200\" height=\"30\" rx=\"10\" fill=\"#e0884a\" stroke=\"#2a1608\" stroke-width=\"7\"/><path d=\"M110 -190 q70 10 60 90 q-10 50 -60 50\" fill=\"none\" stroke=\"#2a1608\" stroke-width=\"16\"/><path d=\"M110 -190 q70 10 60 90 q-10 50 -60 50\" fill=\"none\" stroke=\"#c8662e\" stroke-width=\"8\"/><path d=\"M-70 -200 L-60 -30\" stroke=\"#f0a060\" stroke-width=\"10\" opacity=\".7\"/><path d=\"M-40 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/><path d=\"M0 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/><path d=\"M40 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "genc",
+      "x": 220,
+      "y": 1700,
+      "s": 0.6,
+      "pose": "surprised",
+      "face": "shock"
+     },
+     {
+      "id": "usta",
+      "x": 860,
+      "y": 1710,
+      "s": 0.62,
+      "pose": "point",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.35,
+      1.05
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   }
+  },
+  {
+   "text": "Bakın, bunun adı bozbaş. Yer Türkiye'nin en doğusu, Iğdır.",
+   "scene": {
+    "bg": "turkey",
+    "bgOpt": {
+     "city": "Iğdır",
+     "label": "IĞDIR"
+    },
+    "cam": {
+     "zoom": [
+      1.0,
+      1.6
+     ],
+     "center": [
+      1000,
+      800
+     ]
+    }
+   }
+  },
+  {
+   "text": "İçinde kuzu inciği, kuyruk yağı ve yörenin küçük azkan nohudu var.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "ingredient",
+      "x": 260,
+      "y": 1230,
+      "kind": "meat",
+      "s": 1
+     },
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1230,
+      "svg": "<g transform=\"translate(780 1230)\"><circle cx=\"-44\" cy=\"-38\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"-38\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"44\" cy=\"-38\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"-44\" cy=\"0\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"0\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"44\" cy=\"0\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"-44\" cy=\"38\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"38\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"44\" cy=\"38\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/></g>"
+     },
+     {
+      "type": "ingredient",
+      "x": 520,
+      "y": 1250,
+      "kind": "onion",
+      "s": 0.8
+     }
+    ],
+    "actors": [
+     {
+      "id": "usta",
+      "x": 860,
+      "y": 1740,
+      "s": 0.6,
+      "pose": "explain",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.2
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   },
+   "grab": 0.6
+  },
+  {
+   "text": "Maşrapalar fırına girer, saatlerce yavaş yavaş pişer.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1300,
+      "svg": "<g transform=\"translate(540 1250)\"><path d=\"M-330 120 L-330 -120 Q0 -330 330 -120 L330 120Z\" fill=\"#b8703a\" stroke=\"#2a1608\" stroke-width=\"10\"/><path d=\"M-170 120 L-170 -20 Q0 -140 170 -20 L170 120Z\" fill=\"#2a1608\"/><g transform=\"translate(-90 110) scale(.45)\"><path d=\"M-110 0 L-90 -230 L90 -230 L110 0Z\" fill=\"#c8662e\" stroke=\"#2a1608\" stroke-width=\"10\"/></g><g transform=\"translate(0 110) scale(.45)\"><path d=\"M-110 0 L-90 -230 L90 -230 L110 0Z\" fill=\"#c8662e\" stroke=\"#2a1608\" stroke-width=\"10\"/></g><g transform=\"translate(90 110) scale(.45)\"><path d=\"M-110 0 L-90 -230 L90 -230 L110 0Z\" fill=\"#c8662e\" stroke=\"#2a1608\" stroke-width=\"10\"/></g><path d=\"M-120 120 q-14 -50 0 -90 q14 40 0 90Z\" fill=\"#ff8a1a\" opacity=\".9\"/><path d=\"M-60 120 q-14 -50 0 -90 q14 40 0 90Z\" fill=\"#ff8a1a\" opacity=\".9\"/><path d=\"M0 120 q-14 -50 0 -90 q14 40 0 90Z\" fill=\"#ff8a1a\" opacity=\".9\"/><path d=\"M60 120 q-14 -50 0 -90 q14 40 0 90Z\" fill=\"#ff8a1a\" opacity=\".9\"/><path d=\"M120 120 q-14 -50 0 -90 q14 40 0 90Z\" fill=\"#ff8a1a\" opacity=\".9\"/></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "dede",
+      "x": 200,
+      "y": 1720,
+      "s": 0.58,
+      "pose": "talk",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.2,
+      1.05
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   }
+  },
+  {
+   "text": "Sonra sofraya, porsiyon porsiyon, yine maşrapanın içinde gelir.",
+   "scene": {
+    "bg": "living",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1300,
+      "svg": "<g transform=\"translate(400 1330) scale(0.8)\"><path d=\"M-110 0 L-90 -230 L90 -230 L110 0Z\" fill=\"#c8662e\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-100\" y=\"-250\" width=\"200\" height=\"30\" rx=\"10\" fill=\"#e0884a\" stroke=\"#2a1608\" stroke-width=\"7\"/><path d=\"M110 -190 q70 10 60 90 q-10 50 -60 50\" fill=\"none\" stroke=\"#2a1608\" stroke-width=\"16\"/><path d=\"M110 -190 q70 10 60 90 q-10 50 -60 50\" fill=\"none\" stroke=\"#c8662e\" stroke-width=\"8\"/><path d=\"M-70 -200 L-60 -30\" stroke=\"#f0a060\" stroke-width=\"10\" opacity=\".7\"/><path d=\"M-40 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/><path d=\"M0 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/><path d=\"M40 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/></g><g transform=\"translate(700 1330) scale(0.8)\"><path d=\"M-110 0 L-90 -230 L90 -230 L110 0Z\" fill=\"#c8662e\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-100\" y=\"-250\" width=\"200\" height=\"30\" rx=\"10\" fill=\"#e0884a\" stroke=\"#2a1608\" stroke-width=\"7\"/><path d=\"M110 -190 q70 10 60 90 q-10 50 -60 50\" fill=\"none\" stroke=\"#2a1608\" stroke-width=\"16\"/><path d=\"M110 -190 q70 10 60 90 q-10 50 -60 50\" fill=\"none\" stroke=\"#c8662e\" stroke-width=\"8\"/><path d=\"M-70 -200 L-60 -30\" stroke=\"#f0a060\" stroke-width=\"10\" opacity=\".7\"/><path d=\"M-40 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/><path d=\"M0 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/><path d=\"M40 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "genc",
+      "x": 220,
+      "y": 1720,
+      "s": 0.6,
+      "pose": "excited",
+      "face": "excited"
+     },
+     {
+      "id": "dede",
+      "x": 880,
+      "y": 1720,
+      "s": 0.58,
+      "pose": "talk",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.15
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   }
+  },
+  {
+   "text": "Önce suyu, doğranmış ekmeğin üstüne dökülür ve içilir.",
+   "scene": {
+    "bg": "living",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1300,
+      "svg": "<g transform=\"translate(540 1320) scale(1)\"><path d=\"M-170 -40 Q-160 80 0 80 Q160 80 170 -40Z\" fill=\"#f4f4f4\" stroke=\"#2a1608\" stroke-width=\"8\"/><ellipse cx=\"0\" cy=\"-40\" rx=\"170\" ry=\"34\" fill=\"#c8862e\" stroke=\"#2a1608\" stroke-width=\"7\"/><rect x=\"-110\" y=\"-56\" width=\"34\" height=\"24\" rx=\"6\" fill=\"#f0d090\" stroke=\"#2a1608\" stroke-width=\"3\"/><rect x=\"-65\" y=\"-46\" width=\"34\" height=\"24\" rx=\"6\" fill=\"#f0d090\" stroke=\"#2a1608\" stroke-width=\"3\"/><rect x=\"-20\" y=\"-56\" width=\"34\" height=\"24\" rx=\"6\" fill=\"#f0d090\" stroke=\"#2a1608\" stroke-width=\"3\"/><rect x=\"25\" y=\"-46\" width=\"34\" height=\"24\" rx=\"6\" fill=\"#f0d090\" stroke=\"#2a1608\" stroke-width=\"3\"/><rect x=\"70\" y=\"-56\" width=\"34\" height=\"24\" rx=\"6\" fill=\"#f0d090\" stroke=\"#2a1608\" stroke-width=\"3\"/></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "genc",
+      "x": 250,
+      "y": 1720,
+      "s": 0.6,
+      "pose": "eat",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.3,
+      1.1
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   }
+  },
+  {
+   "text": "Sonra et ve nohut ezilip ikinci yemek olarak yenir.",
+   "scene": {
+    "bg": "living",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1300,
+      "svg": "<g transform=\"translate(540 1320) scale(1)\"><path d=\"M-170 -40 Q-160 80 0 80 Q160 80 170 -40Z\" fill=\"#f4f4f4\" stroke=\"#2a1608\" stroke-width=\"8\"/><ellipse cx=\"0\" cy=\"-40\" rx=\"170\" ry=\"34\" fill=\"#a8642a\" stroke=\"#2a1608\" stroke-width=\"7\"/></g><g transform=\"translate(540 1270)\"><circle cx=\"-44\" cy=\"-38\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"-38\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"44\" cy=\"-38\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"-44\" cy=\"0\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"0\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"44\" cy=\"0\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "dede",
+      "x": 850,
+      "y": 1720,
+      "s": 0.58,
+      "pose": "hold",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.1,
+      1.3
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   },
+   "sfx": [
+    {
+     "id": "75",
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "text": "2021'de Türk Patent onu tescilledi: Iğdır bozbaş yemeği artık coğrafi işaretli.",
+   "scene": {
+    "bg": "street",
+    "props": [
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 420,
+      "value": "2021",
+      "label": "COĞRAFİ İŞARET"
+     },
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 720,
+      "value": "No: 792",
+      "label": "TÜRK PATENT TESCİLİ"
+     }
+    ],
+    "actors": [
+     {
+      "id": "genc",
+      "x": 300,
+      "y": 1690,
+      "s": 0.62,
+      "pose": "cheer",
+      "face": "excited"
+     },
+     {
+      "id": "usta",
+      "x": 790,
+      "y": 1700,
+      "s": 0.6,
+      "pose": "talk",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "center": [
+      540,
+      1100
+     ]
+    }
+   }
+  },
+  {
+   "text": "Tarif: nohudu bir gece suda beklet. Kuzu inciğini haşla.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "pot",
+      "x": 540,
+      "y": 1240,
+      "s": 0.85,
+      "content": "#d8b070"
+     },
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1240,
+      "svg": "<g transform=\"translate(240 1250)\"><circle cx=\"-44\" cy=\"-38\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"-38\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"44\" cy=\"-38\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"-44\" cy=\"0\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"0\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"44\" cy=\"0\" r=\"18\" fill=\"#e8c870\" stroke=\"#2a1608\" stroke-width=\"4\"/></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "usta",
+      "x": 850,
+      "y": 1740,
+      "s": 0.6,
+      "pose": "explain",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "center": [
+      540,
+      1200
+     ]
+    }
+   }
+  },
+  {
+   "text": "Maşrapaya et, nohut, kuyruk yağı, soğan ve su koy, fırında yavaşça pişir.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1300,
+      "svg": "<g transform=\"translate(540 1330) scale(1.0)\"><path d=\"M-110 0 L-90 -230 L90 -230 L110 0Z\" fill=\"#c8662e\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-100\" y=\"-250\" width=\"200\" height=\"30\" rx=\"10\" fill=\"#e0884a\" stroke=\"#2a1608\" stroke-width=\"7\"/><path d=\"M110 -190 q70 10 60 90 q-10 50 -60 50\" fill=\"none\" stroke=\"#2a1608\" stroke-width=\"16\"/><path d=\"M110 -190 q70 10 60 90 q-10 50 -60 50\" fill=\"none\" stroke=\"#c8662e\" stroke-width=\"8\"/><path d=\"M-70 -200 L-60 -30\" stroke=\"#f0a060\" stroke-width=\"10\" opacity=\".7\"/><path d=\"M-40 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/><path d=\"M0 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/><path d=\"M40 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "usta",
+      "x": 860,
+      "y": 1740,
+      "s": 0.6,
+      "pose": "hold",
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.2,
+      1.05
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   },
+   "grab": 0.5
+  },
+  {
+   "text": "Suyunu ekmekle iç, içini ezip ye. İşte gerçek Iğdır bozbaşı.",
+   "scene": {
+    "bg": "living",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1300,
+      "svg": "<g transform=\"translate(540 1330) scale(0.9)\"><path d=\"M-110 0 L-90 -230 L90 -230 L110 0Z\" fill=\"#c8662e\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-100\" y=\"-250\" width=\"200\" height=\"30\" rx=\"10\" fill=\"#e0884a\" stroke=\"#2a1608\" stroke-width=\"7\"/><path d=\"M110 -190 q70 10 60 90 q-10 50 -60 50\" fill=\"none\" stroke=\"#2a1608\" stroke-width=\"16\"/><path d=\"M110 -190 q70 10 60 90 q-10 50 -60 50\" fill=\"none\" stroke=\"#c8662e\" stroke-width=\"8\"/><path d=\"M-70 -200 L-60 -30\" stroke=\"#f0a060\" stroke-width=\"10\" opacity=\".7\"/><path d=\"M-40 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/><path d=\"M0 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/><path d=\"M40 -270 q-18 -40 0 -80 q18 -40 0 -80\" stroke=\"#fff\" stroke-width=\"10\" fill=\"none\" opacity=\".8\" stroke-linecap=\"round\"/></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "genc",
+      "x": 230,
+      "y": 1700,
+      "s": 0.62,
+      "pose": "excited",
+      "face": "excited"
+     },
+     {
+      "id": "dede",
+      "x": 860,
+      "y": 1720,
+      "s": 0.58,
+      "pose": "cheer",
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.05,
+      1.3
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   },
+   "sfx": [
+    {
+     "id": "74",
+     "at": 1.5,
+     "vol": 0.5
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "title": "Iğdır Bozbaşı: Bakır Maşrapada İki Yemek Birden! (81 İl 81 Yemek)",
+  "sources": [
+   "TürkPatent coğrafi işaret No 792 (02.07.2021, Iğdır TSO)"
+  ]
+ }
+}
