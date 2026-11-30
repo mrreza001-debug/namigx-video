@@ -46,7 +46,7 @@ for l in story['lines']:
     units += [(x, l.get('vs_voice')) for x in (sp or [l['text']])]
 for i, (text, vk) in enumerate(units):
     lv = voice(vk) if vk and vk in VOICES else v
-    text = text; limit = max(240, int(90 + len(text) * 1.5)); base = story.get('vs_seed', 7)
+    text = text; limit = max(600, int(200 + len(text) * 4)); base = story.get('vs_seed', 7)
     for k, seed in enumerate([base, base + 101, base + 202, base + 303]):
         if k:  # a timed-out request may still run inside the server; restart it to free the CPU
             subprocess.run(['docker', 'restart', 'vs'], capture_output=True)
