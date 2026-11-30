@@ -1,0 +1,575 @@
+{
+ "id": "yag1",
+ "engine": "mult",
+ "charStyle": "block",
+ "voice_engine": "voicestudio",
+ "vs_voice": "tr_huss",
+ "vs_lang": "tr",
+ "grade": "b2",
+ "room": "b",
+ "looks": {
+  "usta": {
+   "build": "heavy",
+   "skin": "#e2a878",
+   "hair": {
+    "style": "short",
+    "color": "#2a1a10"
+   },
+   "moustache": "#2a1a10",
+   "top": {
+    "type": "shirt",
+    "color": "#ffffff"
+   },
+   "bottom": {
+    "type": "trousers",
+    "color": "#2a2a2a"
+   },
+   "hat": "chef",
+   "apron": "#c0392b",
+   "seed": 3
+  },
+  "dede": {
+   "age": "old",
+   "skin": "#e8b890",
+   "hair": {
+    "style": "bald",
+    "color": "#d6d6d6"
+   },
+   "moustache": "#e6e6e6",
+   "hat": "flatcap",
+   "hatColor": "#6b5a48",
+   "top": {
+    "type": "cardigan",
+    "color": "#8a6e52",
+    "inner": "#efe3cf"
+   },
+   "bottom": {
+    "type": "trousers",
+    "color": "#4c443c"
+   },
+   "seed": 4
+  },
+  "nine": {
+   "age": "old",
+   "gender": "f",
+   "skin": "#efc3a0",
+   "hat": "headscarf",
+   "hatColor": "#8a4a6a",
+   "top": {
+    "type": "cardigan",
+    "color": "#5a7a9a",
+    "inner": "#f6e8f0"
+   },
+   "bottom": {
+    "type": "longskirt",
+    "color": "#4a3a5a"
+   },
+   "seed": 5
+  },
+  "genc": {
+   "build": "teen",
+   "skin": "#e9b98c",
+   "hair": {
+    "style": "side",
+    "color": "#3b2414"
+   },
+   "top": {
+    "type": "hoodie",
+    "color": "#c0392b",
+    "graphic": "varsity",
+    "text": "K",
+    "g1": "#ffcf1a",
+    "g2": "#1d1d24"
+   },
+   "bottom": {
+    "type": "jeans",
+    "color": "#2a3552"
+   },
+   "sneakers": 1,
+   "shoes": "#fff",
+   "seed": 6
+  }
+ },
+ "lines": [
+  {
+   "text": "Kayseri'de insanlar ekmeği pasta gibi kat kat diziyor, sonra bıçakla tam dörde kesiyor.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "svg": "<g transform=\"translate(540 1330)\"><ellipse cx=\"0\" cy=\"20\" rx=\"270.0\" ry=\"50\" fill=\"#fff\" stroke=\"#2a1608\" stroke-width=\"7\"/><ellipse cx=\"0\" cy=\"0\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-8\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-26\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-34\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-52\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-60\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-78\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-86\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-104\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-112\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-130\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-138\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-156\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-164\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-182\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-190\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-208\" rx=\"210.0\" ry=\"40\" fill=\"#f0d4a0\" stroke=\"#2a1608\" stroke-width=\"5\"/><circle cx=\"-120\" cy=\"-218\" r=\"7\" fill=\"#c89050\"/><circle cx=\"-72\" cy=\"-205\" r=\"7\" fill=\"#c89050\"/><circle cx=\"-24\" cy=\"-212\" r=\"7\" fill=\"#c89050\"/><circle cx=\"24\" cy=\"-199\" r=\"7\" fill=\"#c89050\"/><circle cx=\"72\" cy=\"-206\" r=\"7\" fill=\"#c89050\"/><circle cx=\"120\" cy=\"-213\" r=\"7\" fill=\"#c89050\"/></g><g transform=\"translate(540 1220)\"><path d=\"M0 -90 L0 150 M-230 30 L230 30\" stroke=\"#fff\" stroke-width=\"12\"/><path d=\"M0 -90 L0 150 M-230 30 L230 30\" stroke=\"#2a1608\" stroke-width=\"4\" stroke-dasharray=\"14 10\"/></g>",
+      "z": 1300
+     }
+    ],
+    "actors": [
+     {
+      "id": "usta",
+      "x": 860,
+      "y": 1700,
+      "s": 0.62,
+      "pose": "point",
+      "face": "happy"
+     },
+     {
+      "id": "genc",
+      "x": 220,
+      "y": 1700,
+      "s": 0.6,
+      "pose": "surprised",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.35,
+      1.05
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   }
+  },
+  {
+   "text": "Bakın, bunun adı Kayseri yağlaması. Yer tam burası.",
+   "scene": {
+    "bg": "turkey",
+    "bgOpt": {
+     "city": "Kayseri",
+     "label": "KAYSERİ"
+    },
+    "cam": {
+     "zoom": [
+      1.0,
+      1.25
+     ],
+     "center": [
+      640,
+      850
+     ]
+    }
+   }
+  },
+  {
+   "text": "Eskiden yazları bağ evlerine taşınırlarmış ve ekmeği sacda pişirirlermiş.",
+   "scene": {
+    "bg": "field",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "svg": "<g transform=\"translate(820 1120)\"><rect x=\"-150\" y=\"-160\" width=\"300\" height=\"160\" fill=\"#e8d0a8\" stroke=\"#2a1608\" stroke-width=\"7\"/><path d=\"M-180 -160 L0 -260 L180 -160Z\" fill=\"#b8452e\" stroke=\"#2a1608\" stroke-width=\"7\"/><rect x=\"-30\" y=\"-90\" width=\"60\" height=\"90\" fill=\"#7a4a22\" stroke=\"#2a1608\" stroke-width=\"5\"/><g transform=\"translate(-420 40)\"><rect x=\"-6\" y=\"-60\" width=\"12\" height=\"60\" fill=\"#6a3a14\"/><circle cx=\"0\" cy=\"-70\" r=\"34\" fill=\"#4a9a3a\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"-10\" cy=\"-60\" r=\"8\" fill=\"#7a2a8a\"/><circle cx=\"8\" cy=\"-66\" r=\"8\" fill=\"#7a2a8a\"/></g><g transform=\"translate(-330 40)\"><rect x=\"-6\" y=\"-60\" width=\"12\" height=\"60\" fill=\"#6a3a14\"/><circle cx=\"0\" cy=\"-70\" r=\"34\" fill=\"#4a9a3a\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"-10\" cy=\"-60\" r=\"8\" fill=\"#7a2a8a\"/><circle cx=\"8\" cy=\"-66\" r=\"8\" fill=\"#7a2a8a\"/></g><g transform=\"translate(-240 40)\"><rect x=\"-6\" y=\"-60\" width=\"12\" height=\"60\" fill=\"#6a3a14\"/><circle cx=\"0\" cy=\"-70\" r=\"34\" fill=\"#4a9a3a\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"-10\" cy=\"-60\" r=\"8\" fill=\"#7a2a8a\"/><circle cx=\"8\" cy=\"-66\" r=\"8\" fill=\"#7a2a8a\"/></g><g transform=\"translate(-150 40)\"><rect x=\"-6\" y=\"-60\" width=\"12\" height=\"60\" fill=\"#6a3a14\"/><circle cx=\"0\" cy=\"-70\" r=\"34\" fill=\"#4a9a3a\" stroke=\"#2a1608\" stroke-width=\"4\"/><circle cx=\"-10\" cy=\"-60\" r=\"8\" fill=\"#7a2a8a\"/><circle cx=\"8\" cy=\"-66\" r=\"8\" fill=\"#7a2a8a\"/></g></g>",
+      "z": 900
+     },
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "svg": "<g transform=\"translate(540 1330)\"><path d=\"M-300 40 Q0 -80 300 40Z\" fill=\"#3a3a3a\" stroke=\"#2a1608\" stroke-width=\"8\"/><ellipse cx=\"0\" cy=\"-10\" rx=\"230\" ry=\"30\" fill=\"#f0d4a0\" stroke=\"#2a1608\" stroke-width=\"5\"/><circle cx=\"-150\" cy=\"-12\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"-90\" cy=\"-4\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"-30\" cy=\"-12\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"30\" cy=\"-4\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"90\" cy=\"-12\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"150\" cy=\"-4\" r=\"9\" fill=\"#b07a3a\"/><path d=\"M-160 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M-80 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M0 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M80 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M160 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/></g>",
+      "z": 1330
+     }
+    ],
+    "actors": [
+     {
+      "id": "nine",
+      "x": 260,
+      "y": 1680,
+      "s": 0.58,
+      "pose": "hold",
+      "face": "happy"
+     },
+     {
+      "id": "dede",
+      "x": 800,
+      "y": 1700,
+      "s": 0.58,
+      "pose": "talk",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.15
+     ],
+     "center": [
+      540,
+      1300
+     ]
+    }
+   }
+  },
+  {
+   "text": "Bu ince ekmeğin adı şebit.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "svg": "<g transform=\"translate(540 1330)\"><path d=\"M-300 40 Q0 -80 300 40Z\" fill=\"#3a3a3a\" stroke=\"#2a1608\" stroke-width=\"8\"/><ellipse cx=\"0\" cy=\"-10\" rx=\"230\" ry=\"30\" fill=\"#f0d4a0\" stroke=\"#2a1608\" stroke-width=\"5\"/><circle cx=\"-150\" cy=\"-12\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"-90\" cy=\"-4\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"-30\" cy=\"-12\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"30\" cy=\"-4\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"90\" cy=\"-12\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"150\" cy=\"-4\" r=\"9\" fill=\"#b07a3a\"/><path d=\"M-160 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M-80 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M0 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M80 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M160 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/></g>",
+      "z": 1330
+     },
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 420,
+      "value": "ŞEBİT",
+      "label": "İNCE SAC EKMEĞİ"
+     }
+    ],
+    "actors": [
+     {
+      "id": "nine",
+      "x": 820,
+      "y": 1700,
+      "s": 0.6,
+      "pose": "explain",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.15,
+      1.0
+     ],
+     "center": [
+      540,
+      1100
+     ]
+    }
+   }
+  },
+  {
+   "text": "Üstüne soğanlı, biberli, salçalı kıyma sürülüyor.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "pot",
+      "x": 540,
+      "y": 1240,
+      "s": 0.8,
+      "content": "#a8442a"
+     },
+     {
+      "type": "ingredient",
+      "x": 220,
+      "y": 1180,
+      "kind": "onion",
+      "s": 0.8
+     },
+     {
+      "type": "ingredient",
+      "x": 860,
+      "y": 1180,
+      "kind": "pepper",
+      "s": 0.8
+     },
+     {
+      "type": "ingredient",
+      "x": 380,
+      "y": 1420,
+      "kind": "meat",
+      "s": 0.8
+     }
+    ],
+    "actors": [
+     {
+      "id": "usta",
+      "x": 820,
+      "y": 1760,
+      "s": 0.6,
+      "pose": "hold",
+      "face": "determined",
+      "holdR": "<g><rect x=\"-10\" y=\"-120\" width=\"20\" height=\"120\" fill=\"#8a5a2a\"/><ellipse cx=\"0\" cy=\"-130\" rx=\"40\" ry=\"20\" fill=\"#a8442a\" stroke=\"#2a1608\" stroke-width=\"5\"/></g>"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.2
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   },
+   "grab": 0.3
+  },
+  {
+   "text": "Sonra ekmek üstüne ekmek, kat kat diziliyor.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "svg": "<g transform=\"translate(540 1340)\"><ellipse cx=\"0\" cy=\"20\" rx=\"270.0\" ry=\"50\" fill=\"#fff\" stroke=\"#2a1608\" stroke-width=\"7\"/><ellipse cx=\"0\" cy=\"0\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-8\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-26\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-34\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-52\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-60\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-78\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-86\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-104\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-112\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-130\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-138\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-156\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-164\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-182\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-190\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-208\" rx=\"210.0\" ry=\"40\" fill=\"#f0d4a0\" stroke=\"#2a1608\" stroke-width=\"5\"/><circle cx=\"-120\" cy=\"-218\" r=\"7\" fill=\"#c89050\"/><circle cx=\"-72\" cy=\"-205\" r=\"7\" fill=\"#c89050\"/><circle cx=\"-24\" cy=\"-212\" r=\"7\" fill=\"#c89050\"/><circle cx=\"24\" cy=\"-199\" r=\"7\" fill=\"#c89050\"/><circle cx=\"72\" cy=\"-206\" r=\"7\" fill=\"#c89050\"/><circle cx=\"120\" cy=\"-213\" r=\"7\" fill=\"#c89050\"/></g>",
+      "z": 1340
+     }
+    ],
+    "actors": [
+     {
+      "id": "usta",
+      "x": 860,
+      "y": 1720,
+      "s": 0.6,
+      "pose": "carry",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.3,
+      1.1
+     ],
+     "center": [
+      540,
+      1200
+     ]
+    }
+   },
+   "sfx": [
+    {
+     "id": "76",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "text": "2021'de Türk Patent onu tescilledi. Kayseri yağlaması artık coğrafi işaretli bir yemek.",
+   "scene": {
+    "bg": "street",
+    "props": [
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 420,
+      "value": "2021",
+      "label": "COĞRAFİ İŞARET"
+     },
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 720,
+      "value": "No: 800",
+      "label": "TÜRK PATENT TESCİLİ"
+     }
+    ],
+    "actors": [
+     {
+      "id": "genc",
+      "x": 300,
+      "y": 1680,
+      "s": 0.62,
+      "pose": "cheer",
+      "face": "excited"
+     },
+     {
+      "id": "dede",
+      "x": 780,
+      "y": 1690,
+      "s": 0.6,
+      "pose": "talk",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "center": [
+      540,
+      1100
+     ]
+    }
+   }
+  },
+  {
+   "text": "Tarif: un, su, maya ve yoğurtla hamur yap, kırk dakika mayalansın.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "ingredient",
+      "x": 260,
+      "y": 1250,
+      "kind": "flour",
+      "s": 0.9
+     },
+     {
+      "type": "ingredient",
+      "x": 540,
+      "y": 1250,
+      "kind": "egg",
+      "s": 0.7
+     },
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 420,
+      "value": "40 dk",
+      "label": "MAYALANMA"
+     }
+    ],
+    "actors": [
+     {
+      "id": "usta",
+      "x": 830,
+      "y": 1720,
+      "s": 0.6,
+      "pose": "explain",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "center": [
+      540,
+      1150
+     ]
+    }
+   },
+   "grab": 0.4
+  },
+  {
+   "text": "Avuç kadar bezeleri aç, sacda benek benek pişir.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "svg": "<g transform=\"translate(540 1330)\"><path d=\"M-300 40 Q0 -80 300 40Z\" fill=\"#3a3a3a\" stroke=\"#2a1608\" stroke-width=\"8\"/><ellipse cx=\"0\" cy=\"-10\" rx=\"230\" ry=\"30\" fill=\"#f0d4a0\" stroke=\"#2a1608\" stroke-width=\"5\"/><circle cx=\"-150\" cy=\"-12\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"-90\" cy=\"-4\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"-30\" cy=\"-12\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"30\" cy=\"-4\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"90\" cy=\"-12\" r=\"9\" fill=\"#b07a3a\"/><circle cx=\"150\" cy=\"-4\" r=\"9\" fill=\"#b07a3a\"/><path d=\"M-160 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M-80 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M0 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M80 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M160 120 q-14 -40 0 -70 q14 30 0 70Z\" fill=\"#ff8a1a\" stroke=\"#2a1608\" stroke-width=\"4\"/></g>",
+      "z": 1330
+     }
+    ],
+    "actors": [
+     {
+      "id": "nine",
+      "x": 820,
+      "y": 1700,
+      "s": 0.6,
+      "pose": "hold",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.25,
+      1.1
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   }
+  },
+  {
+   "text": "Kıymayı soğan, biber ve salçayla beş altı dakika kavur.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "pot",
+      "x": 540,
+      "y": 1240,
+      "s": 0.85,
+      "content": "#a8442a"
+     }
+    ],
+    "actors": [
+     {
+      "id": "usta",
+      "x": 830,
+      "y": 1740,
+      "s": 0.6,
+      "pose": "hold",
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.2,
+      1.05
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   }
+  },
+  {
+   "text": "Her ekmeğe sür, üst üste diz, dörde kes ve yoğurtla ye. İşte gerçek Kayseri yağlaması.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "svg": "<g transform=\"translate(540 1320)\"><ellipse cx=\"0\" cy=\"20\" rx=\"270.0\" ry=\"50\" fill=\"#fff\" stroke=\"#2a1608\" stroke-width=\"7\"/><ellipse cx=\"0\" cy=\"0\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-8\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-26\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-34\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-52\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-60\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-78\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-86\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-104\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-112\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-130\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-138\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-156\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-164\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-182\" rx=\"210.0\" ry=\"40\" fill=\"#e8c890\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-190\" rx=\"192.0\" ry=\"30\" fill=\"#a8442a\"/><ellipse cx=\"0\" cy=\"-208\" rx=\"210.0\" ry=\"40\" fill=\"#f0d4a0\" stroke=\"#2a1608\" stroke-width=\"5\"/><circle cx=\"-120\" cy=\"-218\" r=\"7\" fill=\"#c89050\"/><circle cx=\"-72\" cy=\"-205\" r=\"7\" fill=\"#c89050\"/><circle cx=\"-24\" cy=\"-212\" r=\"7\" fill=\"#c89050\"/><circle cx=\"24\" cy=\"-199\" r=\"7\" fill=\"#c89050\"/><circle cx=\"72\" cy=\"-206\" r=\"7\" fill=\"#c89050\"/><circle cx=\"120\" cy=\"-213\" r=\"7\" fill=\"#c89050\"/></g><g transform=\"translate(540 1210)\"><path d=\"M0 -90 L0 150 M-230 30 L230 30\" stroke=\"#fff\" stroke-width=\"12\"/><path d=\"M0 -90 L0 150 M-230 30 L230 30\" stroke=\"#2a1608\" stroke-width=\"4\" stroke-dasharray=\"14 10\"/></g>",
+      "z": 1320
+     }
+    ],
+    "actors": [
+     {
+      "id": "genc",
+      "x": 240,
+      "y": 1700,
+      "s": 0.62,
+      "pose": "excited",
+      "face": "excited"
+     },
+     {
+      "id": "usta",
+      "x": 850,
+      "y": 1720,
+      "s": 0.6,
+      "pose": "cheer",
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.05,
+      1.3
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   },
+   "sfx": [
+    {
+     "id": "74",
+     "at": 2.0,
+     "vol": 0.5
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "title": "Kayseri Yağlaması: Ekmeği Pasta Gibi Kesiyorlar! (81 İl 81 Yemek)",
+  "sources": [
+   "TürkPatent coğrafi işaret No 800 (12.07.2021, Kayseri Ticaret Odası)"
+  ]
+ }
+}
