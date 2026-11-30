@@ -51,7 +51,7 @@ model = WhisperModel('small', device='cpu', compute_type='int8')
 import numpy as np
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-ar', '16000', '-ac', '1', '/tmp/_w16.wav'], check=True)
 _w = wave.open('/tmp/_w16.wav'); _a = np.frombuffer(_w.readframes(_w.getnframes()), dtype='<i2').astype(np.float32) / 32768; _w.close()
-segs, _ = model.transcribe(_a, language='tr', word_timestamps=True, vad_filter=False)
+segs, _ = model.transcribe(_a, language=story.get('vs_lang', story.get('lang', 'tr')), word_timestamps=True, vad_filter=False)
 hw = [(w.start, w.end, w.word.strip()) for s in segs for w in s.words if w.word.strip()]
 hw = trim(wav, hw)  # shrink silences, remap times
 dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', wav]).decode().strip())
