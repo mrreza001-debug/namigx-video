@@ -1,0 +1,443 @@
+{
+ "id": "kfc1",
+ "engine": "mult",
+ "charStyle": "block",
+ "voice_engine": "voicestudio",
+ "vs_voice": "en_huss",
+ "vs_lang": "en",
+ "grade": "b2",
+ "room": "b",
+ "looks": {
+  "sanders": {
+   "age": "old",
+   "build": "old",
+   "skin": "#efc8a8",
+   "hair": {
+    "style": "short",
+    "color": "#e8e8e8"
+   },
+   "glasses": 1,
+   "top": {
+    "type": "suit",
+    "color": "#6a6a74",
+    "tie": "#2a2a2a"
+   },
+   "bottom": {
+    "type": "trousers",
+    "color": "#6a6a74"
+   },
+   "shoes": "#111",
+   "seed": 21
+  },
+  "harman": {
+   "skin": "#e9b98c",
+   "hair": {
+    "style": "side",
+    "color": "#3b2414"
+   },
+   "top": {
+    "type": "shirt",
+    "color": "#ffffff"
+   },
+   "bottom": {
+    "type": "trousers",
+    "color": "#2a2a2a"
+   },
+   "apron": "#2f6fd1",
+   "seed": 22
+  },
+  "driver": {
+   "build": "heavy",
+   "skin": "#d8a070",
+   "hair": {
+    "style": "short",
+    "color": "#2a1a10"
+   },
+   "hat": "cap",
+   "hatColor": "#2f6fd1",
+   "top": {
+    "type": "shirt",
+    "color": "#c0392b"
+   },
+   "bottom": {
+    "type": "jeans",
+    "color": "#2a3552"
+   },
+   "seed": 23
+  },
+  "kid": {
+   "build": "kid",
+   "skin": "#c98c5f",
+   "hair": {
+    "style": "curly",
+    "color": "#111"
+   },
+   "top": {
+    "type": "tshirt",
+    "color": "#ffcf1a",
+    "graphic": "bolt",
+    "g1": "#e8302a"
+   },
+   "bottom": {
+    "type": "shorts",
+    "color": "#1d2a44"
+   },
+   "sneakers": 1,
+   "shoes": "#2f8ad8",
+   "seed": 24
+  }
+ },
+ "lines": [
+  {
+   "text": "At sixty five, a man was living on a one hundred and five dollar check. Then he put a pressure cooker in his car and drove across America.",
+   "scene": {
+    "bg": "street",
+    "props": [
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 640,
+      "value": "$105",
+      "label": "MONTHLY CHECK"
+     },
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1560,
+      "svg": "<g transform=\"translate(540 1560)\"><rect x=\"-200\" y=\"-90\" width=\"400\" height=\"90\" rx=\"20\" fill=\"#3a6aa8\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-120\" y=\"-160\" width=\"220\" height=\"80\" rx=\"16\" fill=\"#3a6aa8\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-100\" y=\"-148\" width=\"80\" height=\"56\" fill=\"#bfe6ff\"/><circle cx=\"-120\" cy=\"0\" r=\"40\" fill=\"#222\"/><circle cx=\"120\" cy=\"0\" r=\"40\" fill=\"#222\"/></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "sanders",
+      "x": 200,
+      "y": 1720,
+      "s": 0.62,
+      "pose": "hold",
+      "face": "determined",
+      "holdR": "<g><rect x=\"-50\" y=\"-90\" width=\"100\" height=\"90\" rx=\"20\" fill=\"#b8bec6\" stroke=\"#2a1608\" stroke-width=\"5\"/><rect x=\"-60\" y=\"-104\" width=\"120\" height=\"20\" rx=\"8\" fill=\"#8a9098\" stroke=\"#2a1608\" stroke-width=\"5\"/><rect x=\"-8\" y=\"-130\" width=\"16\" height=\"30\" fill=\"#333\"/></g>"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.12,
+      1.0
+     ],
+     "center": [
+      540,
+      1150
+     ]
+    }
+   },
+   "grab": 4.0
+  },
+  {
+   "text": "You see, this is Harland Sanders. In 1930 he cooks for truck drivers at his gas station in Corbin, Kentucky.",
+   "scene": {
+    "bg": "street",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1400,
+      "svg": "<g transform=\"translate(720 1500)\"><rect x=\"-200\" y=\"-330\" width=\"400\" height=\"330\" fill=\"#f2e2c8\" stroke=\"#2a1608\" stroke-width=\"8\"/><path d=\"M-240 -330 L240 -330 L200 -400 L-200 -400Z\" fill=\"#c0392b\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-170\" y=\"-260\" width=\"140\" height=\"110\" fill=\"#bfe6ff\" stroke=\"#2a1608\" stroke-width=\"6\"/><rect x=\"40\" y=\"-200\" width=\"100\" height=\"200\" fill=\"#8a5a2a\" stroke=\"#2a1608\" stroke-width=\"6\"/><text x=\"0\" y=\"-350\" font-family=\"Arial Black,sans-serif\" font-weight=\"900\" font-size=\"42\" text-anchor=\"middle\" fill=\"#fff\">SANDERS CAFE</text><g transform=\"translate(270 0)\"><rect x=\"-40\" y=\"-200\" width=\"80\" height=\"200\" rx=\"10\" fill=\"#e8302a\" stroke=\"#2a1608\" stroke-width=\"6\"/><rect x=\"-26\" y=\"-180\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M40 -120 q40 0 40 60 l0 40\" stroke=\"#2a1608\" stroke-width=\"8\" fill=\"none\"/></g></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "sanders",
+      "x": 300,
+      "y": 1730,
+      "s": 0.6,
+      "pose": "explain",
+      "face": "happy"
+     },
+     {
+      "id": "driver",
+      "x": 560,
+      "y": 1730,
+      "s": 0.6,
+      "pose": "eat",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.15
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   }
+  },
+  {
+   "text": "His fried chicken gets so famous that a road guide lists his little cafe.",
+   "scene": {
+    "bg": "kitchen",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1300,
+      "svg": "<g transform=\"translate(540 1280)\"><path d=\"M-160 0 L-130 -160 L130 -160 L160 0Z\" fill=\"#fff\" stroke=\"#2a1608\" stroke-width=\"8\"/><path d=\"M-150 -40 L150 -40\" stroke=\"#c0392b\" stroke-width=\"20\"/><ellipse cx=\"-90\" cy=\"-170\" rx=\"36\" ry=\"28\" fill=\"#c8782e\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"-45\" cy=\"-190\" rx=\"36\" ry=\"28\" fill=\"#c8782e\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-170\" rx=\"36\" ry=\"28\" fill=\"#c8782e\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"45\" cy=\"-190\" rx=\"36\" ry=\"28\" fill=\"#c8782e\" stroke=\"#2a1608\" stroke-width=\"5\"/><ellipse cx=\"90\" cy=\"-170\" rx=\"36\" ry=\"28\" fill=\"#c8782e\" stroke=\"#2a1608\" stroke-width=\"5\"/></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "sanders",
+      "x": 830,
+      "y": 1730,
+      "s": 0.62,
+      "pose": "point",
+      "face": "happy"
+     },
+     {
+      "id": "kid",
+      "x": 230,
+      "y": 1700,
+      "s": 0.58,
+      "pose": "excited",
+      "face": "excited"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.25,
+      1.05
+     ],
+     "center": [
+      540,
+      1250
+     ]
+    }
+   }
+  },
+  {
+   "text": "In 1952, his friend Pete Harman starts selling it in Salt Lake City, Utah. The first franchise.",
+   "scene": {
+    "bg": "world",
+    "bgOpt": {
+     "country": "United States of America",
+     "pin": [
+      -111.9,
+      40.8
+     ],
+     "label": "SALT LAKE CITY, 1952"
+    },
+    "cam": {
+     "zoom": [
+      1.1,
+      1.35
+     ],
+     "center": [
+      420,
+      850
+     ]
+    }
+   }
+  },
+  {
+   "text": "Then a new highway skips Corbin. His customers disappear, and he sells the cafe.",
+   "scene": {
+    "bg": "street",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1400,
+      "svg": "<g transform=\"translate(720 1500)\"><rect x=\"-200\" y=\"-330\" width=\"400\" height=\"330\" fill=\"#f2e2c8\" stroke=\"#2a1608\" stroke-width=\"8\"/><path d=\"M-240 -330 L240 -330 L200 -400 L-200 -400Z\" fill=\"#c0392b\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-170\" y=\"-260\" width=\"140\" height=\"110\" fill=\"#bfe6ff\" stroke=\"#2a1608\" stroke-width=\"6\"/><rect x=\"40\" y=\"-200\" width=\"100\" height=\"200\" fill=\"#8a5a2a\" stroke=\"#2a1608\" stroke-width=\"6\"/><text x=\"0\" y=\"-350\" font-family=\"Arial Black,sans-serif\" font-weight=\"900\" font-size=\"42\" text-anchor=\"middle\" fill=\"#fff\">SANDERS CAFE</text><g transform=\"translate(270 0)\"><rect x=\"-40\" y=\"-200\" width=\"80\" height=\"200\" rx=\"10\" fill=\"#e8302a\" stroke=\"#2a1608\" stroke-width=\"6\"/><rect x=\"-26\" y=\"-180\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M40 -120 q40 0 40 60 l0 40\" stroke=\"#2a1608\" stroke-width=\"8\" fill=\"none\"/></g></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "sanders",
+      "x": 300,
+      "y": 1730,
+      "s": 0.6,
+      "pose": "sad",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.2
+     ],
+     "center": [
+      540,
+      1300
+     ]
+    }
+   }
+  },
+  {
+   "text": "So he drives from restaurant to restaurant, frying chicken for owners and asking for a few cents per chicken.",
+   "scene": {
+    "bg": "street",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1560,
+      "svg": "<g transform=\"translate(620 1560)\"><rect x=\"-200\" y=\"-90\" width=\"400\" height=\"90\" rx=\"20\" fill=\"#3a6aa8\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-120\" y=\"-160\" width=\"220\" height=\"80\" rx=\"16\" fill=\"#3a6aa8\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-100\" y=\"-148\" width=\"80\" height=\"56\" fill=\"#bfe6ff\"/><circle cx=\"-120\" cy=\"0\" r=\"40\" fill=\"#222\"/><circle cx=\"120\" cy=\"0\" r=\"40\" fill=\"#222\"/></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "sanders",
+      "x": [
+       150,
+       330
+      ],
+      "y": 1720,
+      "s": 0.6,
+      "face": "determined",
+      "holdR": "<g><rect x=\"-50\" y=\"-90\" width=\"100\" height=\"90\" rx=\"20\" fill=\"#b8bec6\" stroke=\"#2a1608\" stroke-width=\"5\"/><rect x=\"-60\" y=\"-104\" width=\"120\" height=\"20\" rx=\"8\" fill=\"#8a9098\" stroke=\"#2a1608\" stroke-width=\"5\"/><rect x=\"-8\" y=\"-130\" width=\"16\" height=\"30\" fill=\"#333\"/></g>"
+     },
+     {
+      "id": "harman",
+      "x": 880,
+      "y": 1720,
+      "s": 0.6,
+      "pose": "surprised",
+      "face": "surprised",
+      "flip": 1
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "center": [
+      540,
+      1300
+     ]
+    }
+   }
+  },
+  {
+   "text": "By 1964 there are more than six hundred restaurants. He sells the company for two million dollars.",
+   "scene": {
+    "bg": "living",
+    "props": [
+     {
+      "type": "counter",
+      "x": 540,
+      "y": 460,
+      "from": 0,
+      "to": 2000000,
+      "prefix": "$",
+      "dur": 2.6,
+      "label": "1964"
+     },
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 760,
+      "s": 0.7,
+      "value": "600+",
+      "label": "RESTAURANTS"
+     },
+     {
+      "type": "money",
+      "x": 540,
+      "y": 1000,
+      "n": 12
+     }
+    ],
+    "actors": [
+     {
+      "id": "sanders",
+      "x": 540,
+      "y": 1730,
+      "s": 0.64,
+      "pose": "hold",
+      "face": "dollar",
+      "holdR": "money"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.12
+     ],
+     "center": [
+      540,
+      1150
+     ],
+     "shake": [
+      0,
+      0.3
+     ]
+    }
+   },
+   "grab": 1.0
+  },
+  {
+   "text": "He started at sixty five. Most people stop. He just started driving.",
+   "scene": {
+    "bg": "street",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 1560,
+      "svg": "<g transform=\"translate(540 1560)\"><rect x=\"-200\" y=\"-90\" width=\"400\" height=\"90\" rx=\"20\" fill=\"#3a6aa8\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-120\" y=\"-160\" width=\"220\" height=\"80\" rx=\"16\" fill=\"#3a6aa8\" stroke=\"#2a1608\" stroke-width=\"8\"/><rect x=\"-100\" y=\"-148\" width=\"80\" height=\"56\" fill=\"#bfe6ff\"/><circle cx=\"-120\" cy=\"0\" r=\"40\" fill=\"#222\"/><circle cx=\"120\" cy=\"0\" r=\"40\" fill=\"#222\"/></g>"
+     }
+    ],
+    "actors": [
+     {
+      "id": "sanders",
+      "x": 230,
+      "y": 1720,
+      "s": 0.62,
+      "pose": "wave",
+      "face": "happy"
+     },
+     {
+      "id": "kid",
+      "x": 860,
+      "y": 1700,
+      "s": 0.56,
+      "pose": "cheer",
+      "face": "excited"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.15,
+      1.0
+     ],
+     "center": [
+      540,
+      1300
+     ]
+    }
+   },
+   "sfx": [
+    {
+     "id": "74",
+     "at": 1.2,
+     "vol": 0.5
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "title": "He Started KFC at 65 With a $105 Check 🍗",
+  "sources": [
+   "UNH Paul College: Harland Sanders",
+   "Audacy: Colonel Sanders history facts"
+  ]
+ }
+}
