@@ -1,0 +1,425 @@
+{
+ "id": "kopru1",
+ "engine": "mult",
+ "charStyle": "block",
+ "grade": "b2",
+ "room": "b",
+ "looks": {
+  "eng": {
+   "skin": "#e9b98c",
+   "hair": {
+    "style": "short",
+    "color": "#2a1a10"
+   },
+   "hat": "hard",
+   "hatColor": "#ffcf1a",
+   "top": {
+    "type": "jacket",
+    "color": "#f08a24",
+    "graphic": "stripes",
+    "g1": "#f4f4f4",
+    "g2": "#c8ccd2",
+    "inner": "#2a2a2a"
+   },
+   "bottom": {
+    "type": "jeans",
+    "color": "#2a3552"
+   },
+   "sneakers": 1,
+   "shoes": "#6a4a2a",
+   "seed": 7
+  }
+ },
+ "lines": [
+  {
+   "text": "Bir sincap Boğaz'ın karşısına geçmek istedi. Yerin beş metre altını kazdı ama tünel denize çıktı.",
+   "scene": {
+    "bg": "bosphorus",
+    "bgOpt": {
+     "dig": [
+      0.05,
+      1
+     ],
+     "flood": 0
+    },
+    "cam": {
+     "zoom": [
+      1.15,
+      1.5
+     ],
+     "center": [
+      330,
+      1080
+     ]
+    }
+   }
+  },
+  {
+   "text": "Su doldu, sincap battı.",
+   "scene": {
+    "bg": "bosphorus",
+    "bgOpt": {
+     "dig": 1,
+     "flood": [
+      0.2,
+      1
+     ],
+     "sink": [
+      0,
+      0.8
+     ]
+    },
+    "cam": {
+     "zoom": 1.6,
+     "center": [
+      400,
+      1110
+     ],
+     "shake": 0.3
+    }
+   }
+  },
+  {
+   "text": "Bakın, insanlar da yüzyıllarca aynı sorunu yaşadı. Burası İstanbul Boğazı.",
+   "scene": {
+    "bg": "turkey",
+    "bgOpt": {
+     "city": "İstanbul",
+     "label": "İSTANBUL BOĞAZI"
+    },
+    "cam": {
+     "zoom": [
+      1.0,
+      1.5
+     ],
+     "center": [
+      300,
+      800
+     ]
+    }
+   }
+  },
+  {
+   "text": "Peki iki yakaya iki düz direk koyup arasına asfalt döşesek? Olmaz, araba geçince ortası çöker.",
+   "scene": {
+    "bg": "sea",
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "svg": "<g><rect x=\"170\" y=\"700\" width=\"60\" height=\"320\" fill=\"#b8bec6\" stroke=\"#2a1608\" stroke-width=\"7\"/><rect x=\"850\" y=\"700\" width=\"60\" height=\"320\" fill=\"#b8bec6\" stroke=\"#2a1608\" stroke-width=\"7\"/>\n<path d=\"M200 690 L520 760 L500 800 L200 730Z\" fill=\"#5a5d64\" stroke=\"#2a1608\" stroke-width=\"7\"/><path d=\"M880 690 L560 770 L585 805 L880 730Z\" fill=\"#5a5d64\" stroke=\"#2a1608\" stroke-width=\"7\"/>\n<path d=\"M520 760 l12 20 l-10 14 l14 18\" stroke=\"#2a1608\" stroke-width=\"6\" fill=\"none\"/>\n<g transform=\"translate(530 880) rotate(35)\"><rect x=\"-60\" y=\"-34\" width=\"120\" height=\"44\" rx=\"12\" fill=\"#e8302a\" stroke=\"#2a1608\" stroke-width=\"6\"/><rect x=\"-34\" y=\"-60\" width=\"64\" height=\"30\" rx=\"8\" fill=\"#e8302a\" stroke=\"#2a1608\" stroke-width=\"6\"/><circle cx=\"-34\" cy=\"14\" r=\"15\" fill=\"#222\"/><circle cx=\"34\" cy=\"14\" r=\"15\" fill=\"#222\"/></g></g>",
+      "z": 1000
+     },
+     {
+      "type": "pop",
+      "text": "ÇATIRT!",
+      "at": 3.2,
+      "x": 540,
+      "y": 520,
+      "color": "#ff5a2a"
+     }
+    ],
+    "actors": [
+     {
+      "id": "eng",
+      "x": 130,
+      "y": 1000,
+      "s": 0.38,
+      "pose": "facepalm",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.2
+     ],
+     "center": [
+      540,
+      850
+     ],
+     "shake": [
+      0,
+      0.5
+     ]
+    }
+   },
+   "grab": 3.2
+  },
+  {
+   "text": "Bu yüzden bin dokuz yüz yetmişte asma köprü başladı. Adım bir: iki yakada, karada, yüz altmış beş metrelik iki kule.",
+   "scene": {
+    "bg": "bosphorus",
+    "bgOpt": {
+     "build": [
+      0,
+      0.3
+     ],
+     "noSquirrel": 1,
+     "label5m": 0
+    },
+    "props": [
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 300,
+      "s": 0.75,
+      "value": "165 m",
+      "label": "KULE YÜKSEKLİĞİ"
+     }
+    ],
+    "actors": [
+     {
+      "id": "eng",
+      "x": 120,
+      "y": 932,
+      "s": 0.3,
+      "pose": "point",
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "center": [
+      540,
+      800
+     ]
+    }
+   }
+  },
+  {
+   "text": "Adım iki: kulelerin tepesinden çelik halatlar geçti ve iki uçta karaya bağlandı.",
+   "scene": {
+    "bg": "bosphorus",
+    "bgOpt": {
+     "build": [
+      0.3,
+      0.6
+     ],
+     "noSquirrel": 1,
+     "label5m": 0
+    },
+    "actors": [
+     {
+      "id": "eng",
+      "x": 120,
+      "y": 932,
+      "s": 0.3,
+      "pose": "explain",
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.1,
+      1.0
+     ],
+     "center": [
+      540,
+      780
+     ]
+    }
+   }
+  },
+  {
+   "text": "Adım üç: halatlardan askı telleri sarktı. Adım dört: yol parçaları denizden kaldırılıp askılara takıldı.",
+   "scene": {
+    "bg": "bosphorus",
+    "bgOpt": {
+     "build": [
+      0.6,
+      1
+     ],
+     "noSquirrel": 1,
+     "label5m": 0
+    },
+    "actors": [
+     {
+      "id": "eng",
+      "x": 120,
+      "y": 932,
+      "s": 0.3,
+      "pose": "cheer",
+      "face": "excited"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.2
+     ],
+     "center": [
+      540,
+      780
+     ]
+    }
+   },
+   "sfx": [
+    {
+     "id": "75",
+     "at": 2.5
+    }
+   ]
+  },
+  {
+   "text": "Adım beş: arabanın ağırlığı askılardan halata, halattan kulelere, oradan da toprağa gider.",
+   "scene": {
+    "bg": "bosphorus",
+    "bgOpt": {
+     "build": 1,
+     "noSquirrel": 1,
+     "label5m": 0
+    },
+    "props": [
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "z": 5000,
+      "svg": "<path d=\"M540 740 L540 560\" stroke=\"#ffcf1a\" stroke-width=\"14\" marker-end=\"\"/><path d=\"M520 590 L540 550 L560 590Z\" fill=\"#ffcf1a\" stroke=\"#2a1608\" stroke-width=\"4\"/><path d=\"M420 600 Q360 520 300 490\" stroke=\"#ffcf1a\" stroke-width=\"12\" fill=\"none\"/><path d=\"M290 470 L300 880\" stroke=\"#ffcf1a\" stroke-width=\"12\" stroke-dasharray=\"20 14\"/><path d=\"M276 870 L300 920 L324 870Z\" fill=\"#ffcf1a\" stroke=\"#2a1608\" stroke-width=\"4\"/>"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.15
+     ],
+     "center": [
+      480,
+      760
+     ]
+    }
+   }
+  },
+  {
+   "text": "Kuleler arası bin yetmiş dört metre, toplam bin beş yüz altmış metre. Gemiler altından altmış dört metre yükseklikten geçiyor.",
+   "scene": {
+    "bg": "bosphorus",
+    "bgOpt": {
+     "build": 1,
+     "noSquirrel": 1,
+     "label5m": 0
+    },
+    "props": [
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 300,
+      "s": 0.75,
+      "value": "1.560 m",
+      "label": "TOPLAM UZUNLUK"
+     },
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 540,
+      "s": 0.6,
+      "value": "64 m",
+      "label": "DENİZDEN YÜKSEKLİK"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.15,
+      1.0
+     ],
+     "center": [
+      540,
+      800
+     ]
+    }
+   }
+  },
+  {
+   "text": "Otuz Ekim bin dokuz yüz yetmiş üçte açıldı. Bugün her gün yaklaşık yüz doksan beş bin araç geçiyor.",
+   "scene": {
+    "bg": "bosphorus",
+    "bgOpt": {
+     "build": 1,
+     "noSquirrel": 1,
+     "label5m": 0
+    },
+    "props": [
+     {
+      "type": "counter",
+      "x": 540,
+      "y": 330,
+      "s": 0.75,
+      "from": 0,
+      "to": 195000,
+      "dur": 2.2,
+      "label": "GÜNLÜK ARAÇ",
+      "color": "#ffcf1a"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "center": [
+      540,
+      800
+     ]
+    }
+   }
+  },
+  {
+   "text": "Ya sincap? O artık köprünün üstünden, karşıya yürüyerek geçiyor.",
+   "scene": {
+    "bg": "bosphorus",
+    "bgOpt": {
+     "build": 1,
+     "noSquirrel": 1,
+     "label5m": 0
+    },
+    "props": [
+     {
+      "type": "squirrel",
+      "x": [
+       330,
+       750
+      ],
+      "y": 752,
+      "s": 0.22,
+      "face": "happy"
+     }
+    ],
+    "cam": {
+     "zoom": 1.7,
+     "center": [
+      [
+       380,
+       760
+      ],
+      [
+       700,
+       760
+      ]
+     ]
+    }
+   },
+   "sfx": [
+    {
+     "id": "74",
+     "at": 0.8,
+     "vol": 0.5
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "title": "Boğaz Köprüsü Nasıl Yapıldı? Sincap Neden Batmıyor? 🌉",
+  "sources": [
+   "KGM proje bilgileri",
+   "structurae.net Bosphorus Bridge",
+   "TRT Haber 52 yaş haberi (30 Ekim 1973, günlük 195 bin araç)"
+  ]
+ },
+ "audio_url": "https://elevenlabsusercontent.com/database/workspace/c1471df4e3b54cce8c01a180cc159bbf/content_generation/qycvKfIKs8CPUH8yBmcb/Jt5UjqosnhFHSjPLkYUw/content.mp3?Expires=1796029200&KeyName=assets-cdn-key-1&Signature=X1YbewFb1hlk_fgdKcqVhTiNq1s=",
+ "tag": "kopru1"
+}

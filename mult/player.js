@@ -81,7 +81,8 @@ window.renderAt = (t) => {
   let body = '';
   if (sc.custom && custom[sc.custom]) body = custom[sc.custom](lt, { t, k, dur, line, L, looks, actor: (a) => actorSvg(a, t, lt, k, line), prop: (p) => propSvg(p, t, lt, k), envAt });
   else {
-    body += (L.BG[sc.bg || 'home'] || L.BG.home)(t, sc.bgOpt || {});
+    const bo = Object.fromEntries(Object.entries(sc.bgOpt || {}).map(([k2, v]) => [k2, (Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' && !['pin', 'water', 'tunnel'].includes(k2)) ? V(v, k, lt) : v])); // [a,b] -> animates over the line
+    body += (L.BG[sc.bg || 'home'] || L.BG.home)(t, bo);
     const layers = [...(sc.props || []).map(p => ({ z: p.z ?? (V(p.y, k, lt) ?? 960), svg: () => propSvg(p, t, lt, k) })), ...(sc.actors || []).map(a => ({ z: a.z ?? V(a.y ?? 1500, k, lt), svg: () => actorSvg(a, t, lt, k, line) }))];
     layers.sort((a, b) => a.z - b.z); for (const l of layers) body += l.svg();
   }
