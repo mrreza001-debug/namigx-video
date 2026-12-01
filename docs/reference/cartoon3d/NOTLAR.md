@@ -5,4 +5,4 @@
 - Tarz: 2D karakter kartları + mürekkep çizgili renkli 3D dünya, altın saat ışığı, kayan kamera, 55-70 sn.
 - Bizdeki uyarlama: karakterler mult/rbx.js blok stil (Namiq blok stili tercih ediyor). Örnek: mult3d/cartoon3d_ornek.html → ornek_karadan_gemiler.jpg (1453, gemiler karadan yürütülüyor).
 - Render: node mult3d/_shot.mjs mult3d/cartoon3d_ornek.html out.jpg (three: node_modules/three gerekli).
-- Henüz video hattına bağlanmadı.
+- KULLANILMAYACAK: Namiq 1 Ara 09:03 "evvelki özümüzünki daha yaxşıdı bunu etmersen" — videolar mult/ 2D blok stilde devam eder.
