@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}#sub{position:fixed;left:0;right:0;top:66%;text-align:center;font:900 118px 'Arial Black','Liberation Sans',sans-serif;color:#fff;-webkit-text-stroke:14px #111;paint-order:stroke fill}</style></head><body><div id="sub">KARADAN!</div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// cartoon-3d-short tarzı: 2D karakter kartları + mürekkep çizgili boyalı 3D dünya (inverted-hull outline), altın saat ışığı, sis=ufuk rengi.
+// Konu (rehberdeki örnek): 1453, gemiler karadan Haliç'e yürütülüyor. Karakterler orijinal blok stil (mult/rbx.js).
+import * as THREE from 'three';
+import { rbx } from '/mult/rbx.js';
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.setPixelRatio(devicePixelRatio);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1; r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const S = new THREE.Scene();
+S.background = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 512; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#3f8fe0'); gr.addColorStop(.5, '#8fc8f0'); gr.addColorStop(1, '#ffd9a8'); g.fillStyle = gr; g.fillRect(0, 0, 4, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+S.fog = new THREE.Fog('#f6d6ac', 40, 160);
+const slope = z => z > 10 ? -1 : Math.max(0, (-z + 3) * 0.22);
+const cam = new THREE.PerspectiveCamera(66, W / H, 0.1, 400); cam.position.set(3.8, slope(-17) + 3.4, -17); cam.lookAt(1.4, slope(-6) + 0.2, -2.5);
+S.add(new THREE.HemisphereLight('#fff0d8', '#7a6aa8', 1.25));
+const sun = new THREE.DirectionalLight('#ffcf8a', 3.4); sun.position.set(-10, 11, -24); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.target.position.set(1.5, 0, -6); S.add(sun.target); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 70 }); sun.shadow.bias = -0.0006; S.add(sun);
+const INK = new THREE.MeshBasicMaterial({ color: '#2a1608', side: THREE.BackSide });
+const LINE = new THREE.LineBasicMaterial({ color: '#2a1608' });
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .9, ...o });
+function add(geo, c, x, y, z, { ink = .05, parent = S, o = {} } = {}) {
+  const m = new THREE.Mesh(geo, M(c, o)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m);
+  if (ink) { const e = new THREE.Mesh(geo, INK); e.scale.setScalar(1 + ink); m.add(e); m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), LINE)); }
+  return m;
+}
+const box = (w, h, d, c, x, y, z, k) => add(new THREE.BoxGeometry(w, h, d), c, x, y, z, k);
+const cyl = (a, b, h, c, x, y, z, k, seg = 16) => add(new THREE.CylinderGeometry(a, b, h, seg), c, x, y, z, k);
+// hill slope (painted grass texture), path of greased logs going uphill
+function tex(draw, rep = [1, 1]) { const c = document.createElement('canvas'); c.width = c.height = 512; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const grass = tex(g => { g.fillStyle = '#8cc45a'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 260; i++) { g.fillStyle = ['#7ab84a', '#9ed26a', '#6aa83e'][i % 3]; g.beginPath(); g.ellipse((i * 197) % 512, (i * 131) % 512, 10, 5, 0, 0, 7); g.fill(); } }, [8, 8]);
+const hill = new THREE.Mesh(new THREE.PlaneGeometry(60, 60, 60, 60), new THREE.MeshStandardMaterial({ map: grass, roughness: 1 }));
+hill.rotation.x = -Math.PI / 2; const hp = hill.geometry.attributes.position;
+for (let i = 0; i < hp.count; i++) { const x = hp.getX(i), y = hp.getY(i); hp.setZ(i, slope(-y) + Math.sin(x * .4) * .15); } hill.geometry.computeVertexNormals(); hill.receiveShadow = true; S.add(hill);
+const path = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 30), M('#c79a62')); path.rotation.x = -Math.PI / 2 + Math.atan(0.22); path.position.set(1.5, slope(-2) + .03, -2); path.receiveShadow = true; S.add(path);
+for (let i = 0; i < 26; i++) { const z = 10 - i * 1.0; const lg = cyl(.12, .12, 3.4, '#8a5a2a', 1.5, slope(z) + .14, z, { ink: .08 }, 10); lg.rotation.z = Math.PI / 2; }
+// galley ship on the logs, tilted up the slope
+const ship = new THREE.Group(); S.add(ship); ship.position.set(1.5, slope(-3) + .45, -3); ship.rotation.x = Math.atan(0.22); ship.rotation.y = 0.0;
+const hullShape = new THREE.Shape(); hullShape.moveTo(-.9, 0); hullShape.lineTo(.9, 0); hullShape.lineTo(1.2, 1.1); hullShape.lineTo(-1.2, 1.1); hullShape.closePath();
+const hull = add(new THREE.ExtrudeGeometry(hullShape, { depth: 8, bevelEnabled: false }), '#a0582a', 0, 0, -4, { parent: ship, ink: .02 });
+add(new THREE.BoxGeometry(2.3, .12, 8.2), '#d8a868', 0, 1.15, 0, { parent: ship, ink: .03 });
+for (let i = 0; i < 7; i++) add(new THREE.BoxGeometry(.06, .06, 1.6), '#6a3a18', 1.6, .7, -3 + i, { parent: ship, ink: 0 }).rotation.y = .5;
+for (let i = 0; i < 7; i++) add(new THREE.BoxGeometry(.06, .06, 1.6), '#6a3a18', -1.6, .7, -3 + i, { parent: ship, ink: 0 }).rotation.y = -.5;
+add(new THREE.CylinderGeometry(.09, .11, 5.2, 10), '#7a4a22', 0, 3.7, .5, { parent: ship, ink: .08 });
+const sail = add(new THREE.PlaneGeometry(3.4, 2.6, 8, 8), '#fff6e4', 0, 4.1, .55, { parent: ship, ink: 0, o: { side: THREE.DoubleSide } }); { const p = sail.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, .35 * Math.cos(p.getX(i) * .9)); }
+const flag = add(new THREE.PlaneGeometry(.8, .5), '#d8342a', .45, 6.4, .5, { parent: ship, ink: 0, o: { side: THREE.DoubleSide } });
+// ropes from bow to pullers
+const bow = new THREE.Vector3(1.5, slope(-7.4) + 1.4, -7.4);
+for (const tx of [-0.2, 1.5, 3.2]) { const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(bow, new THREE.Vector3(tx, slope(-12.6) + 1.05, -12.6)), 4, .04, 6), M('#e8d4a8')); S.add(tube); }
+add(new THREE.ConeGeometry(.9, 1.8, 4), '#a0582a', 0, .6, -4.8, { parent: ship, ink: .03 }).rotation.x = -Math.PI / 2;
+// Golden Horn water + far city (Galata-ish tower, walls, domes) in the fog
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(300, 120), M('#3a9ad6', { roughness: .25 })); sea.rotation.x = -Math.PI / 2; sea.position.set(0, -.3, 70); S.add(sea);
+const far = (x, z, h, c) => box(3, h, 3, c, x, h / 2, z, { ink: .03 });
+const shore = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), M('#7aa85a')); shore.scale.set(3, .25, .5); shore.position.set(0, -1, 75); S.add(shore);
+for (let i = 0; i < 22; i++) far(-50 + i * 4.6, 62 + (i % 3) * 3, 2.5 + (i * 37 % 4), ['#f2d2a8', '#fff3e0', '#f0b49a', '#e6dcc8'][i % 4]).position.y += 3 + (i % 5);
+cyl(0, 5, 4, '#e9dccb', 10, 12, 66, { ink: .03 }, 24); box(9, 6, 8, '#f1e6d6', 10, 7, 66, { ink: .03 }); for (const dx of [3, 17]) cyl(.4, .5, 16, '#f1e6d6', dx, 10, 66, { ink: .05 }, 10);
+const sd = new THREE.Mesh(new THREE.CircleGeometry(5, 32), new THREE.MeshBasicMaterial({ color: '#fff1c0', fog: false })); sd.position.set(-50, 22, 160); S.add(sd);
+// trees, rocks, gulls, grease bucket
+for (const [x, z, s] of [[-3.5, -4, 1.3], [6.5, -6, 1.4], [-5, 2, 1.6], [6, 3, 1.2]]) { cyl(.12, .16, 1.4 * s, '#6a4220', x, slope(z) + .7 * s, z, { ink: .1 }, 8); add(new THREE.IcosahedronGeometry(.9 * s, 0), '#3f9a4a', x, slope(z) + 1.8 * s, z, { ink: .05 }); }
+cyl(.28, .22, .5, '#5a3a20', 5.2, slope(-11) + .25, -11, { ink: .08 }); add(new THREE.CylinderGeometry(.26, .26, .02, 16), '#e8c84a', 5.2, slope(-11) + .5, -11, { ink: 0, o: { emissive: '#8a6a10', emissiveIntensity: .3 } });
+for (let i = 0; i < 4; i++) { const g = box(.8, .06, .18, '#ffffff', -4 + i * 3, 9 + (i % 2) * 1.5, 10 + i * 4, { ink: .1 }); g.rotation.z = (i % 2 ? .35 : -.35); }
+// ===== 2D character cards (blok stil, orijinal) =====
+async function card(look, st, h, x, z, ry = 0) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1560" viewBox="-260 -760 520 780">${rbx(look, { noShadow: 1, ...st })}</svg>`;
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
+  const c = document.createElement('canvas'); c.width = 1040; c.height = 1560; c.getContext('2d').drawImage(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const w = h * 520 / 780; const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h / 2 - h * 20 / 780, 0);
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: .5, side: THREE.DoubleSide }));
+  m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: .5 });
+  m.castShadow = true; m.position.set(x, slope(z), z); m.rotation.y = ry; S.add(m); return m;
+}
+const worker = (seed, top, g, x, z, pose, view = 'back', face = 'determined') => card({ build: 'adult', skin: ['#e9b98c', '#d8a070', '#c98c5f'][seed % 3], hair: { style: 'short', color: '#1d120a' }, hat: 'headscarf', hatColor: '#f4efe6', top: { type: 'tshirt', color: top, graphic: g, g1: '#ffcf1a', g2: '#2a1608' }, bottom: { type: 'trousers', color: '#5a3a20' }, shoes: '#3a2410', seed }, { pose, face, view }, 1.9, x, z, Math.PI);
+await worker(41, '#2f6fd1', 'stripes', -0.2, -12.6, 'pull', 'front'); await worker(42, '#d8342a', 'checker', 3.2, -12.6, 'pull', 'front'); await worker(43, '#2f9a5a', 'wave', 1.5, -12.9, 'pull', 'front');
+await card({ build: 'kid', skin: '#e9b98c', hair: { style: 'spiky', color: '#2a1608' }, top: { type: 'hoodie', color: '#ffcf1a', graphic: 'bolt', g1: '#e8302a' }, bottom: { type: 'shorts', color: '#1d2a44' }, sneakers: 1, shoes: '#e8302a', seed: 44 }, { pose: 'surprised', face: 'surprised', view: '3q' }, 1.35, 3.3, -14.2, Math.PI - .35);
+await card({ age: 'old', build: 'old', skin: '#e8b890', hair: { style: 'short', color: '#d6d6d6' }, moustache: '#e6e6e6', top: { type: 'cardigan', color: '#7a2a2a', inner: '#f4efe6' }, bottom: { type: 'trousers', color: '#4c443c' }, seed: 45 }, { pose: 'point', face: 'happy', view: '3q' }, 1.8, 0.9, -13.6, Math.PI + .45);
+r.render(S, cam); window.done = true;
+</script></body></html>
