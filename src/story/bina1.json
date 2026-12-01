@@ -1,0 +1,600 @@
+{
+ "id": "bina1",
+ "engine": "mult",
+ "charStyle": "block",
+ "grade": "b2",
+ "room": "b",
+ "audio_url": "https://elevenlabsusercontent.com/database/workspace/c1471df4e3b54cce8c01a180cc159bbf/content_generation/VpvEPZqrimBF0tQtVkPT/VnUYdKzRKpj4TsfrpkkH/content.mp3?Expires=1796108400&KeyName=assets-cdn-key-1&Signature=xazLDGsoxeZcuBPpqwCbC3W4_3c=",
+ "tag": "bina1",
+ "looks": {
+  "eng": {
+   "skin": "#e9b98c",
+   "hair": {
+    "style": "short",
+    "color": "#3b2414"
+   },
+   "hat": "hard",
+   "hatColor": "#ffbe1a",
+   "top": {
+    "type": "jacket",
+    "color": "#ff7a1a",
+    "graphic": "stripes",
+    "g1": "#e8f0f0"
+   },
+   "bottom": {
+    "type": "jeans",
+    "color": "#2a3552"
+   },
+   "shoes": "#4a2a10",
+   "seed": 31
+  },
+  "kid": {
+   "build": "kid",
+   "skin": "#d8a070",
+   "hair": {
+    "style": "spiky",
+    "color": "#1a1a1a"
+   },
+   "top": {
+    "type": "hoodie",
+    "color": "#2f6fd1",
+    "graphic": "galaxy",
+    "g1": "#8a3ad8",
+    "g2": "#ffcf1a"
+   },
+   "bottom": {
+    "type": "shorts",
+    "color": "#1d2a44"
+   },
+   "sneakers": 1,
+   "shoes": "#e8302a",
+   "seed": 32
+  }
+ },
+ "lines": [
+  {
+   "text": "Türkiye'nin en yüksek binası üç yüz elli metreyi geçiyor. Peki rüzgârda neden devrilmiyor?",
+   "scene": {
+    "bg": "cutaway",
+    "bgOpt": {
+     "groundY": 1240
+    },
+    "props": [
+     {
+      "type": "tower",
+      "x": 540,
+      "gy": 1240,
+      "sway": [
+       0,
+       2
+      ]
+     },
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "svg": "<g opacity=\".85\"><path d=\"M60 300 q120 -30 240 0 t240 0\" stroke=\"#fff\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M100 390 q120 -30 240 0 t240 0\" stroke=\"#fff\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M140 480 q120 -30 240 0 t240 0\" stroke=\"#fff\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M180 570 q120 -30 240 0 t240 0\" stroke=\"#fff\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/></g>",
+      "z": 2000
+     },
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 1500,
+      "s": 0.8,
+      "value": "350+ m",
+      "label": "TÜRKİYE'NİN EN YÜKSEĞİ"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.5,
+      1.0
+     ],
+     "center": [
+      [
+       540,
+       500
+      ],
+      [
+       540,
+       900
+      ]
+     ]
+    },
+    "actors": [
+     {
+      "id": "kid",
+      "x": 820,
+      "y": 1240,
+      "s": 0.4,
+      "pose": "surprised",
+      "face": "surprised",
+      "look": -1
+     }
+    ]
+   }
+  },
+  {
+   "text": "Bu, Merkez Bankası Kulesi. İstanbul Finans Merkezi'nde, Ataşehir'de duruyor.",
+   "scene": {
+    "bg": "turkey",
+    "bgOpt": {
+     "city": "İstanbul",
+     "label": "ATAŞEHİR, İSTANBUL"
+    },
+    "cam": {
+     "zoom": [
+      1.0,
+      1.5
+     ],
+     "center": [
+      380,
+      780
+     ]
+    }
+   }
+  },
+  {
+   "text": "Basit yol işe yaramaz. İnce uzun bir kuleyi düz toprağa koyarsan, rüzgâr ve deprem onu sallar.",
+   "scene": {
+    "bg": "cutaway",
+    "bgOpt": {
+     "groundY": 1240
+    },
+    "props": [
+     {
+      "type": "tower",
+      "x": 540,
+      "gy": 1240,
+      "simple": 1,
+      "raft": 0,
+      "dig": 0,
+      "piles": 0,
+      "sway": [
+       0,
+       16
+      ]
+     },
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "svg": "<g opacity=\".85\"><path d=\"M60 250 q120 -30 240 0 t240 0\" stroke=\"#fff\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M100 340 q120 -30 240 0 t240 0\" stroke=\"#fff\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M140 430 q120 -30 240 0 t240 0\" stroke=\"#fff\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M180 520 q120 -30 240 0 t240 0\" stroke=\"#fff\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/></g>",
+      "z": 2000
+     }
+    ],
+    "cam": {
+     "zoom": 1.0,
+     "center": [
+      540,
+      900
+     ],
+     "shake": [
+      0,
+      0.5
+     ]
+    },
+    "actors": [
+     {
+      "id": "eng",
+      "y": 1240,
+      "s": 0.42,
+      "x": 180,
+      "pose": "facepalm",
+      "face": "worried"
+     }
+    ]
+   },
+   "grab": 5.5
+  },
+  {
+   "text": "Bir: Önce zemin kazılır ve toprağın derinlerine kalın kazıklar çakılır.",
+   "scene": {
+    "bg": "cutaway",
+    "bgOpt": {
+     "groundY": 1240
+    },
+    "props": [
+     {
+      "type": "tower",
+      "x": 540,
+      "gy": 1240,
+      "dig": [
+       0,
+       1
+      ],
+      "piles": [
+       0,
+       1
+      ],
+      "raft": 0,
+      "core": 0,
+      "floors": 0,
+      "glass": 0
+     },
+     {
+      "type": "stat",
+      "x": 790,
+      "y": 1060,
+      "s": 0.6,
+      "value": "1",
+      "label": "KAZIKLAR"
+     }
+    ],
+    "cam": {
+     "zoom": 1.25,
+     "center": [
+      540,
+      1330
+     ]
+    },
+    "actors": [
+     {
+      "id": "eng",
+      "y": 1240,
+      "s": 0.42,
+      "x": 230,
+      "pose": "point",
+      "face": "determined"
+     }
+    ]
+   }
+  },
+  {
+   "text": "İki: Kazıkların üstüne metrelerce kalın bir beton temel dökülür.",
+   "scene": {
+    "bg": "cutaway",
+    "bgOpt": {
+     "groundY": 1240
+    },
+    "props": [
+     {
+      "type": "tower",
+      "x": 540,
+      "gy": 1240,
+      "raft": [
+       0,
+       1
+      ],
+      "core": 0,
+      "floors": 0,
+      "glass": 0
+     },
+     {
+      "type": "stat",
+      "x": 790,
+      "y": 1060,
+      "s": 0.6,
+      "value": "2",
+      "label": "TEMEL"
+     }
+    ],
+    "cam": {
+     "zoom": 1.25,
+     "center": [
+      540,
+      1330
+     ]
+    },
+    "actors": [
+     {
+      "id": "eng",
+      "y": 1240,
+      "s": 0.42,
+      "x": 230,
+      "pose": "explain",
+      "face": "happy"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Üç: Binanın ortasında betonarme bir çekirdek yükselir. Asansörler ve merdivenler burada.",
+   "scene": {
+    "bg": "cutaway",
+    "bgOpt": {
+     "groundY": 1240
+    },
+    "props": [
+     {
+      "type": "tower",
+      "x": 540,
+      "gy": 1240,
+      "core": [
+       0,
+       1
+      ],
+      "floors": 0,
+      "glass": 0,
+      "crane": 1
+     },
+     {
+      "type": "stat",
+      "x": 800,
+      "y": 1500,
+      "s": 0.6,
+      "value": "3",
+      "label": "ÇEKİRDEK"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.4,
+      1.0
+     ],
+     "center": [
+      [
+       540,
+       1200
+      ],
+      [
+       540,
+       850
+      ]
+     ]
+    },
+    "actors": [
+     {
+      "id": "eng",
+      "y": 1240,
+      "s": 0.42,
+      "x": 170,
+      "pose": "point",
+      "face": "happy"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Dört: Kalıplar her katta yukarı taşınır. Bina kat kat tırmanır.",
+   "scene": {
+    "bg": "cutaway",
+    "bgOpt": {
+     "groundY": 1240
+    },
+    "props": [
+     {
+      "type": "tower",
+      "x": 540,
+      "gy": 1240,
+      "floors": [
+       0,
+       1
+      ],
+      "glass": 0,
+      "crane": 1
+     },
+     {
+      "type": "stat",
+      "x": 800,
+      "y": 1500,
+      "s": 0.6,
+      "value": "4",
+      "label": "KAT KAT"
+     }
+    ],
+    "cam": {
+     "zoom": 1.0,
+     "center": [
+      540,
+      900
+     ]
+    },
+    "actors": [
+     {
+      "id": "eng",
+      "y": 1240,
+      "s": 0.42,
+      "x": 170,
+      "pose": "cheer",
+      "face": "excited"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Beş: Katlar çekirdeğe bağlanır. Bütün yük aşağıya, temele akar.",
+   "scene": {
+    "bg": "cutaway",
+    "bgOpt": {
+     "groundY": 1240
+    },
+    "props": [
+     {
+      "type": "tower",
+      "x": 540,
+      "gy": 1240,
+      "glass": 0
+     },
+     {
+      "type": "svg",
+      "x": 0,
+      "y": 0,
+      "svg": "<g><path d=\"M470 520 L470 1180\" stroke=\"#e8302a\" stroke-width=\"18\" stroke-dasharray=\"40 24\"/><path d=\"M436 1150 L470 1210 L504 1150Z\" fill=\"#e8302a\" stroke=\"#2a1608\" stroke-width=\"5\"/><path d=\"M610 520 L610 1180\" stroke=\"#e8302a\" stroke-width=\"18\" stroke-dasharray=\"40 24\"/><path d=\"M576 1150 L610 1210 L644 1150Z\" fill=\"#e8302a\" stroke=\"#2a1608\" stroke-width=\"5\"/></g>",
+      "z": 2000
+     },
+     {
+      "type": "stat",
+      "x": 760,
+      "y": 1450,
+      "s": 0.6,
+      "value": "5",
+      "label": "YÜK AKIŞI"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.25
+     ],
+     "center": [
+      [
+       540,
+       850
+      ],
+      [
+       540,
+       1050
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "text": "Altı: Dışı camla kaplanır ve vinçler en tepeye son parçayı koyar.",
+   "scene": {
+    "bg": "cutaway",
+    "bgOpt": {
+     "groundY": 1240
+    },
+    "props": [
+     {
+      "type": "tower",
+      "x": 540,
+      "gy": 1240,
+      "glass": [
+       0,
+       1
+      ],
+      "crane": 1
+     },
+     {
+      "type": "stat",
+      "x": 760,
+      "y": 1150,
+      "s": 0.6,
+      "value": "6",
+      "label": "CAM CEPHE"
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.3
+     ],
+     "center": [
+      [
+       540,
+       900
+      ],
+      [
+       540,
+       620
+      ]
+     ]
+    }
+   },
+   "grab": 4.5
+  },
+  {
+   "text": "Sonuç: altmış iki kat ve üç yüz elli metreyi aşan bir kule.",
+   "scene": {
+    "bg": "cutaway",
+    "bgOpt": {
+     "groundY": 1240
+    },
+    "props": [
+     {
+      "type": "tower",
+      "x": 540,
+      "gy": 1240
+     },
+     {
+      "type": "stat",
+      "x": 540,
+      "y": 1480,
+      "s": 0.75,
+      "value": "62 KAT",
+      "label": "MERKEZ BANKASI KULESİ"
+     },
+     {
+      "type": "sparkles",
+      "x": 540,
+      "y": 300
+     }
+    ],
+    "cam": {
+     "zoom": 1.0,
+     "center": [
+      540,
+      900
+     ]
+    },
+    "actors": [
+     {
+      "id": "kid",
+      "x": 830,
+      "y": 1240,
+      "s": 0.42,
+      "pose": "excited",
+      "face": "excited"
+     },
+     {
+      "id": "eng",
+      "y": 1240,
+      "s": 0.42,
+      "x": 230,
+      "pose": "wave",
+      "face": "happy"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "id": "74",
+     "at": 1.0,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Yani bir gökdelenin sırrı yukarıda değil, aşağıda, toprağın altında saklı.",
+   "scene": {
+    "bg": "cutaway",
+    "bgOpt": {
+     "groundY": 1240
+    },
+    "props": [
+     {
+      "type": "tower",
+      "x": 540,
+      "gy": 1240
+     }
+    ],
+    "cam": {
+     "zoom": [
+      1.0,
+      1.7
+     ],
+     "center": [
+      [
+       540,
+       900
+      ],
+      [
+       540,
+       1420
+      ]
+     ]
+    },
+    "actors": [
+     {
+      "id": "kid",
+      "x": 820,
+      "y": 1240,
+      "s": 0.42,
+      "pose": "point",
+      "face": "happy"
+     }
+    ]
+   }
+  }
+ ],
+ "meta": {
+  "title": "Türkiye'nin En Yüksek Binası Neden Devrilmiyor? 🏙️",
+  "sources": [
+   "Wikipedia: List of tallest buildings in Turkey (IFC CBRT Tower, 62 kat)",
+   "Limak: TCMB Kampüsü Faz II, Türkiye'nin en yüksek binası"
+  ]
+ }
+}

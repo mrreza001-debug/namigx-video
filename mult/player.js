@@ -50,6 +50,7 @@ function propSvg(p, t, lt, k) {
     case 'bridge': return L.suspensionBridge({ ...P, t });
     case 'ship': return L.ship({ ...P, t });
     case 'skyscraper': return L.skyscraper({ ...P });
+    case 'tower': return L.towerBuild({ ...P, t });
     case 'pyramid': return L.pyramid({ ...P });
     case 'dish': return L.dish({ ...P, t });
     case 'pot': return L.pot({ ...P, t });

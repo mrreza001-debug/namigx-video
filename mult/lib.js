@@ -516,3 +516,21 @@ export function popText(lt, { x = 540, y = 700, text = 'HUSS!', at = 0, color = 
 // bed (side view) for a lying actor
 export function bed({ x = 540, y = 1400, s = 1, color = '#6aa0e8' } = {}) { return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-330" y="-160" width="40" height="200" rx="10" fill="#8a5a2c" stroke="${OL}" stroke-width="6"/><rect x="290" y="-110" width="40" height="150" rx="10" fill="#8a5a2c" stroke="${OL}" stroke-width="6"/><rect x="-300" y="-90" width="600" height="80" rx="16" fill="#fff" stroke="${OL}" stroke-width="6"/><rect x="-60" y="-110" width="340" height="70" rx="20" fill="${color}" stroke="${OL}" stroke-width="6"/><ellipse cx="-220" cy="-104" rx="70" ry="30" fill="#fff" stroke="${OL}" stroke-width="5"/></g>`; }
 export function zzz(t, x, y) { return [0, 1, 2].map(i => { const k = (t * .6 + i / 3) % 1; return `<text x="${x + k * 80}" y="${y - k * 160}" font-family="Arial Black,sans-serif" font-weight="900" font-size="${40 + k * 40}" fill="#fff" stroke="${OL}" stroke-width="4" opacity="${1 - k}">Z</text>`; }).join(''); }
+// tower construction cutaway: stages 0..1 -> dig, piles, raft, core, floors, glass, crane(0/1), sway (deg). Ground at gy.
+export function towerBuild({ x = 540, gy = 1240, s = 1, dig = 1, piles = 1, raft = 1, core = 1, floors = 1, glass = 1, crane = 0, sway = 0, H = 1000, w = 220, simple = 0, t = 0 } = {}) {
+  const c = v => Math.max(0, Math.min(1, v || 0)); let g = `<g transform="translate(${x} 0) scale(${s})" >`;
+  const pitW = w + 120, pitD = 140 * c(dig);
+  if (!simple) {
+    g += `<rect x="${-pitW / 2}" y="${gy}" width="${pitW}" height="${pitD}" fill="#5a3416" stroke="${OL}" stroke-width="6"/>`;
+    const np = 7; for (let i = 0; i < np; i++) { const px = -w / 2 + i * w / (np - 1), L2 = 420 * c(piles * np - i); if (L2 > 0) g += `<rect x="${px - 12}" y="${gy + pitD}" width="24" height="${L2}" fill="#9aa3ad" stroke="${OL}" stroke-width="5"/>`; }
+    if (raft > 0) g += `<rect x="${-pitW / 2}" y="${gy + pitD - 120 * c(raft)}" width="${pitW}" height="${120 * c(raft)}" fill="#b9bec4" stroke="${OL}" stroke-width="6"/>`;
+  }
+  const base = simple ? gy : gy + pitD - 120 * c(raft);
+  g += `<g transform="rotate(${sway} 0 ${base})">`;
+  const coreH = (H + 120) * c(core); if (coreH > 0) g += `<rect x="-34" y="${base - coreH}" width="68" height="${coreH}" fill="#8e959c" stroke="${OL}" stroke-width="6"/>`;
+  const fl = Math.floor(30 * c(floors)), fh = H / 30;
+  for (let i = 0; i < fl; i++) { const yy = base - (i + 1) * fh, gl = c(glass * 30 - i); g += `<rect x="${-w / 2}" y="${yy}" width="${w}" height="${fh}" fill="${gl > 0.5 ? '#7fb8e6' : '#d6d9dc'}" stroke="${OL}" stroke-width="3"/>`; if (gl > .5) g += `<rect x="${-w / 2 + 10}" y="${yy + 6}" width="${w * .25}" height="${fh - 12}" fill="#e8f6ff" opacity=".6"/>`; }
+  if (glass >= 1 && floors >= 1) g += `<path d="M-50 ${base - H} L50 ${base - H} L20 ${base - H - 80} L0 ${base - H - 220} L-20 ${base - H - 80}Z" fill="#cfd8e0" stroke="${OL}" stroke-width="6"/>`;
+  if (crane) { const top = base - Math.max(fl * fh, coreH) - 40; g += `<path d="M${w / 2 + 40} ${gy} L${w / 2 + 40} ${top - 120}" stroke="#ffbe1a" stroke-width="26"/><path d="M${w / 2 + 40} ${top - 120} L${-w / 2 - 160} ${top - 120} M${w / 2 + 40} ${top - 120} L${w / 2 + 160} ${top - 120}" stroke="#ffbe1a" stroke-width="18"/><path d="M${-w / 2 - 100 + 60 * Math.sin(t)} ${top - 120} L${-w / 2 - 100 + 60 * Math.sin(t)} ${top - 30}" stroke="#333" stroke-width="5"/><rect x="${-w / 2 - 130 + 60 * Math.sin(t)}" y="${top - 30}" width="60" height="30" fill="#c0392b" stroke="${OL}" stroke-width="4"/>`; }
+  return g + `</g></g>`;
+}
