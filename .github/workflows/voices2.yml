@@ -1,0 +1,57 @@
+name: voices2
+on:
+  push:
+    paths: ['jobs/voices2.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KEY: ci-local-only-key-not-secret-9f3b2c71a8e4d6
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - name: start VoiceStudio (CPU docker)
+        run: |
+          docker pull -q ghcr.io/debpalash/voicestudio:stable
+          docker run -d --name vs -p 127.0.0.1:3900:3900 -e OMNIVOICE_API_KEY=$KEY -e OMNIVOICE_ANALYTICS_DISABLED=1 \
+            -e OMNIVOICE_DATA_DIR=/app/omnivoice_data -v vsdata:/app/omnivoice_data ghcr.io/debpalash/voicestudio:stable
+          for i in $(seq 1 90); do curl -sf http://127.0.0.1:3900/health && break; sleep 5; done; echo
+      - name: install VoxCPM2 (apache-2.0)
+        run: |
+          P="python3 -m pip install -q --break-system-packages"
+          docker exec -u root vs sh -c "$P 'voxcpm>=2.0.3' || python3 -m pip install -q 'voxcpm>=2.0.3'" 2>&1 | tail -3
+          docker restart vs; for i in $(seq 1 90); do curl -sf http://127.0.0.1:3900/health >/dev/null && break; sleep 5; done
+          mkdir -p out; curl -s -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/engines > out/engines.json; python3 -c "
+          import json;d=json.load(open('out/engines.json'));rows=d.get('tts',d) if isinstance(d,dict) else d
+          print(json.dumps(rows)[:3000])"
+      - name: character voice designs (keys in voices/v2.json without a file)
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, time
+          d = json.load(open('voices/v2.json'))
+          for k, v in d.items():
+              if v.get('file') or not v.get('instruct'): continue
+              for sd in [v.get('seed', 11), v.get('seed', 11) + 50]:
+                  t = time.time()
+                  code = subprocess.run(['curl', '-s', '-o', f'out/{k}.wav', '-w', '%{http_code}', '--max-time', '900', '-H', 'Authorization: Bearer ' + __import__('os').environ['KEY'],
+                      'http://127.0.0.1:3900/generate', '-F', 'text=' + v['text'], '-F', 'language=' + v.get('lang', 'tr'), '-F', 'engine=voxcpm2',
+                      '-F', 'instruct=' + v['instruct'], '-F', f'seed={sd}', '-F', 'effect_preset=raw'], capture_output=True, text=True).stdout
+                  print(k, sd, code, round(time.time() - t), 's', flush=True)
+                  if code == '200': break
+          PY
+          rm -f out/engines.json; ls -la out
+      - name: logs
+        if: always()
+        run: docker logs vs 2>&1 | tail -80
+      - name: publish
+        if: always()
+        run: |
+          for f in out/*.wav; do ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | sed "s|^|$f |"; done || true
+          gh release create "voices2-${{ github.run_id }}" out/* --title voices2 --notes "VoiceStudio CPU test" --latest=false

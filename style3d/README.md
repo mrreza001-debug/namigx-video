@@ -1,0 +1,1 @@
+Namiq 5 Dec 2026: APPROVED look. Use only this style (Blender bpy 3D world/animals + SVG 2D people), do not change it. Run: pip install bpy cairosvg pillow; python3 scene.py 1 2 3 4 (output paths in script are /home/claude/).

@@ -1,0 +1,98 @@
+{
+ "tr_kiz_cocuk": {
+  "instruct": "Little Turkish girl, eight years old, small high childlike voice, curious and playful, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Baba, bak! Bu mektupta yarının tarihi yazıyor. Sence kim göndermiş olabilir?",
+  "lang": "tr",
+  "seed": 1205
+ },
+ "tr_erkek_cocuk": {
+  "instruct": "Little Turkish boy, seven years old, small bright childlike voice, excited, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Dede, ben de aynı pencereye aynı kediyi çizdim! Gerçekten çok benziyor, değil mi?",
+  "lang": "tr",
+  "seed": 1212
+ },
+ "tr_genc_erkek": {
+  "instruct": "Turkish teenage boy, seventeen years old, deepening low voice, relaxed and natural, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Tamam, ben gidiyorum. Köpek bir şey biliyor, sabahı bekleyemeyiz.",
+  "lang": "tr",
+  "seed": 1219
+ },
+ "tr_genc_kiz": {
+  "instruct": "Turkish teenage girl, sixteen years old, lively warm young voice, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Karabaş bu gözlüğü nereden buldu? Anne, öğretmenimiz yardım bekliyor olabilir.",
+  "lang": "tr",
+  "seed": 1226
+ },
+ "tr_kadin": {
+  "instruct": "Turkish woman, thirty years old, warm natural voice, thoughtful, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Ben bu evde büyüdüm. Parayı değil, yalnızca o resmi geri istiyorum.",
+  "lang": "tr",
+  "seed": 1233
+ },
+ "tr_adam": {
+  "instruct": "Turkish man, forty years old, medium deep friendly voice, a little worried, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Bu benim el yazım. Ama ben böyle bir mektup yazmadım ki.",
+  "lang": "tr",
+  "seed": 1240
+ },
+ "tr_yasli_adam": {
+  "instruct": "Elderly Turkish man, sixty years old, deep slightly rough warm voice, slow, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Yirmi beş yıldır bu evdeyim evladım. Anlat bakalım, o resmi kim çizdi?",
+  "lang": "tr",
+  "seed": 1247
+ },
+ "tr_nine": {
+  "instruct": "Very old Turkish woman, ninety years old, thin trembling gentle voice, slow, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Bu mektupları yıllardır saklıyorum. Birinin gelip sormasını bekledim.",
+  "lang": "tr",
+  "seed": 1254
+ },
+ "en_girl_child": {
+  "instruct": "Little girl, eight years old, small high childlike voice, curious, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Grandpa, look! The lighthouse is blinking, and it is saying my name.",
+  "lang": "en",
+  "seed": 1261
+ },
+ "en_boy_child": {
+  "instruct": "Little boy, ten years old, bright childlike voice, excited, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "I saw small footprints in the flour. Somebody was really here last night!",
+  "lang": "en",
+  "seed": 1268
+ },
+ "en_girl_teen": {
+  "instruct": "Teenage girl, fourteen years old, clear young voice, determined, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Nobody believes me, but I know that signal. We have to row out tonight.",
+  "lang": "en",
+  "seed": 1275
+ },
+ "en_boy_teen": {
+  "instruct": "Teenage boy, eighteen years old, low young male voice, calm, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Mum, this is my handwriting. It says we all agreed to forget.",
+  "lang": "en",
+  "seed": 1282
+ },
+ "en_woman": {
+  "instruct": "Woman, thirty five years old, warm natural voice, gentle, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Dad, there are two cups in the sink. Who has been visiting you?",
+  "lang": "en",
+  "seed": 1289
+ },
+ "en_man": {
+  "instruct": "Man, fifty years old, confident medium deep voice, slightly nervous, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "There was no vote on Tuesday. Let us not make a fuss about it.",
+  "lang": "en",
+  "seed": 1296
+ },
+ "en_grandpa": {
+  "instruct": "Elderly man, seventy years old, deep raspy kind voice, slow storyteller, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "That lamp has had no power for twenty years, my girl. Fetch the oars.",
+  "lang": "en",
+  "seed": 1303
+ },
+ "en_grandma": {
+  "instruct": "Elderly woman, eighty years old, soft aged warm voice, slow, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "Sit down, dear. Some stories are better told with a hot cup of tea.",
+  "lang": "en",
+  "seed": 1310
+ }
+}
