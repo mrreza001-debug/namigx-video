@@ -132,5 +132,9 @@
   "text": "Bu şehirde uyuduğun her saniye için bir dolar kazanıyorsun. Ve her huss dediğinde bir dolar daha!",
   "file": "voices/tr_huss.wav",
   "post": "asetrate=64000,aresample=48000,atempo=0.85"
+ },
+ "v2_adam": {
+  "file": "voices/v2_adam.wav",
+  "text": "Bu benim el yazım. Ama ben böyle bir mektup yazmadım ki."
  }
 }

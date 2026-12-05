@@ -1,0 +1,46 @@
+name: shortvoice
+on:
+  push:
+    paths: ['jobs/shortvoice.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KEY: ci-local-only-key-not-secret-9f3b2c71a8e4d6
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - name: start VoiceStudio (CPU docker)
+        run: |
+          docker pull -q ghcr.io/debpalash/voicestudio:stable
+          docker run -d --name vs -p 127.0.0.1:3900:3900 -e OMNIVOICE_API_KEY=$KEY -e OMNIVOICE_ANALYTICS_DISABLED=1 \
+            -e OMNIVOICE_DATA_DIR=/app/omnivoice_data -v vsdata:/app/omnivoice_data ghcr.io/debpalash/voicestudio:stable
+          for i in $(seq 1 90); do curl -sf http://127.0.0.1:3900/health && break; sleep 5; done; echo
+      - name: install VoxCPM2 (apache-2.0)
+        run: |
+          P="python3 -m pip install -q --break-system-packages"
+          docker exec -u root vs sh -c "$P 'voxcpm>=2.0.3' || python3 -m pip install -q 'voxcpm>=2.0.3'" 2>&1 | tail -3
+          docker restart vs; for i in $(seq 1 90); do curl -sf http://127.0.0.1:3900/health >/dev/null && break; sleep 5; done
+          mkdir -p out; curl -s -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/engines > out/engines.json; python3 -c "
+          import json;d=json.load(open('out/engines.json'));rows=d.get('tts',d) if isinstance(d,dict) else d
+          print(json.dumps(rows)[:3000])"
+      - name: narrate + word timings
+        run: |
+          mkdir -p out; python3 vs_tts.py jobs/short0712.json out/voice.wav $KEY
+          python3 -m pip install -q faster-whisper
+          python3 - <<'PY'
+          import json
+          from faster_whisper import WhisperModel
+          m = WhisperModel('medium', device='cpu', compute_type='int8')
+          segs, _ = m.transcribe('out/voice.wav', language='tr', word_timestamps=True, condition_on_previous_text=False)
+          json.dump([[w.word.strip(), w.start, w.end] for s in segs for w in s.words], open('out/words.json', 'w'), ensure_ascii=False)
+          PY
+      - name: publish
+        run: gh release create "shortvoice-${{ github.run_id }}" out/voice.wav out/words.json --title shortvoice --notes "7 Dec short narration" --latest=false
