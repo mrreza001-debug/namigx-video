@@ -1,6 +1,6 @@
 import asyncio, json, sys, subprocess, os, wave, struct, math
 import edge_tts
-story = json.load(open(sys.argv[1])); sid = story['id']; FPS = 24
+story = json.load(open(sys.argv[1])); sid = story['id']; FPS = story.get('fps', 24)
 os.makedirs('public', exist_ok=True); os.makedirs('tmp', exist_ok=True)
 
 def trim(wav, ws, thr=0.012, min_sil=0.22, keep_in=0.07, keep_edge=0.02):

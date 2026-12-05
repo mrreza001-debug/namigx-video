@@ -1,0 +1,529 @@
+{
+ "id": "pitir169",
+ "engine": "mult169",
+ "fps": 30,
+ "charStyle": "block",
+ "voice": "tr-TR-EmelNeural",
+ "rate": "+6%",
+ "note": "16:9 film 1920x1080 (4K çıkış). Sesler: Ayşe (EmelNeural) ve Murat (AhmetNeural), ücretsiz edge-tts. Hayvanlar 2D (3D değil).",
+ "scenes_js": "mult/scenes/pitir169.js",
+ "looks": {
+  "elif": {
+   "gender": "f",
+   "age": "kid",
+   "skin": "#f6caa0",
+   "hair": {
+    "style": "ponytail",
+    "color": "#5a3018"
+   },
+   "top": {
+    "type": "hoodie",
+    "color": "#f2c21a"
+   },
+   "bottom": {
+    "type": "skirt",
+    "color": "#2e6ea8"
+   },
+   "shoes": "#d8302a",
+   "bow": "#d8302a"
+  },
+  "murat": {
+   "gender": "m",
+   "age": "old",
+   "skin": "#e8b48a",
+   "hair": {
+    "style": "none",
+    "color": "#ddd"
+   },
+   "moustache": "#ddd",
+   "top": {
+    "type": "cardigan",
+    "color": "#3f7a4a"
+   },
+   "bottom": {
+    "type": "trousers",
+    "color": "#4a5a6a"
+   },
+   "hat": "headscarf"
+  }
+ },
+ "lines": [
+  {
+   "text": "Yağmur yeni dinmişti. Elif kırmızı çizmesini giyecekti ki, çizmenin içinden minicik bir ses geldi: Vak!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "gardenBoot"
+   }
+  },
+  {
+   "text": "Çizmeden sarı, tüylü, minicik bir ördek yavrusu çıktı!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "gardenOut"
+   }
+  },
+  {
+   "text": "Yavru tir tir titriyordu ve durmadan etrafına bakıyordu.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "gardenOut"
+   }
+  },
+  {
+   "text": "Elif fısıldadı: Annesini arıyor. Ama bizim bahçede hiç ördek yok ki!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "gardenOut"
+   }
+  },
+  {
+   "text": "Tam o sırada çitin arkasından komşuları Murat Amca göründü.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "gardenOut"
+   }
+  },
+  {
+   "text": "Günaydın Elif! Aaa, bu minik misafir de kim böyle?",
+   "speaker": "murat",
+   "voice": "tr-TR-AhmetNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "gardenOut"
+   }
+  },
+  {
+   "text": "Elif çizmesini gösterdi. Murat Amca eğildi ve yavruya yakından baktı.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "gardenOut"
+   }
+  },
+  {
+   "text": "Dün geceki fırtınada ailesinden ayrılmış olmalı. Ördekler göl kenarında yaşar. Göl de ormanın öbür tarafında.",
+   "speaker": "murat",
+   "voice": "tr-TR-AhmetNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "gardenOut"
+   }
+  },
+  {
+   "text": "Elif hemen karar verdi. Yavruyu ailesine götürecekti! Ama önce ona bir isim lazımdı.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "path"
+   }
+  },
+  {
+   "text": "Bu kadar tıpış tıpış yürüyen birine Pıtır denir!",
+   "speaker": "murat",
+   "voice": "tr-TR-AhmetNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "path"
+   }
+  },
+  {
+   "text": "Yavru, ismini beğenmiş gibi kanatlarını çırptı. Vak, vak!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "path"
+   }
+  },
+  {
+   "text": "Ve yolculuk başladı. Pıtır önde, Elif ortada, Murat Amca arkada.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "path"
+   }
+  },
+  {
+   "text": "Pıtır'ın adımları o kadar kısaydı ki, Elif her üç adımda bir durup onu beklemek zorunda kalıyordu.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "path"
+   }
+  },
+  {
+   "text": "Bahçe kapısından çıkar çıkmaz Elif yerde bir şey gördü. Küçük, beyaz bir tüy!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "path"
+   }
+  },
+  {
+   "text": "Bu bir ördek tüyü! Fırtınada başka ördekler de buradan geçmiş. Tüyleri takip edelim.",
+   "speaker": "murat",
+   "voice": "tr-TR-AhmetNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "forestSquirrel"
+   }
+  },
+  {
+   "text": "Biraz ileride bir tüy daha vardı. Sonra bir tane daha. Haydi, sen de say! Bir, iki, üç!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "forestSquirrel"
+   }
+  },
+  {
+   "text": "Tüyler onları ormanın kenarına getirdi. Rüzgâr yaprakları hışır hışır sallıyordu.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "forestSquirrel"
+   }
+  },
+  {
+   "text": "Bir sincap dalın üstünden onlara baktı. Ağzında kocaman bir fındık vardı.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "forestSquirrel"
+   }
+  },
+  {
+   "text": "Merhaba küçük sincap! Buradan ördekler geçti mi, gördün mü?",
+   "speaker": "murat",
+   "voice": "tr-TR-AhmetNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "forestSquirrel"
+   }
+  },
+  {
+   "text": "Sincap kuyruğunu salladı ve ormanda ağaçların arasındaki yolu gösterdi. Sanki, bu tarafa, diyordu.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "forestSquirrel"
+   }
+  },
+  {
+   "text": "Birden Pıtır durdu. Yolun ortasında kocaman, tüylü bir şey yatıyordu.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "karabas"
+   }
+  },
+  {
+   "text": "Bu, mahallenin en büyük köpeği Karabaş'tı. Ve mışıl mışıl uyuyordu.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "karabas"
+   }
+  },
+  {
+   "text": "Sessiz olalım. Karabaş iyi bir köpektir ama uykusunu çok sever. Onu uyandırmadan geçelim.",
+   "speaker": "murat",
+   "voice": "tr-TR-AhmetNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "karabas"
+   }
+  },
+  {
+   "text": "Elif parmak uçlarına bastı. Murat Amca da öyle. Pıtır ise minicik adımlarla: tıp, tıp, tıp.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "karabas"
+   }
+  },
+  {
+   "text": "Tam geçmek üzereydiler ki Pıtır bir yaprağa takıldı ve yuvarlandı. Pat!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "karabas"
+   }
+  },
+  {
+   "text": "Karabaş bir gözünü açtı. Elif nefesini tuttu.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "karabas"
+   }
+  },
+  {
+   "text": "Ama Karabaş sadece esnedi, kuyruğunu iki kez salladı ve yeniden uykuya daldı.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "karabas"
+   }
+  },
+  {
+   "text": "Oh be! Karabaş bile Pıtır'ın ne kadar tatlı olduğunu biliyor.",
+   "speaker": "murat",
+   "voice": "tr-TR-AhmetNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "karabas"
+   }
+  },
+  {
+   "text": "Orman yolu bir derenin kenarında bitiyordu. Su şırıl şırıl akıyordu ama hiç köprü yoktu.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "stream"
+   }
+  },
+  {
+   "text": "Elif'in çizmeleri vardı. Ama Pıtır o kadar küçüktü ki akıntı onu sürükleyebilirdi.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "stream"
+   }
+  },
+  {
+   "text": "Bak, suyun içinde yassı taşlar var. Taştan taşa basarak geçebiliriz. Kaç taş var, sayalım mı?",
+   "speaker": "murat",
+   "voice": "tr-TR-AhmetNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "stream"
+   }
+  },
+  {
+   "text": "Bir, iki, üç, dört, beş! Elif Pıtır'ı avucuna aldı ve dikkatle taştan taşa geçti.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "stream"
+   }
+  },
+  {
+   "text": "Murat Amca tam son taşa basmıştı ki, rüzgâr şapkasını kaptı ve suya düşürdü!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "stream"
+   }
+  },
+  {
+   "text": "Şapka, suyun üstünde küçük bir kayık gibi yüzmeye başladı.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "stream"
+   }
+  },
+  {
+   "text": "Pıtır hiç düşünmeden suya atladı. Ördek yavruları, yumurtadan çıktıktan kısa süre sonra yüzebilir!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "stream"
+   }
+  },
+  {
+   "text": "Pıtır şapkayı gagasıyla itti, itti, itti ve kıyıya kadar getirdi.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "stream"
+   }
+  },
+  {
+   "text": "Vay canına! Teşekkür ederim küçük kahraman. Şapkamı kurtardın!",
+   "speaker": "murat",
+   "voice": "tr-TR-AhmetNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "stream"
+   }
+  },
+  {
+   "text": "Dereyi geçince ağaçlar seyreldi ve karşılarına pırıl pırıl bir göl çıktı.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "stream"
+   }
+  },
+  {
+   "text": "Bir kurbağa, nilüfer yaprağının üstünden suya zıpladı. Vırak!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "stream"
+   }
+  },
+  {
+   "text": "Ördekler genellikle sazlıkların arasında saklanır. Orada kendilerini güvende hissederler.",
+   "speaker": "murat",
+   "voice": "tr-TR-AhmetNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "lake"
+   }
+  },
+  {
+   "text": "Gölün kenarında uzun sazlar vardı. Sazların arasından bir ses geldi: Vak, vak, vak!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "lake"
+   }
+  },
+  {
+   "text": "Pıtır'ın gözleri parladı. Elif'in avucundan atladı ve sazlara doğru koştu.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "lake"
+   }
+  },
+  {
+   "text": "Sazların arasından kahverengi bir anne ördek çıktı. Arkasında da sarı yavrular sıralanmıştı.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "lake"
+   }
+  },
+  {
+   "text": "Bakalım hepsi burada mı? Haydi, beraber sayalım!",
+   "speaker": "murat",
+   "voice": "tr-TR-AhmetNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "lake"
+   }
+  },
+  {
+   "text": "Bir, iki, üç, dört, beş. Anne ördeğin beş yavrusu vardı. Ve altıncısı da... Pıtır!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "lake"
+   }
+  },
+  {
+   "text": "Anne ördek, Pıtır'ın başını gagasıyla okşadı. Yavrular etrafında dönüp neşeyle vakladılar.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "lake"
+   }
+  },
+  {
+   "text": "Sonra anne ördek Elif'e döndü ve başını bir kez eğdi. Sanki teşekkür ediyordu.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "lake"
+   }
+  },
+  {
+   "text": "Bugün çok güzel bir iş yaptın Elif. Kaybolan birine yardım etmek, dünyanın en güzel işidir.",
+   "speaker": "murat",
+   "voice": "tr-TR-AhmetNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "lake"
+   }
+  },
+  {
+   "text": "Elif el salladı. Pıtır da ailesiyle birlikte gölün üstünde süzülerek uzaklaştı.",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "lake"
+   }
+  },
+  {
+   "text": "Eve dönerken Elif çizmelerine baktı ve gülümsedi. Acaba Pıtır'ı bir daha görecek miydi?",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "lake"
+   }
+  },
+  {
+   "text": "Ertesi sabah Elif tam çizmesini giyiyordu ki, kapının önünden minicik bir ses geldi: Vak!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "lake"
+   }
+  },
+  {
+   "text": "Gelen Pıtır'dı. Ve bu kez yalnız değildi. Bütün ailesini getirmişti!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "morning"
+   }
+  },
+  {
+   "text": "Elif güldü ve kapıyı ardına kadar açtı. Bahçede bugün tam yedi ördek vardı!",
+   "speaker": "elif",
+   "voice": "tr-TR-EmelNeural",
+   "rate": "+6%",
+   "scene": {
+    "custom": "finale"
+   }
+  }
+ ]
+}
