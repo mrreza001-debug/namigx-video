@@ -39,8 +39,13 @@ jobs:
           import json
           from faster_whisper import WhisperModel
           m = WhisperModel('medium', device='cpu', compute_type='int8')
-          segs, _ = m.transcribe('out/voice.wav', language='tr', word_timestamps=True, condition_on_previous_text=False)
+          import subprocess, numpy as np
+          au = np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i','out/voice.wav','-ac','1','-ar','16000','-f','f32le','-']), dtype=np.float32)
+          segs, _ = m.transcribe(au, language='tr', word_timestamps=True, condition_on_previous_text=False)
           json.dump([[w.word.strip(), w.start, w.end] for s in segs for w in s.words], open('out/words.json', 'w'), ensure_ascii=False)
           PY
       - name: publish
-        run: gh release create "shortvoice-${{ github.run_id }}" out/voice.wav out/words.json --title shortvoice --notes "7 Dec short narration" --latest=false
+        if: always()
+        run: |
+          cp tmp/vs/*_n.wav out/ 2>/dev/null || true
+          gh release create "shortvoice-${{ github.run_id }}" out/* --title shortvoice --notes "7 Dec short narration" --latest=false
