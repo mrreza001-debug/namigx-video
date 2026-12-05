@@ -80,7 +80,7 @@ window.renderAt = (t) => {
   const lines = tl.lines; let li = lines.findIndex(l => t >= l.s && t < l.e); if (li < 0) li = lines.length - 1;
   const line = lines[li], sc = line.scene || {}, lt = t - line.s, dur = Math.max(0.3, line.e - line.s), k = L.clamp(lt / dur);
   let body = '';
-  if (sc.custom && custom[sc.custom]) body = custom[sc.custom](lt, { t, k, dur, line, L, looks, actor: (a) => actorSvg(a, t, lt, k, line), prop: (p) => propSvg(p, t, lt, k), envAt });
+  if (sc.custom && custom[sc.custom]) body = custom[sc.custom](lt, { t, k, dur, line, L, looks, words: tl.words || [], actor: (a) => actorSvg(a, t, lt, k, line), prop: (p) => propSvg(p, t, lt, k), envAt });
   else {
     const bo = Object.fromEntries(Object.entries(sc.bgOpt || {}).map(([k2, v]) => [k2, (Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' && !['pin', 'water', 'tunnel'].includes(k2)) ? V(v, k, lt) : v])); // [a,b] -> animates over the line
     body += (L.BG[sc.bg || 'home'] || L.BG.home)(t, bo);

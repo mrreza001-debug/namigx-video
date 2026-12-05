@@ -1,0 +1,123 @@
+{
+ "id": "pitir_s1",
+ "engine": "mult",
+ "charStyle": "person",
+ "note": "Türkçe Short 5 Ara 2026, ses: ElevenLabs Emin (tek üretim). Hayvanlar 2D çizim (bu motor 3D değil).",
+ "audio_url": "https://elevenlabsusercontent.com/database/workspace/c1471df4e3b54cce8c01a180cc159bbf/content_generation/twY7hBToiB52PLegvXSh/jaMxBCoyTwPv1Ea0hRzs/content.mp3?Expires=1796464800&KeyName=assets-cdn-key-1&Signature=L97V37f7-bnjSXHNE9uO3PDAWr4=",
+ "scenes_js": "mult/scenes/pitir.js",
+ "looks": {
+  "elif": {
+   "gender": "f",
+   "age": "kid",
+   "skin": "#f6caa0",
+   "hair": {
+    "style": "ponytail",
+    "color": "#5a3018"
+   },
+   "top": {
+    "type": "hoodie",
+    "color": "#f2c21a"
+   },
+   "bottom": {
+    "type": "skirt",
+    "color": "#2e6ea8"
+   },
+   "shoes": "#d8302a",
+   "bow": "#d8302a"
+  }
+ },
+ "lines": [
+  {
+   "text": "Yağmurdan sonra Elif çizmesini giyecekti ki, içinden minicik bir ses geldi: Vak!",
+   "speaker": "none",
+   "scene": {
+    "custom": "s1Boot",
+    "cam": {
+     "zoom": [
+      1.0,
+      1.06
+     ]
+    }
+   }
+  },
+  {
+   "text": "Çizmeden sarı, tüylü bir ördek yavrusu çıktı. Fırtınada ailesini kaybetmişti.",
+   "speaker": "none",
+   "scene": {
+    "custom": "s2Out",
+    "cam": {
+     "zoom": [
+      1.0,
+      1.06
+     ]
+    }
+   }
+  },
+  {
+   "text": "Elif ona Pıtır adını verdi. Yerdeki beyaz tüyleri takip ettiler. Bir, iki, üç!",
+   "speaker": "none",
+   "scene": {
+    "custom": "s3Feathers",
+    "cam": {
+     "zoom": [
+      1.0,
+      1.06
+     ]
+    }
+   }
+  },
+  {
+   "text": "Tüyler onları bir dereye getirdi. Elif, Pıtır'ı avucuna aldı ve taştan taşa geçti.",
+   "speaker": "none",
+   "scene": {
+    "custom": "s4Stones",
+    "cam": {
+     "zoom": [
+      1.0,
+      1.06
+     ]
+    }
+   }
+  },
+  {
+   "text": "Karşılarında pırıl pırıl bir göl vardı. Sazların arasından bir ses geldi: Vak, vak!",
+   "speaker": "none",
+   "scene": {
+    "custom": "s5Lake",
+    "cam": {
+     "zoom": [
+      1.0,
+      1.06
+     ]
+    }
+   }
+  },
+  {
+   "text": "Anne ördek ve yavruları! Bir, iki, üç, dört, beş... Ve altıncısı, Pıtır!",
+   "speaker": "none",
+   "scene": {
+    "custom": "s6Count",
+    "cam": {
+     "zoom": [
+      1.0,
+      1.06
+     ]
+    }
+   }
+  },
+  {
+   "text": "Ertesi sabah kapıda yine bir ses vardı. Pıtır, bütün ailesini getirmişti!",
+   "speaker": "none",
+   "scene": {
+    "custom": "s7Morning",
+    "cam": {
+     "zoom": [
+      1.0,
+      1.06
+     ]
+    }
+   }
+  }
+ ],
+ "render_fps": 30
+}

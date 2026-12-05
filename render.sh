@@ -4,7 +4,8 @@ cd "$(dirname "$0")"
 for s in "$@"; do st=$(date +%s)
   ENG=$(python3 -c "import json;print(json.load(open('public/${s}_tl.json')).get('engine') or '')")
   if [ "$ENG" = "mult" ]; then
-    node mult/render.mjs public/${s}_tl.json out/${s}_raw.mp4 60 2 || exit 1
+    FPS=$(python3 -c "import json;print(json.load(open('src/story/${s}.json')).get('render_fps') or 60)")
+    node mult/render.mjs public/${s}_tl.json out/${s}_raw.mp4 $FPS 2 || exit 1
     AUD=$(python3 -c "import json;print(json.load(open('public/${s}_tl.json'))['audio'])")
     ffmpeg -y -loglevel error -i out/${s}_raw.mp4 -i public/$AUD -map 0:v -map 1:a -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest out/$s.mp4 || exit 1
   else
