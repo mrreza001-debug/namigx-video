@@ -1,0 +1,56 @@
+name: mon
+on:
+  push:
+    paths: ['jobs/mon.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [short,s1,s2,s3,s4,s5,s6,s7,s8]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KEY: ci-local-only-key-not-secret-9f3b2c71a8e4d6
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - name: start VoiceStudio (CPU docker)
+        run: |
+          for n in 1 2 3 4 5; do docker pull -q ghcr.io/debpalash/voicestudio:stable && break; sleep 30; done
+          docker run -d --name vs -p 127.0.0.1:3900:3900 -e OMNIVOICE_API_KEY=$KEY -e OMNIVOICE_ANALYTICS_DISABLED=1 \
+            -e OMNIVOICE_DATA_DIR=/app/omnivoice_data -v vsdata:/app/omnivoice_data ghcr.io/debpalash/voicestudio:stable
+          for i in $(seq 1 90); do curl -sf http://127.0.0.1:3900/health && break; sleep 5; done; echo
+      - name: install VoxCPM2 (apache-2.0)
+        run: |
+          P="python3 -m pip install -q --break-system-packages"
+          docker exec -u root vs sh -c "$P 'voxcpm>=2.0.3' || python3 -m pip install -q 'voxcpm>=2.0.3'" 2>&1 | tail -3
+          docker restart vs; for i in $(seq 1 90); do curl -sf http://127.0.0.1:3900/health >/dev/null && break; sleep 5; done
+          mkdir -p out; curl -s -H "Authorization: Bearer $KEY" http://127.0.0.1:3900/engines > out/engines.json; python3 -c "
+          import json;d=json.load(open('out/engines.json'));rows=d.get('tts',d) if isinstance(d,dict) else d
+          print(json.dumps(rows)[:3000])"
+      - name: narrate + word timings
+        run: |
+          mkdir -p out; python3 vs_tts.py jobs/mon_${{ matrix.part }}.json out/voice.wav $KEY
+          [ "${{ matrix.part }}" = short ] || exit 0
+          python3 -m pip install -q faster-whisper
+          python3 - <<'PY'
+          import json
+          from faster_whisper import WhisperModel
+          m = WhisperModel('medium', device='cpu', compute_type='int8')
+          import subprocess, numpy as np
+          au = np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i','out/voice.wav','-ac','1','-ar','16000','-f','f32le','-']), dtype=np.float32)
+          segs, _ = m.transcribe(au, language='tr', word_timestamps=True, condition_on_previous_text=False)
+          json.dump([[w.word.strip(), w.start, w.end] for s in segs for w in s.words], open('out/words.json', 'w'), ensure_ascii=False)
+          PY
+      - name: publish
+        if: always()
+        run: |
+          cp tmp/vs/*_n.wav out/ 2>/dev/null || true
+          gh release create "mon-${{ github.run_id }}-${{ matrix.part }}" out/* --title mon-${{ matrix.part }} --notes "Mon 7 Dec narration" --latest=false
