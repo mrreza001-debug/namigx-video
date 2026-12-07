@@ -1,0 +1,48 @@
+name: d3
+on:
+  push:
+    paths: ['jobs/d3.txt']
+  workflow_dispatch:
+    inputs:
+      parts:
+        default: '["d2_short"]'
+permissions:
+  contents: write
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(github.event_name == 'workflow_dispatch' && github.event.inputs.parts || '["d2_short"]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KEY: ci-local-only-key-not-secret-9f3b2c71a8e4d6
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: install VoxCPM2 direct
+        run: |
+          python3 -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install -q voxcpm soundfile numpy
+          mkdir -p out
+      - name: narrate + word timings
+        run: |
+          mkdir -p out; python3 vox_tts.py jobs/${{ matrix.part }}.json out/voice.wav
+          [ "${{ matrix.part }}" = d2_short ] || exit 0
+          python3 -m pip install -q faster-whisper
+          python3 - <<'PY'
+          import json
+          from faster_whisper import WhisperModel
+          m = WhisperModel('medium', device='cpu', compute_type='int8')
+          import subprocess, numpy as np
+          au = np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i','out/voice.wav','-ac','1','-ar','16000','-f','f32le','-']), dtype=np.float32)
+          segs, _ = m.transcribe(au, language='tr', word_timestamps=True, condition_on_previous_text=False)
+          json.dump([[w.word.strip(), w.start, w.end] for s in segs for w in s.words], open('out/words.json', 'w'), ensure_ascii=False)
+          PY
+      - name: publish
+        if: always()
+        run: |
+          cp tmp/vs/*_n.wav out/ 2>/dev/null || true
+          gh release create "d3-${{ github.run_id }}-${{ matrix.part }}" out/* --title mon-${{ matrix.part }} --notes "Mon 7 Dec narration" --latest=false
