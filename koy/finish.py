@@ -30,8 +30,8 @@ else:                      # finish.py audio VOICEDIR (n.mp3 k.mp3 b.mp3 q.mp3) 
         raw=subprocess.run(['ffmpeg','-loglevel','error','-ss',str(a),'-t',str(b-a),'-i',f'{sys.argv[2]}/{f}.mp3','-f','f32le','-ac','1','-ar',str(sr),'-'],capture_output=True,check=True).stdout
         x=np.frombuffer(raw,np.float32).copy(); n=int(.02*sr); x[:n]*=np.linspace(0,1,n); x[-n:]*=np.linspace(1,0,n); add(x,at)
     t=np.arange(int(.25*sr))/sr
-    knock=(np.sin(2*np.pi*165*t)*np.exp(-t*28)+rng.standard_normal(len(t))*np.exp(-t*90)*.5).astype(np.float32)
-    for k in (9.65,10.05,10.45): add(knock,k,.8)
+    knock=(sum(g*np.sin(2*np.pi*f*t)*np.exp(-t*d) for f,g,d in ((170,.8,30),(620,.45,22),(1430,.3,18),(2380,.18,26)))+rng.standard_normal(len(t))*np.exp(-t*160)*.5).astype(np.float32)
+    for k in (9.65,10.05,10.45): add(knock,k,.6)
     step=(rng.standard_normal(int(.09*sr))*np.exp(-np.arange(int(.09*sr))/sr*55)).astype(np.float32)
     step=np.convolve(step,np.ones(14)/14,'same').astype(np.float32)
     for k in np.concatenate([np.arange(4.3,8.9,.5),np.arange(25.1,27.4,.42)]): add(step,k,.5)

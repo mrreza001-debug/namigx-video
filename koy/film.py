@@ -9,7 +9,42 @@ vill=base[base.index("def jar(p,s,m):"):base.index("protos=[]")]
 head_=head_.replace("ico((0,-.47,-.275),(.11,.03,.032),dark,2)","ico((0,-.47,-.275),(.11,.03,.032),dark,2)")
 head_=head_.replace("    new=[o for o in S.collection.objects if o not in before]","""    for s_ in (-1,1): ico((s_*.22,-.18,-2.40),(.15,.30,.10),fur,3)
     new=[o for o in S.collection.objects if o not in before]""")
+FACE={}
+def R(a,b):
+    global head_
+    assert a in head_,a; head_=head_.replace(a,b,1)
+R("ico((s*.27,-.35,-.04),(.15,.12,.105),skin)","ico((s*.27,-.35,-.04),(.15*FACE['cheek'],.12*FACE['cheek'],.105),skin)")
+R("ico((s*.075,-.535,-.115),(.062,.062,.05),skin)","ico((s*.075*FACE['nose'],-.535,-.115),(.062*FACE['nose'],.062,.05*FACE['nose']),skin)")
+R("[(0,-.47,.17),(0,-.56,.02),(0,-.62,-.09)],[.045,.045,.07]","[(0,-.47,.17),(0,-.56-.05*FACE['hook'],.02),(0,-.62*FACE['long'],-.09)],[.045,.045*FACE['nose'],.07*FACE['nose']]")
+R("ico((0,-.6,-.095),(.075,.07,.062),skin)","ico((0,-.6*FACE['long'],-.095),(.075*FACE['nose'],.07*FACE['nose'],.062*FACE['nose']),skin)")
+R("random.random()<.075","random.random()<.075*FACE['dense']")
+R("random.uniform(.1,.26)+max(0,-c.z-.35)*.7","(random.uniform(.1,.26)+max(0,-c.z-.35)*.7)*FACE['beard']")
+R("if abs(i)<4: ico((i*.02,-.50+.0017*i*i,-.297),(.0092,.01,.013),teeth,2)","if abs(i)<4: ico((i*.02,-.50+.0017*i*i,-.297),(.0092,.01,.013),teeth,2)['jaw']=1")
+R("[.008,.026,.029,.026,.008],lip)","[.008,.026,.029,.026,.008],lip)['jaw']=1")
+shape="""    for o in [o for o in S.collection.objects if o not in before and o not in done]:
+        l=o.location; o.location=(l.x*FACE['w'],l.y,l.z*FACE['h']); k=o.scale; o.scale=(k.x*FACE['w'],k.y,k.z*FACE['h'])
+    done=set(S.collection.objects)
+"""
+R("    # kavuk","    done=set()\n"+shape+"    # kavuk")
+R("    # entari",shape.replace("FACE['h']","1")+"    # entari")
 exec(head_); exec(mid); exec(vill)
+woods={'bal':skin,'ceviz':mat('s2',(.09,.035,.012),(.22,.095,.035),.5,2.2,(7,7,1.1),.14),
+ 'kayin':mat('s3',(.45,.24,.12),(.70,.45,.25),.5,2.2,(7,7,1.1),.1),'kiraz':mat('s4',(.22,.055,.025),(.45,.15,.07),.45,2.2,(7,7,1.1),.12)}
+beards={'ak':hair,'kir':mat('h2',(.12,.11,.10),(.42,.40,.37),.45,4,(14,14,1.2),.35),
+ 'kara':mat('h3',(.008,.005,.004),(.05,.03,.02),.45,4,(14,14,1.2),.35),'kizil':mat('h4',(.14,.035,.008),(.40,.14,.03),.45,4,(14,14,1.2),.35)}
+def face(w=1,h=1,nose=1,hook=0,long=1,cheek=1,beard=1,dense=1,wood_='bal',col='ak',tall=1):
+    global skin,hair
+    FACE.update(w=w,h=h,nose=nose,hook=hook,long=long,cheek=cheek,beard=beard,dense=dense,tall=tall)
+    skin=woods[wood_]; hair=beards[col]
+FACES={'bakkal':dict(w=1.14,h=.94,nose=1.4,cheek=1.15,beard=.75,wood_='kiraz',col='kir'),
+ 'koylu':dict(w=.88,h=1.07,nose=.95,hook=1,cheek=.8,beard=1.25,wood_='bal',col='ak'),
+ 'kadi':dict(w=1.0,h=1.08,nose=1.1,long=1.05,beard=1.7,dense=1.25,wood_='kayin',col='ak'),
+ 'c1':dict(w=.92,h=.96,nose=.75,beard=.35,wood_='kayin',col='kara'),
+ 'c2':dict(w=1.1,h=1.04,nose=1.5,hook=.6,beard=1.0,wood_='ceviz',col='kara'),
+ 'c3':dict(w=.86,h=1.1,nose=1.2,long=1.08,cheek=.7,beard=.2,dense=.5,wood_='bal',col='kizil'),
+ 'c4':dict(w=1.16,h=.92,nose=.9,cheek=1.35,beard=.55,wood_='bal',col='kir'),
+ 'c5':dict(w=.95,h=1.0,nose=1.05,beard=1.4,wood_='ceviz',col='ak')}
+eyes=None
 from mathutils import Vector as V
 
 def group(fn):
@@ -40,23 +75,22 @@ blk2=mat('ashlar2',(.30,.25,.18),(.48,.42,.31),.85,3,(1,1,2),.7)
 # ---------- characters (all with the same detail as the main man) ----------
 def man(robe,wrap):
     return old_man((0,0,0),0,robe,wrap)
-def man_coll(robe,wrap):
-    def f():
-        old_man((0,0,0),0,robe,wrap)
-    return coll(f)
-crowd=[man_coll(redv,linen),man_coll(cloth,linen),man_coll(fur,redv)]
+def man_coll(robe,wrap,who):
+    face(**FACES[who])
+    return coll(lambda: old_man((0,0,0),0,robe,wrap))
+crowd=[man_coll(redv,linen,'c1'),man_coll(cloth,linen,'c2'),man_coll(fur,redv,'c3'),man_coll(robe1,redv,'c4'),man_coll(linen,cloth,'c5')]
 
-def speaker(robe,wrap):
+def speaker(robe,wrap,who):
+    face(**FACES[who])
     before=set(S.collection.objects); e=man(robe,wrap)
     jaw=[]
     for o in S.collection.objects:
-        if o in before or o==e: continue
-        if o.type=='CURVE' and o.data.materials[0]==lip and o.data.splines[0].bezier_points[2].co.z<-.28: jaw.append(o)
-        if o.type=='MESH' and o.data.materials[0]==teeth and o.location.z<-.28: jaw.append(o)
+        if o not in before and o.get('jaw'): jaw.append(o)
     return e,[(o,o.location.copy()) for o in jaw]
-grocer,gjaw=speaker(robe1,linen)
-seller,sjaw=speaker(cloth,redv)
-kadi,kjaw=speaker(fur,linen)
+grocer,gjaw=speaker(robe1,linen,'bakkal')
+seller,sjaw=speaker(cloth,redv,'koylu')
+kadi,kjaw=speaker(fur,linen,'kadi')
+face()
 def talk(jaw,a):
     for o,l in jaw: o.location=l+V((0,0,-.045*a))
 
@@ -107,7 +141,7 @@ stalls=[coll(lambda k=k,c=c: stall(k,c)) for k,c in (('sebze',cuc),('elma',redv)
 def vendor(x,y,rz,k,who):
     put(stalls[k],(x,y,-2.4),rz)
     back=V((-math.sin(rz),math.cos(rz),0))*.85
-    put(crowd[who%3],(x+back.x,y+back.y,-.0-.02),rz)
+    put(crowd[who%5],(x+back.x,y+back.y,-.0-.02),rz)
 
 # ---------- labyrinth market: winding lane x(y) ----------
 def lane(y): return 2.4*math.sin(y*.23)+.8*math.sin(y*.61)
@@ -123,7 +157,7 @@ for k,y in enumerate((4.5,8,11.5,15,18.5,22,26,30)):
     side=-1 if k%2 else 1
     vendor(lane(y)+side*2.35,y,-side*math.pi/2,k%4,k)
 for k,(dy,dx) in enumerate(((6,1.8),(19.5,-1.8),(13.5,1.8),(18,-1.7),(21,1.1),(24,-.4),(33,.6),(37,-.9))):
-    put(crowd[k%3],(lane(dy)+dx,dy,-.02),random.uniform(-1.2,1.2),random.uniform(.9,1.0))
+    put(crowd[k%5],(lane(dy)+dx,dy,-.02),random.uniform(-1.2,1.2),random.uniform(.9,1.0))
 # lane-end houses close the view so it reads as a maze
 for y,dx in ((20,5.5),(34,-4.5),(40,0),(40,3.5),(40,-7)):
     put(protos[int(y+dx)%6],(lane(y)+dx,y+2,-2.4),0,1.2)
@@ -242,11 +276,72 @@ for x in (-.55,.55):
     for y in (-.3,.3): tube([(home+.55+x,-.75+y,-2.4),(home+.55+x,-.75+y,-1.88)],[.05,.065],wood)
 ico((home+.8,-.8,-1.74),(.26,.26,.06),copper,4); ico((home+.35,-.75,-1.74),(.22,.2,.045),linen,3)
 home_butter=group(lambda: box((0,0,0),(.24,.18,.14),butter,.035))
-court=200; room(court)
-box((court,1.5,-2.15),(3.4,1.7,.5),wood,.05); rug((court,1.4,-1.88),3.2,1.5)
-box((court,.55,-1.75),(1.3,.4,.55),wood,.04); box((court,.55,-1.46),(1.4,.5,.04),car2,.01)
-box((court-.3,.45,-1.42),(.4,.3,.05),linen,.005); tube([(court+.2,.45,-1.43),(court+.2,.45,-1.3)],[.06,.045],copper); tube([(court+.2,.45,-1.3),(court+.34,.4,-1.0)],[.008,.002],linen,2)
-for k,x in enumerate((-2.6,2.0,2.9)): put(crowd[k],(court+x,1.7,.0),(-.35 if x>0 else .35),.92)
+box((home,-1.0,2.0),(9,7.6,.18),wood,.02)
+for k in range(-8,9): box((home+k*.52,-1.0,1.88),(.07,7.6,.05),dark,.01)
+for y in (-2.6,-.6,1.4): box((home,y,1.78),(8.6,.26,.24),wood,.04)
+box((home,-8.3,-.3),(9,.2,4.8),plaster,.02)
+for x in (-4,4): box((home+x,-5,-.3),(.2,6.6,4.8),plaster,.02)
+box((home,-5,-2.5),(9,7,.19),wood,0)
+court=200
+marble=mat('marble',(.52,.47,.40),(.80,.75,.66),.15,1.2,(1,1,1),.03)
+marble2=mat('marble2',(.10,.035,.025),(.28,.11,.07),.15,1.5,(1,1,1),.03)
+teal=mat('teal',(.01,.12,.13),(.03,.28,.28),.3,6,(1,1,1),.05)
+box((court,1,-2.55),(30,42,.2),marble2,0)
+for i in range(-7,7):
+    for j in range(-10,10):
+        if (i+j)%2==0: box((court+i*2+1,j*2+2,-2.44),(1.96,1.96,.03),marble,.01)
+for x in (-14,14): box((court+x,1,4),(.4,42,13),plaster,0)
+for y in (-19.5,21.5): box((court,y,4),(29,.4,13),plaster,0)
+box((court,1,10.6),(29,42,.3),wood,0)
+for y in range(-18,22,4): box((court,y,10.2),(28,.45,.5),wood,.06)
+for x in range(-12,13,4): box((court+x,1,10.15),(.3,41,.35),wood,.05)
+def arch(cx_,y,z,r,m_,th,axis='x'):
+    pts=[]
+    for a in range(13):
+        u=-r*math.cos(a/12*math.pi); h=r*math.sin(a/12*math.pi)*(1+.28*math.sin(a/12*math.pi)**6)
+        pts.append((cx_+u,y,z+h) if axis=='x' else (cx_,y+u,z+h))
+    tube(pts,[th]*13,m_,6)
+def column(x,y):
+    box((x,y,-2.1),(1.1,1.1,.6),marble,.06)
+    tube([(x,y,-1.8),(x,y,3.6)],[.38,.33],marble,12)
+    for z,r in ((-1.75,.48),(3.55,.44),(3.8,.54)): tube([(x,y,z),(x,y,z+.18)],[r,r],gold,10)
+    box((x,y,4.15),(1.1,1.1,.3),marble,.05)
+for x in (-10.5,10.5):
+    for y in (-15,-9,-3,3,9,15,21): column(court+x,y)
+    for y in (-12,-6,0,6,12,18):
+        arch(court+x,y,4.2,3.0,marble,.24,'y'); arch(court+x,y,4.2,2.7,marble2,.1,'y')
+for sx in (-13.75,13.75):
+    for y in (-12,-6,0,6,12,18):
+        box((court+sx,y,.8),(.1,2.0,3.6),teal,.02); ico((court+sx,y,2.6),(.06,1.0,1.2),teal,4); arch(court+sx*.99,y,2.6,1.2,gold,.1,'y')
+for y in (21.2,-19.2):
+    for x in (-8,0,8):
+        box((court+x,y,2.0),(3.2,.1,5.0),teal,.02); ico((court+x,y,4.5),(1.6,.06,1.8),teal,4); arch(court+x,y,4.5,1.85,gold,.15)
+    box((court,y,7.6),(27.6,.12,.5),gold,.02)
+# raised dais, throne, writing desk
+box((court,16.5,-2.05),(16,8,.7),marble,.08); box((court,17,-1.5),(12,6.6,.45),marble,.08)
+box((court,11.9,-2.25),(10,.9,.3),marble,.05)
+rug((court,15.0,-1.26),9,3.6)
+box((court,15.6,.5),(3.2,.4,3.6),wood,.1); arch(court,15.5,2.3,1.6,gold,.17); box((court,15.35,.3),(2.5,.1,2.8),car1,.03)
+for x in (-1.7,1.7): tube([(court+x,15.5,-1.3),(court+x,15.5,2.4)],[.16,.14],gold,10); ico((court+x,15.5,2.6),(.24,.24,.28),gold)
+box((court,12.95,-.95),(3.0,.7,.9),wood,.06); box((court,12.95,-.47),(3.2,.85,.06),car2,.01)
+for k in range(-2,3): box((court+k*.55,12.57,-.95),(.42,.03,.6),gold if k==0 else wood,.02)
+box((court-.7,12.85,-.40),(.7,.45,.08),linen,.01); tube([(court+.8,12.9,-.44),(court+.8,12.9,-.24)],[.11,.08],copper); tube([(court+.8,12.9,-.24),(court+1.05,12.8,.35)],[.014,.003],linen,2)
+for x,rz,who in ((-4.3,.25,0),(3.9,-.2,4),(6.0,-.4,1)): put(crowd[who],(court+x,13.6,1.1),rz,.98)
+# the two wooden stands the parties speak from, 5 m apart, 10 m from the kadi
+def stand(x,y):
+    box((x,y,-1.78),(2.3,.28,.2),wood,.05); box((x,y,-2.34),(2.4,.45,.14),wood,.03)
+    for k in range(-4,5): tube([(x+k*.25,y,-2.3),(x+k*.25,y,-2.05),(x+k*.25,y,-1.85)],[.05,.09,.05],wood,6)
+    for sx_ in (-1.15,1.15): tube([(x+sx_,y,-2.4),(x+sx_,y,-1.6)],[.1,.09],wood,8); ico((x+sx_,y,-1.5),(.13,.13,.15),gold)
+for x in (-5,5): stand(court+x,-5.0)
+rug((court,3.5,-2.4),4.0,15)
+for x in (-7.5,7.5):
+    for y in (-6,3,12):
+        tube([(court+x,y,-2.4),(court+x,y,-.2)],[.16,.07],brass,8); lamp(court+x,y,-.1,60)
+for x,y,e,sz in ((0,-8,1400,7),(0,6,2200,8),(0,13,900,5)):
+    light_=bpy.data.lights.new('hall','AREA'); light_.energy=e; light_.size=sz; light_.color=(1,.82,.6)
+    o=bpy.data.objects.new('hall',light_); S.collection.objects.link(o); o.location=(court+x,y,9.5)
+l_=bpy.data.lights.new('front','AREA'); l_.energy=260; l_.size=3; l_.color=(1,.88,.7)
+o=bpy.data.objects.new('front',l_); S.collection.objects.link(o); o.location=(court,8,2.5); o.rotation_euler=(math.radians(-80),0,0)
 
 # ---------- POV hands, sun, lights ----------
 def povhands():
@@ -264,9 +359,15 @@ def knockhand():
         P+=[tube([(x,.1,0),(x,.22,.0),(x,.19,-.09),(x,.1,-.09)],[.038,.036,.03,.024],skin), ico((x,.22,0),(.036,.036,.036),skin,2)]
     P.append(tube([(-.1,.02,-.02),(-.12,.1,-.09),(-.04,.12,-.12)],[.05,.04,.03],skin))
     fuse(P,skin,.008)
-    tube([(0,0,0),(0,-.28,-.03)],[.095,.12],skin); tube([(0,-.25,-.03),(.22,-.55,-.28),(.5,-.8,-.7)],[.11,.13,.15],bpy.data.materials['cloth'])
+    tube([(0,0,0),(0,-.28,-.03)],[.095,.12],skin); tube([(0,-.25,-.03),(0,-.6,-.17),(-.04,-1.0,-.5)],[.11,.13,.16],bpy.data.materials['cloth'])
 khand=group(knockhand)
-door_set=put(protos[1],(60,0,-2.4),0)
+ring_=ring
+ring=lambda *a: None
+wm_=bpy.data.materials['w1']
+door_set=group(lambda: house(2.7,2.7,wm_)); door_set.location=(60,0,-2.4)
+ring=ring_
+knocker=group(lambda: tube([(.14*math.sin(a/16*math.tau),0,-.14+.14*math.cos(a/16*math.tau)) for a in range(17)],[.024]*17,iron,8))
+PIV=V((60-2.7*.22+.2,-.945,-1.58))
 box((60,3,-2.52),(14,10,.2),bpy.data.materials['w0'],0)
 for x in (-3.1,3.1): put(protos[3],(60+x,.1,-2.4),0)
 
@@ -279,8 +380,8 @@ def light(kind,rot,e,col,loc=(0,0,0),size=1):
 light('SUN',(math.radians(50),0,math.radians(32)),3.8,(1,.76,.48))
 light('AREA',(math.radians(75),0,math.radians(-45)),40,(.65,.75,1),(-2.4,-2.8,.4),2)
 light('AREA',(math.radians(80),0,0),30,(1,.8,.55),(.3,-4,-.6),1.5)
-for ox in (100,200):
-    light('AREA',(math.radians(68),0,math.radians(30)),140,(1,.82,.6),(ox+2,-3,1.2),2.5)
+for ox in (100,):
+    light('AREA',(math.radians(68),0,math.radians(30)),230,(1,.82,.6),(ox+2,-3,1.2),2.5)
     light('AREA',(math.radians(70),0,math.radians(-55)),45,(.6,.7,1),(ox-3,-2,.2),2)
 w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True
 nt=w.node_tree; bg=nt.nodes['Background']
@@ -308,7 +409,7 @@ def pose(t):
     for e in (grocer,seller,kadi): e.rotation_euler=(0,0,0); e.scale=(1,1,1)
     grocer.location=(0,0,0); seller.location=(-30,0,0); kadi.location=(court,1.45,.35)
     pov.location=(0,0,-80); pov.rotation_euler=(0,0,0); khand.location=(0,0,-90)
-    home_butter.location=(0,0,-70); scale(0,0); butter_.location=(0,0,-60)
+    knocker.location=PIV; knocker.rotation_euler=(0,0,0); home_butter.location=(0,0,-70); scale(0,0); butter_.location=(0,0,-60)
     talk(gjaw,mouth('b',t)); talk(sjaw,mouth('s',t)); talk(kjaw,mouth('k',t))
     br=math.sin(t*2.1)*.008
     if t<4.2:            # at home: wrapping the butter
@@ -328,12 +429,17 @@ def pose(t):
         hz=V((-math.sin(cam.rotation_euler.z),math.cos(cam.rotation_euler.z),0))
         pov.location=p+hz*1.75+V((0,0,.55+bob*.5))
         pov.rotation_euler=(0,0,cam.rotation_euler.z+math.pi); pov.location=p+hz*.55+V((0,0,.55+bob*.5))
-    elif t<11.4:         # knocking on the door
+    elif t<11.4:         # grabs the ring and clanks it, seen from the right
+        lift=0
+        for k in (9.65,10.05,10.45):
+            if k-.38<=t<=k: lift=math.sin(math.pi*(t-(k-.38))/.38)
+        ang=1.0*lift
+        knocker.location=PIV; knocker.rotation_euler=(-ang,0,0)
+        low=PIV+V((0,-.28*math.sin(ang),-.28*math.cos(ang)))
+        reach=sm((t-9.0)/.27)
+        khand.location=low+V((0,-.15,.035))+V((0,-.5*(1-reach),-.15*(1-reach)))
         u=(t-9.0)/2.4
-        dx=60-2.7*.22+.12
-        hit=max(max(0,1-abs(t-k)/.12) for k in (9.65,10.05,10.45))
-        khand.location=(dx-.1,-1.32+.26*hit,-1.35)
-        look(mix((dx+.25,-3.6,-.75),(dx+.15,-3.0,-1.0),u),(dx-.05,-.85,-1.45),42,2.8)
+        look(mix((PIV.x+2.3,-2.7,-1.25),(PIV.x+1.9,-2.45,-1.35),u),(PIV.x,-1.1,-1.72),52,3.2)
     elif t<14.6:         # seller arrives at the grocer
         u=(t-11.4)/3.2
         grocer.location=(.35,0,br); grocer.rotation_euler=(0,0,-.35)
@@ -360,27 +466,27 @@ def pose(t):
         for e,dx,ph in ((grocer,-.55,0),(seller,.75,1.6)):
             e.location=(lane(y)+dx,y,abs(math.sin(t*7+ph))*.08); e.rotation_euler=(.05,.03*math.sin(t*7+ph),math.pi*0+.1*math.sin(t+ph))
         look((lane(y-5.2)+.2,y-5.4,.15),(lane(y),y,-.75),35,2.4)
-    elif t<32.3:         # the kadi asks
-        u=(t-27.5)/4.8
-        kadi.location=(court,1.45,.35+br); kadi.rotation_euler=(.04*mouth('k',t),0,.08*math.sin(t*1.3))
-        grocer.location=(court-1.9,-.6,0); grocer.rotation_euler=(0,0,1.1)
-        seller.location=(court+1.9,-.6,0); seller.rotation_euler=(0,0,-1.1)
-        look(mix((court+.4,-8.8,.9),(court,-4.4,.35),u),(court,1.0,-.35),40,2.2)
     elif t<41.0:
-        seller.location=(court+.55,-.5,br); seller.rotation_euler=(.03*math.sin(t*2.6),0,-.45+.12*math.sin(t*1.9))
-        grocer.location=(court-1.55,.1,0); grocer.rotation_euler=(0,0,.8)
-        if t<37.9 or t>=40.2:
-            look(mix((court-1.1,-4.8,.15),(court-.4,-3.5,.1),(t-32.3)/5.6),(court+.45,-.6,-.3),55,2.0)
-        else:            # what he does every day: bread as the weight
-            seller.location=(-1.2,0,br); grocer.location=(-30,0,0)
+        kadi.location=(court,14.1,1.2+br); kadi.rotation_euler=(.05*mouth('k',t),0,.07*math.sin(t*1.3))
+        grocer.location=(court-5,-6,br); grocer.rotation_euler=(0,0,math.pi+.15)
+        seller.location=(court+5,-6,br); seller.rotation_euler=(.03*math.sin(t*2.6),0,math.pi-.15+.1*math.sin(t*1.9))
+        if t<30.0: look(mix((court+.5,-17.5,3.6),(court+.3,-12,2.4),(t-27.5)/2.5),(court,6,-.6),21,5.0)
+        elif t<32.3: look(mix((court-.8,7.5,.9),(court-.3,9.2,1.0),(t-30)/2.3),(court,14,.9),55,2.4)
+        elif t<37.9: look(mix((court+3.0,-.6,.2),(court+4.2,-2.2,.1),(t-32.3)/5.6),(court+5,-6,-.45),52,2.2)
+        elif t<40.2: # what he does every day: bread as the weight
+            seller.location=(-1.2,0,br); seller.rotation_euler=(0,0,0); grocer.location=(-30,0,0)
             scale(.015*math.sin(t*6)*math.exp(-(t-37.9)),0)
             look(mix((1.25,-3.5,-.8),(.8,-2.7,-1.0),(t-37.9)/2.3),(.62,-1.12,-1.38),50,2.4)
+        else: look((court+.2,9,2.6),(court,-6,-.9),22,4.0)
     else:                # the grocer bows his head
         u=(t-41.0)/4.0
         if t<43.0:
-            grocer.location=(court-.2,-.4,-.04*sm(u*2)); grocer.rotation_euler=(.22*sm((t-41.2)/1.2),0,.15)
-            seller.location=(court+1.7,.2,0); seller.rotation_euler=(0,0,-.7)
-            look(mix((court-.6,-4.4,.2),(court-.35,-3.5,.05),(t-41)/2),(court-.2,-.5,-.35),60,2.0)
+            grocer.location=(court-5,-6,-.05*sm(u*2)); grocer.rotation_euler=(-.2*sm((t-41.2)/1.2),0,math.pi+.1)
+            seller.location=(court+5,-6,0); seller.rotation_euler=(0,0,math.pi-.2)
+            kadi.location=(court,14.1,1.2)
+            # front view from the judge's side
+            grocer.rotation_euler=(.22*sm((t-41.2)/1.2),0,math.pi+.1)
+            look(mix((court-3.6,-1.4,.3),(court-4.3,-2.6,.1),(t-41)/2),(court-5,-6,-.45),55,2.2)
         else:
             look(mix((-1.7,-3.3,-.6),(-1.3,-2.6,-.95),(t-43)/2),(-.82,-1.12,-1.55),75,1.8)
 
