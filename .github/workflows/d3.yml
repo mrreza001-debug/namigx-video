@@ -30,7 +30,7 @@ jobs:
       - name: narrate + word timings
         run: |
           mkdir -p out; python3 vox_tts.py jobs/${{ matrix.part }}.json out/voice.wav
-          [ "${{ matrix.part }}" = d2_short ] || exit 0
+          case "${{ matrix.part }}" in *short) ;; *) exit 0;; esac
           python3 -m pip install -q faster-whisper
           python3 - <<'PY'
           import json

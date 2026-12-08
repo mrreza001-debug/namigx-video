@@ -94,5 +94,11 @@
   "text": "Sit down, dear. Some stories are better told with a hot cup of tea.",
   "lang": "en",
   "seed": 1310
+ },
+ "en_finch": {
+  "instruct": "Man, sixty years old, gruff low grumbling voice, grumpy and curt but not mean, natural human speech with real breathing and expression, clear studio microphone",
+  "text": "I never lose anything. Now close my gate when you leave, please.",
+  "lang": "en",
+  "seed": 1311
  }
 }
