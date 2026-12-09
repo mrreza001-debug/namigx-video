@@ -452,7 +452,7 @@ def pose(t):
         d=sm((t-15.0)/1.1)
         tip=.30*sm((t-16.4)/.9)+(.05*math.sin((t-16.4)*9)*math.exp(-(t-16.4)*1.6) if t>16.4 else 0)
         scale(tip,.55*(1-d))
-        if t<17.6: look(mix((1.5,-4.0,-.55),(1.0,-3.4,-.8),u*1.8),(.6,-1.12,-1.38),52,2.4)
+        if t<17.6: look(mix((.95,-3.7,-.6),(.85,-3.4,-.8),u*1.8),(.6,-1.12,-1.38),52,2.4)
         else: look(mix((.7,-3.3,-1.0),(.66,-2.5,-1.05),(t-17.6)/2.4),(.62,-1.12,-1.25),52,2.2)
     elif t<25.0:         # grocer is furious
         u=(t-20.0)/5.0
@@ -502,6 +502,10 @@ a=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 if a[0]=='stills':
     for s in a[1].split(','):
         shot(int(float(s)*FPS),'%s/t_%s.jpg'%(a[2],s),(540,960),12); print('STILL',s,flush=True)
+elif a[0]=='range':   # only the re-shot weighing frames
+    i,n,out=int(a[1]),int(a[2]),a[3]
+    for f in range(351+i,423,n):
+        shot(f,'%s/f_%05d.jpg'%(out,f),(1080,1920),20); print('FRAME',f,flush=True)
 else:   # chunk i of n
     i,n,out=int(a[1]),int(a[2]),a[3]
     for f in range(i,int(END*FPS),n):
