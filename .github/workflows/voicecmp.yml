@@ -1,0 +1,56 @@
+name: voicecmp
+on:
+  push:
+    paths: ['jobs/voicecmp.txt']
+permissions:
+  contents: write
+jobs:
+  cmp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+      - run: mkdir out
+      - name: chatterbox multilingual (reference = erk4)
+        continue-on-error: true
+        run: |
+          pip install -q chatterbox-tts
+          python - <<'PY'
+          import torch, torchaudio as ta
+          from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+          m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+          T = "Uyandım. Parmaklarımı şıklattım ve kahvaltı masasının üstünde, sanki hep oradaymış gibi, sıcak simitler belirdi. Bir an durdum ve güldüm."
+          for name, ref in [("cb_default", None), ("cb_erk4ref", "voices/ref_erk4.wav")]:
+              w = m.generate(T, language_id="tr", **({"audio_prompt_path": ref} if ref else {}))
+              ta.save(f"out/{name}.wav", w, m.sr)
+          PY
+      - name: xtts v2 male speakers
+        continue-on-error: true
+        run: |
+          pip install -q coqui-tts
+          python - <<'PY'
+          import os
+          os.environ["COQUI_TOS_AGREED"]="1"
+          from TTS.api import TTS
+          t = TTS("tts_models/multilingual/multi-dataset/xtts_v2")
+          T = "Uyandım. Parmaklarımı şıklattım ve kahvaltı masasının üstünde, sanki hep oradaymış gibi, sıcak simitler belirdi. Bir an durdum ve güldüm."
+          for s in ["Damien Black","Viktor Eka","Ludvig Milivoj","Baldur Sanjin"]:
+              t.tts_to_file(text=T, speaker=s, language="tr", file_path=f"out/xtts_{s.split()[0]}.wav")
+          PY
+      - name: piper turkish male
+        continue-on-error: true
+        run: |
+          pip install -q piper-tts
+          for v in fettah dfki; do
+            q=medium; [ $v = dfki ] && q=medium
+            base=https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/$v/$q
+            curl -sL -o $v.onnx $base/tr_TR-$v-$q.onnx; curl -sL -o $v.onnx.json $base/tr_TR-$v-$q.onnx.json
+            echo "Uyandım. Parmaklarımı şıklattım ve kahvaltı masasının üstünde, sanki hep oradaymış gibi, sıcak simitler belirdi. Bir an durdum ve güldüm." | python -m piper -m $v.onnx -f out/piper_$v.wav
+          done
+      - run: ls -la out
+      - run: gh release create "voicecmp-${{ github.run_id }}" out/* --title voicecmp --notes "TTS comparison" --latest=false
