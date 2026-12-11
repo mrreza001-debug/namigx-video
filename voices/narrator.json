@@ -136,5 +136,35 @@
  "v2_adam": {
   "file": "voices/v2_adam.wav",
   "text": "Bu benim el yazım. Ama ben böyle bir mektup yazmadım ki."
+ },
+ "gen1": {
+  "instruct": "A Turkish young man, 22 years old, warm, relaxed, friendly conversational voice, natural everyday speech, slight smile, not announcer-like",
+  "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!",
+  "lang": "tr",
+  "seed": 21
+ },
+ "gen2": {
+  "instruct": "A Turkish young woman, 21 years old, bright, cheerful, natural conversational voice, clear and pleasant, like a friend telling a funny story",
+  "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!",
+  "lang": "tr",
+  "seed": 28
+ },
+ "gen3": {
+  "instruct": "A Turkish man, 25 years old, calm, slightly deep and warm voice, natural storyteller, relaxed pace, soft and easy to listen to",
+  "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!",
+  "lang": "tr",
+  "seed": 35
+ },
+ "gen4": {
+  "instruct": "A Turkish woman, 24 years old, soft, warm, calm and intimate voice, natural storytelling, gentle and sincere",
+  "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!",
+  "lang": "tr",
+  "seed": 42
+ },
+ "gen5": {
+  "instruct": "A Turkish man, 23 years old, lively, playful, expressive comedic voice, natural, energetic but not shouting, humorous tone",
+  "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!",
+  "lang": "tr",
+  "seed": 49
  }
 }
