@@ -21,19 +21,16 @@ jobs:
           git clone -q https://github.com/freyavoiceai/FreyaTTS.git
           cd FreyaTTS && pip install -q -r requirements.txt librosa soundfile
           python - <<'PY'
-          import sys, numpy as np, soundfile as sf, librosa, torch
-          sys.path.insert(0,'.')
-          from freya_tts import FreyaTTS
+          import numpy as np, soundfile as sf, librosa
+          from freyatts import FreyaTTS
           m = FreyaTTS.from_pretrained("freyavoice/freya-tts", device="cpu")
           T = "Uyandım. Parmaklarımı şıklattım ve kahvaltı masasının üstünde, sanki hep oradaymış gibi, sıcak simitler belirdi. Bir an durdum ve güldüm. Ama nedense içimde tuhaf bir boşluk vardı."
-          for s in range(1,31):
+          for s in range(1,41):
               try:
-                  w = m.generate(T, seed=s)
-                  w = np.asarray(w.detach().cpu() if hasattr(w,'detach') else w).squeeze()
-                  sr = getattr(m,'sample_rate',48000)
-                  f0,_,_ = librosa.pyin(librosa.resample(w.astype(np.float32),orig_sr=sr,target_sr=16000),fmin=60,fmax=400,sr=16000)
+                  w = np.asarray(m.synthesize(T, steps=32, seed=s)).astype(np.float32).squeeze()
+                  f0,_,_ = librosa.pyin(librosa.resample(w,orig_sr=48000,target_sr=16000),fmin=60,fmax=400,sr=16000)
                   med = float(np.nanmedian(f0))
-                  sf.write(f"../out/freya_s{s}_f{int(med)}.wav", w, sr)
+                  sf.write(f"../out/freya_s{s}_f{int(med)}.wav", w, 48000)
                   print(s, med, flush=True)
               except Exception as e:
                   print("fail", s, repr(e), flush=True)
