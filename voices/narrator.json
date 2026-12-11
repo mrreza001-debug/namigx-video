@@ -110,13 +110,6 @@
   "made_with": "VoxCPM2 voice design at first render, then saved to voices/<key>.wav (Namiq 29 Kas 02:52: Claude seçer)",
   "file": "voices/sinif_erkek.wav"
  },
- "genc_erkek": {
-  "instruct": "Natural warm young Turkish man in his twenties, pleasant clear friendly voice, studio microphone",
-  "seed": 39,
-  "text": "Merhaba, ben buradayım. Bugün her şey çok güzel olacak, inan bana.",
-  "made_with": "VoxCPM2 voice design at first render, then saved to voices/<key>.wav (Namiq 29 Kas 02:52: Claude seçer)",
-  "file": "voices/genc_erkek.wav"
- },
  "en_huss": {
   "instruct": "American young boy narrator, about thirteen years old, high-pitched bright squeaky playful voice, fast energetic funny cartoon delivery, excited and expressive, clear close studio microphone, no background noise",
   "lang": "en",
@@ -137,34 +130,46 @@
   "file": "voices/v2_adam.wav",
   "text": "Bu benim el yazım. Ama ben böyle bir mektup yazmadım ki."
  },
- "gen1": {
-  "instruct": "A Turkish young man, 22 years old, warm, relaxed, friendly conversational voice, natural everyday speech, slight smile, not announcer-like",
+ "erk1": {
+  "instruct": "male, young adult, moderate pitch",
   "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!",
   "lang": "tr",
-  "seed": 21
+  "seed": 31,
+  "engine": "omnivoice"
  },
- "gen2": {
-  "instruct": "A Turkish young woman, 21 years old, bright, cheerful, natural conversational voice, clear and pleasant, like a friend telling a funny story",
+ "erk2": {
+  "instruct": "male, young adult, low pitch",
   "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!",
   "lang": "tr",
-  "seed": 28
+  "seed": 32,
+  "engine": "omnivoice"
  },
- "gen3": {
-  "instruct": "A Turkish man, 25 years old, calm, slightly deep and warm voice, natural storyteller, relaxed pace, soft and easy to listen to",
+ "erk3": {
+  "instruct": "male, young adult, moderate pitch",
   "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!",
   "lang": "tr",
-  "seed": 35
+  "seed": 77,
+  "engine": "omnivoice"
  },
- "gen4": {
-  "instruct": "A Turkish woman, 24 years old, soft, warm, calm and intimate voice, natural storytelling, gentle and sincere",
+ "erk4": {
+  "instruct": "A real Turkish man, 24 years old, speaking casually to a close friend, relaxed and natural, with small breaths and everyday intonation, warm and human, not like a presenter",
   "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!",
   "lang": "tr",
-  "seed": 42
+  "seed": 41,
+  "engine": "voxcpm2"
  },
- "gen5": {
-  "instruct": "A Turkish man, 23 years old, lively, playful, expressive comedic voice, natural, energetic but not shouting, humorous tone",
+ "erk5": {
+  "instruct": "A Turkish man in his early twenties telling a funny story at a tea house, expressive and lively, natural rhythm with slight pauses and smiles, very human and not robotic",
   "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!",
   "lang": "tr",
-  "seed": 49
+  "seed": 52,
+  "engine": "voxcpm2"
+ },
+ "erk6": {
+  "instruct": "A Turkish man, 25 years old, calm deep voice, intimate podcast style, natural pauses, conversational and sincere, very human sounding",
+  "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!",
+  "lang": "tr",
+  "seed": 63,
+  "engine": "voxcpm2"
  }
 }

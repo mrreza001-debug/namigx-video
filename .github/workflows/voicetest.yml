@@ -41,7 +41,7 @@ jobs:
               for sd in [v.get('seed', 11), v.get('seed', 11) + 50]:
                   t = time.time()
                   code = subprocess.run(['curl', '-s', '-o', f'out/{k}.wav', '-w', '%{http_code}', '--max-time', '900', '-H', 'Authorization: Bearer ' + __import__('os').environ['KEY'],
-                      'http://127.0.0.1:3900/generate', '-F', 'text=' + v['text'], '-F', 'language=' + v.get('lang', 'tr'), '-F', 'engine=voxcpm2',
+                      'http://127.0.0.1:3900/generate', '-F', 'text=' + v['text'], '-F', 'language=' + v.get('lang', 'tr'), '-F', 'engine=' + v.get('engine','voxcpm2'),
                       '-F', 'instruct=' + v['instruct'], '-F', f'seed={sd}', '-F', 'effect_preset=raw'], capture_output=True, text=True).stdout
                   print(k, sd, code, round(time.time() - t), 's', flush=True)
                   if code == '200': break
