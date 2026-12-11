@@ -14,28 +14,29 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng libsndfile1 > /dev/null
       - run: mkdir out
-      - name: xtts v2 male speakers
-        continue-on-error: true
+      - name: freya tts small, many seeds
         run: |
-          pip install -q coqui-tts six 'transformers<4.50'
+          git clone -q https://github.com/freyavoiceai/FreyaTTS.git
+          cd FreyaTTS && pip install -q -r requirements.txt librosa soundfile
           python - <<'PY'
-          import os
-          os.environ["COQUI_TOS_AGREED"]="1"
-          from TTS.api import TTS
-          t = TTS("tts_models/multilingual/multi-dataset/xtts_v2")
-          T = "Uyandım. Parmaklarımı şıklattım ve kahvaltı masasının üstünde, sanki hep oradaymış gibi, sıcak simitler belirdi. Bir an durdum ve güldüm."
-          for s in ["Damien Black","Viktor Eka","Ludvig Milivoj","Baldur Sanjin"]:
-              t.tts_to_file(text=T, speaker=s, language="tr", file_path=f"out/xtts_{s.split()[0]}.wav")
+          import sys, numpy as np, soundfile as sf, librosa, torch
+          sys.path.insert(0,'.')
+          from freya_tts import FreyaTTS
+          m = FreyaTTS.from_pretrained("freyavoice/freya-tts", device="cpu")
+          T = "Uyandım. Parmaklarımı şıklattım ve kahvaltı masasının üstünde, sanki hep oradaymış gibi, sıcak simitler belirdi. Bir an durdum ve güldüm. Ama nedense içimde tuhaf bir boşluk vardı."
+          for s in range(1,31):
+              try:
+                  w = m.generate(T, seed=s)
+                  w = np.asarray(w.detach().cpu() if hasattr(w,'detach') else w).squeeze()
+                  sr = getattr(m,'sample_rate',48000)
+                  f0,_,_ = librosa.pyin(librosa.resample(w.astype(np.float32),orig_sr=sr,target_sr=16000),fmin=60,fmax=400,sr=16000)
+                  med = float(np.nanmedian(f0))
+                  sf.write(f"../out/freya_s{s}_f{int(med)}.wav", w, sr)
+                  print(s, med, flush=True)
+              except Exception as e:
+                  print("fail", s, repr(e), flush=True)
           PY
-      - name: piper turkish male
-        continue-on-error: true
-        run: |
-          pip install -q piper-tts
-          for v in tr_TR-fettah-medium tr_TR-dfki-medium; do
-            python -m piper.download_voices $v || true
-            echo "Uyandım. Parmaklarımı şıklattım ve kahvaltı masasının üstünde, sanki hep oradaymış gibi, sıcak simitler belirdi. Bir an durdum ve güldüm." | python -m piper -m $v -f out/piper_$v.wav || true
-          done
       - run: ls -la out
-      - run: gh release create "voicecmp-${{ github.run_id }}" out/* --title voicecmp --notes "TTS comparison" --latest=false
+      - run: gh release create "voicecmp-${{ github.run_id }}" out/* --title voicecmp --notes "freya seeds" --latest=false
