@@ -1,0 +1,31 @@
+name: vox2
+on:
+  push:
+    paths: ['jobs/vox2/*.json']
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.l.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: l
+        run: echo "jobs=$(git diff --name-only HEAD~1 HEAD -- jobs/vox2 | grep json | xargs -n1 basename | sed 's/.json//' | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
+  tts:
+    needs: list
+    strategy: { fail-fast: false, matrix: { job: '${{ fromJson(needs.list.outputs.jobs) }}' } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: |
+          python3 -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install -q voxcpm soundfile numpy faster-whisper pyloudnorm
+      - run: python3 vox2.py jobs/vox2/${{ matrix.job }}.json out
+      - if: always()
+        run: cd out && zip -q -r ../${{ matrix.job }}.zip . && cd .. && gh release create "vox2-${{ matrix.job }}-${{ github.run_id }}" ${{ matrix.job }}.zip --title "vox2 ${{ matrix.job }}" --notes "vox2" --latest=false

@@ -1,0 +1,58 @@
+{
+"ref": "voices/namiq_tr_ref_raw.wav",
+"lang": "tr",
+"lines": [
+{
+"style": "calm, low, mysterious narration",
+"text": "Bu istasyon yıllardır terk edilmiş."
+},
+{
+"style": "quiet, tense, slow",
+"text": "Ama bu gece... raylardan bir ses geliyor."
+},
+{
+"style": "surprised, tense",
+"text": "Bomboş bir tren, yavaşça perona yanaşıyor."
+},
+{
+"style": "serious, steady",
+"text": "Ben bu istasyonun gece bekçisiyim. Ekrandaki tarihe bakıyorum."
+},
+{
+"style": "whispering, disbelief",
+"text": "Yarının tarihi."
+},
+{
+"style": "cautious, slow, quiet",
+"text": "İçeri giriyorum. Her şey normal görünüyor."
+},
+{
+"style": "uneasy, low voice",
+"text": "Ama her koltukta bir fotoğraf var. Kayıp insanların fotoğrafları."
+},
+{
+"style": "shocked, breathless",
+"text": "Ve sonra... kendi fotoğrafımı buluyorum."
+},
+{
+"style": "whispering, tense",
+"text": "Arkasında bir not var: Trenin gitmesine izin verme."
+},
+{
+"style": "urgent, panicked, fast",
+"text": "Kapıya koşuyorum. Bütün kapılar kapanıyor!"
+},
+{
+"style": "fearful, short breath",
+"text": "Tren hareket ediyor."
+},
+{
+"style": "slow, chilling",
+"text": "Camdan perona bakıyorum. Perondaki bekçi... benim."
+},
+{
+"style": "soft, smiling whisper",
+"text": "Sonunda geldin."
+}
+]
+}

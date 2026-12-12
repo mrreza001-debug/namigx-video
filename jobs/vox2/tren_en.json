@@ -1,0 +1,58 @@
+{
+"ref": "voices/namiq_en_ref_raw.wav",
+"lang": "en",
+"lines": [
+{
+"style": "calm, low, mysterious narration",
+"text": "This station has been abandoned for years."
+},
+{
+"style": "quiet, tense, slow",
+"text": "But tonight... a sound is coming from the tracks."
+},
+{
+"style": "surprised, tense",
+"text": "A completely empty train slowly pulls into the platform."
+},
+{
+"style": "serious, steady",
+"text": "I'm the night keeper of this station. I look at the date on the display."
+},
+{
+"style": "whispering, disbelief",
+"text": "Tomorrow's date."
+},
+{
+"style": "cautious, slow, quiet",
+"text": "I step inside. Everything looks normal."
+},
+{
+"style": "uneasy, low voice",
+"text": "But on every seat, there's a photograph. Photographs of missing people."
+},
+{
+"style": "shocked, breathless",
+"text": "And then... I find my own photograph."
+},
+{
+"style": "whispering, tense",
+"text": "There's a note on the back: Do not let the train leave."
+},
+{
+"style": "urgent, panicked, fast",
+"text": "I run for the door. Every door slams shut!"
+},
+{
+"style": "fearful, short breath",
+"text": "The train starts moving."
+},
+{
+"style": "slow, chilling",
+"text": "I look through the window. The keeper on the platform... is me."
+},
+{
+"style": "soft, smiling whisper",
+"text": "Finally, you arrived."
+}
+]
+}
