@@ -152,11 +152,8 @@
   "engine": "omnivoice"
  },
  "erk4": {
-  "instruct": "A real Turkish man, 24 years old, speaking casually to a close friend, relaxed and natural, with small breaths and everyday intonation, warm and human, not like a presenter",
-  "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!",
-  "lang": "tr",
-  "seed": 41,
-  "engine": "voxcpm2"
+  "file": "voices/ref_erk4.wav",
+  "text": "Askerdeyken her sabah koşuya çıkardık. Bir gün çok yorulmuştum ve aklıma bir fikir geldi: mutfakta çalışırsam, bir daha asla koşmak zorunda kalmam!"
  },
  "erk5": {
   "instruct": "A Turkish man in his early twenties telling a funny story at a tea house, expressive and lively, natural rhythm with slight pauses and smiles, very human and not robotic",
