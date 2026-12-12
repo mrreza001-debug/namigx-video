@@ -1,0 +1,42 @@
+name: namiqses
+on:
+  push:
+    paths: ['jobs/namiq.trigger']
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: install
+        run: |
+          python3 -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install -q voxcpm soundfile numpy faster-whisper
+          mkdir -p out
+      - name: reference from Namiq's recording
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, numpy as np, soundfile as sf
+          from faster_whisper import WhisperModel
+          m = WhisperModel('medium', device='cpu', compute_type='int8')
+          au = np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i','voices/namiq_full.wav','-ac','1','-ar','16000','-f','f32le','-']), dtype=np.float32)
+          segs = list(m.transcribe(au, vad_filter=True, condition_on_previous_text=False)[0])
+          a = segs[0].start; txt=[]; b=a
+          for s in segs:
+              if s.end - a > 13 and txt: break
+              txt.append(s.text.strip()); b = s.end
+          subprocess.run(['ffmpeg','-y','-loglevel','error','-i','voices/namiq_full.wav','-ss',str(max(0,a-.1)),'-to',str(b+.15),'-af','highpass=f=70,loudnorm=I=-18','-ar','48000','voices/namiq_ref.wav'],check=True)
+          json.dump({'namiq':{'file':'voices/namiq_ref.wav','text':' '.join(txt)}}, open('voices/narrator.json','w'), ensure_ascii=False)
+          print('REF', a, b, ' '.join(txt))
+          PY
+          cp voices/namiq_ref.wav voices/narrator.json out/
+      - name: narrate
+        run: python3 vox_tts.py jobs/namiq_p1.json out/voice.wav
+      - name: publish
+        if: always()
+        run: gh release create "namiq-${{ github.run_id }}" out/* --title "namiq ses" --notes "12 Dec" --latest=false
