@@ -1,7 +1,7 @@
-name: f1212r
+name: agac
 on:
   push:
-    paths: ['jobs/f1212r.trigger']
+    paths: ['jobs/agac.trigger']
 permissions:
   contents: write
 jobs:
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ['p1a','p1b','p3a','p3b']
+        part: ['p1','p2']
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
@@ -23,7 +23,7 @@ jobs:
           python3 -m pip install -q voxcpm soundfile numpy faster-whisper
           mkdir -p out
       - name: narrate (erk4 clone)
-        run: python3 vox_tts.py jobs/f1212_${{ matrix.part }}.json out/voice.wav
+        run: python3 vox_tts.py jobs/agac_${{ matrix.part }}.json out/voice.wav
       - name: word times
         run: |
           python3 - <<'PY'
@@ -38,4 +38,4 @@ jobs:
         if: always()
         run: |
           cd out && for f in voice.wav words.json; do [ -f $f ] && mv $f ${{ matrix.part }}_$f; done; cd ..
-          gh release create "f1212r-${{ github.run_id }}-${{ matrix.part }}" out/* --title "f1212 ${{ matrix.part }}" --notes "12 Dec" --latest=false
+          gh release create "agac-${{ github.run_id }}-${{ matrix.part }}" out/* --title "agac ${{ matrix.part }}" --notes "12 Dec" --latest=false
