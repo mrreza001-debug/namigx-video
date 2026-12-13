@@ -1,0 +1,51 @@
+{
+"ref": "voices/namiq_tr_ref_raw.wav",
+"lang": "tr",
+"lines": [
+{
+"id": "c3",
+"style": "excited, competitive",
+"text": "Babam onu itiyor. Baba de aslanım, baba!"
+},
+{
+"id": "e3",
+"style": "shocked",
+"text": "Bileğime bir bakıyorum, doksan sekiz. Yazmak da sayılıyormuş!"
+},
+{
+"id": "h1",
+"style": "conversational, amused",
+"text": "On sekiz yaşındayım. Dolmuştayım, evimin sokağı geliyor."
+},
+{
+"id": "j1",
+"style": "serious, heavy",
+"text": "Otuz yaşındayım. Elif bir mesaj gönderiyor: Bu akşam başka şehre taşınıyorum. Gel, vedalaşalım."
+},
+{
+"id": "j10",
+"style": "grumpy old man, annoyed",
+"text": "Şoför camı indiriyor. Ne var be kardeşim, yol kapalı mı?"
+},
+{
+"id": "k5",
+"style": "vulnerable, hopeful",
+"text": "Gitme demeyeceğim. Nereye gidersen, ben de seninle geleyim mi?"
+},
+{
+"id": "m4",
+"style": "cheerful, playful",
+"text": "Kızım bir yaşında. Salonun ortasında oturuyor, herkes başında."
+},
+{
+"id": "s4",
+"style": "nervous, quiet",
+"text": "Elif iniyor. Sen konuşuyorsun, diyor. Bileğime bakıyorum, kelimelerim azalıyor."
+},
+{
+"id": "n8",
+"style": "mysterious",
+"text": "Kuyumcunun önünde upuzun bir kuyruk var. Ama kimse altın almıyor."
+}
+]
+}

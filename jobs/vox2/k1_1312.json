@@ -1,0 +1,56 @@
+{
+"ref": "voices/namiq_tr_ref_raw.wav",
+"lang": "tr",
+"lines": [
+{
+"id": "b1",
+"style": "calm, intimate, slightly amazed",
+"text": "Ben Deniz. Şu an doğuyorum."
+},
+{
+"id": "c4",
+"style": "playful, suspenseful",
+"text": "İkisine de uzun uzun bakıyorum. Ağzımı açıyorum."
+},
+{
+"id": "f1",
+"style": "tense",
+"text": "On yaşındayım. Sınıfın en iri çocuğu çantamı kapıyor."
+},
+{
+"id": "h2",
+"style": "thinking, counting, hesitant",
+"text": "Müsait bir yerde inecek var. Tam beş kelime. Beş kelime!"
+},
+{
+"id": "j2",
+"style": "determined, hopeful",
+"text": "Otogara koşuyorum. Kafamda kırk kelimelik bir konuşma var. Bir haftadır ezberliyorum."
+},
+{
+"id": "j11",
+"style": "pleading, breathless",
+"text": "Lütfen durun, çok önemli."
+},
+{
+"id": "k6",
+"style": "hushed, suspenseful",
+"text": "Elif susuyor. Hayatında ilk kez bu kadar uzun susuyor."
+},
+{
+"id": "m5",
+"style": "excited, coaxing",
+"text": "Elif eğiliyor. Anne de kızım, anne!"
+},
+{
+"id": "s5",
+"style": "warm, calm",
+"text": "Üç yıl sonra kızımız doğuyor. Onun bileğinde de yüz yazıyor."
+},
+{
+"id": "n9",
+"style": "curious",
+"text": "En öndeki teyze, bileğindeki altın bileziği çıkarıyor."
+}
+]
+}

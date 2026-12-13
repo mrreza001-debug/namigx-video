@@ -1,0 +1,51 @@
+{
+"ref": "voices/namiq_tr_ref_raw.wav",
+"lang": "tr",
+"lines": [
+{
+"id": "b6",
+"style": "worried, soft",
+"text": "Annem susuyor. Babam susuyor. Sanki onlar da tasarrufa başlıyor."
+},
+{
+"id": "d3",
+"style": "flat, disappointed, funny",
+"text": "Ve bana kırmızı çorap alıyor."
+},
+{
+"id": "g2",
+"style": "lively, fast, girlish chatter",
+"text": "Ben çayı şekersiz içerim, diyor. Korkunca da şarkı söylerim, sen hiç korkar mısın?"
+},
+{
+"id": "i2",
+"style": "morning, lazy then alarmed",
+"text": "Sabah gözümü açıp bileğime bakıyorum. Elli bir."
+},
+{
+"id": "j7",
+"style": "warm, kind",
+"text": "Bir kadın koşup geliyor, çocuğuna sarılıyor, bana teşekkür ediyor. Rica ederim, diyorum."
+},
+{
+"id": "k2",
+"style": "nervous, quiet",
+"text": "Bileğimde yirmi beş yazıyor. Kırk kelimelik konuşma artık sığmıyor."
+},
+{
+"id": "m1",
+"style": "warm, calm",
+"text": "Üç yıl sonra bir hastane odasındayım. Kızımız doğuyor."
+},
+{
+"id": "s1",
+"style": "calm, intimate",
+"text": "Ben Deniz. Doğduğum gün bileğimde bir sayı parlıyor. Yüz. Ömrüm boyunca sadece yüz kelimem var."
+},
+{
+"id": "n5",
+"style": "worried",
+"text": "Karşıdaki köprünün çelik halatları kaybolmuş. Vapur iskelesinde herkes kalakalmış."
+}
+]
+}

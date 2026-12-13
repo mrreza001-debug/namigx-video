@@ -1,0 +1,51 @@
+{
+"ref": "voices/namiq_tr_ref_raw.wav",
+"lang": "tr",
+"lines": [
+{
+"id": "c1",
+"style": "cheerful, light",
+"text": "Bir yaşındayım. Salonun ortasında oturuyorum, herkes başıma toplanmış."
+},
+{
+"id": "e1",
+"style": "nervous",
+"text": "Yedi yaşındayım, okulun ilk günü. Öğretmen soruyor: Adın ne, yavrum?"
+},
+{
+"id": "g3",
+"style": "gentle",
+"text": "Omuz silkiyorum. O gülüyor, gülerken burnu kırışıyor."
+},
+{
+"id": "i3",
+"style": "panicked",
+"text": "Elli bir mi? Kırk altı kelimem nerede?"
+},
+{
+"id": "j8",
+"style": "alarmed, urgent",
+"text": "Saate bakıyorum. Elif’in otobüsü perondan çıkıyor!"
+},
+{
+"id": "k3",
+"style": "tender, slow, heartfelt",
+"text": "Elif. Yirmi yıldır seni dinliyorum."
+},
+{
+"id": "m2",
+"style": "tense, quiet",
+"text": "Hemşire onun minicik bileğine bakıyor. Yüz, diyor."
+},
+{
+"id": "s2",
+"style": "shocked then comic",
+"text": "Yirmi beş yaşında bir sabah bileğime bakıyorum: elli bir! Meğer uykumda patronla kavga etmişim."
+},
+{
+"id": "n6",
+"style": "playful, frustrated",
+"text": "Kahvaltı edeyim diyorsun. Bıçak yok, ocak yok, buzdolabı yok."
+}
+]
+}

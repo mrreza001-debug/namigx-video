@@ -1,0 +1,51 @@
+{
+"ref": "voices/namiq_tr_ref_raw.wav",
+"lang": "tr",
+"lines": [
+{
+"id": "b4",
+"style": "mysterious, slow",
+"text": "Bileğimde parlayan bir sayı var. Yüz."
+},
+{
+"id": "d1",
+"style": "curious, childlike",
+"text": "Beş yaşındayım. Oyuncakçının camında kırmızı bir araba görüyorum."
+},
+{
+"id": "f4",
+"style": "amazed, relieved",
+"text": "Çocuk öyle şaşırıyor ki çantayı geri veriyor. Doksan yedi."
+},
+{
+"id": "h5",
+"style": "exhausted, funny",
+"text": "Eve sabaha karşı yürüyerek varıyorum. Ama sayım duruyor: doksan yedi."
+},
+{
+"id": "j5",
+"style": "very gentle, soothing",
+"text": "Diz çöküyorum. Korkma. Annen nerede?"
+},
+{
+"id": "j14",
+"style": "soft, moved",
+"text": "Şoför çekirdeği bırakıyor. Kapı tıslayarak açılıyor."
+},
+{
+"id": "k9",
+"style": "deeply emotional, slow, warm",
+"text": "Seni seviyorum."
+},
+{
+"id": "m8",
+"style": "moved, tearful smile",
+"text": "Doksan dokuz. İlk kelimesini, hiç cevap veremeyecek birine harcıyor."
+},
+{
+"id": "n3",
+"style": "confused",
+"text": "Kapıya koşuyorsun. Menteşeler yok, kapı elinde kalıyor."
+}
+]
+}

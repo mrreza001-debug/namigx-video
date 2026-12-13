@@ -1,0 +1,51 @@
+{
+"ref": "voices/namiq_tr_ref_raw.wav",
+"lang": "tr",
+"lines": [
+{
+"id": "b5",
+"style": "serious, grave",
+"text": "Doktor gözlüğünü çıkarıyor. Bu çocuk ömrü boyunca sadece yüz kelime söyleyebilecek, diyor."
+},
+{
+"id": "d2",
+"style": "eager",
+"text": "Parmağımla gösteriyorum. Annem başını sallıyor, anladım diyor."
+},
+{
+"id": "g1",
+"style": "bright, nostalgic",
+"text": "On üç yaşındayım. Parkta, yanıma Elif oturuyor. Hiç susmayan bir kız."
+},
+{
+"id": "i1",
+"style": "cozy, sleepy, quiet",
+"text": "Yirmi beş yaşındayım. O gece yorgun argın uyuyorum."
+},
+{
+"id": "j6",
+"style": "loud, calling out",
+"text": "Bilmiyor. Ayağa kalkıp bütün gücümle bağırıyorum: Bu çocuğun annesi nerede?"
+},
+{
+"id": "k1",
+"style": "astonished, soft",
+"text": "Elif iniyor. Gözleri kocaman. Sen konuşuyorsun, diyor."
+},
+{
+"id": "k10",
+"style": "quiet, peaceful",
+"text": "Sayı sıfır oluyor. Elif bavulunu otobüsten indiriyor."
+},
+{
+"id": "m9",
+"style": "soft laugh through tears",
+"text": "Gözlerim doluyor. Ağlamak hâlâ bedava."
+},
+{
+"id": "n4",
+"style": "amazed",
+"text": "Sokakta arabalar ezilmiş kâğıt gibi yere yayılmış. Tramvayın rayları bile yok."
+}
+]
+}
