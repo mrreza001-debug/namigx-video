@@ -1,0 +1,43 @@
+name: egg
+on:
+  push:
+    paths: ['egg/render.txt']
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: cd egg && echo "m=$(python3 plan.py)" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    strategy: { fail-fast: false, matrix: '${{ fromJson(needs.plan.outputs.m) }}' }
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+      - run: cd egg/engine && npm ci --silent
+      - run: cd egg && CHROME_PATH=/usr/bin/google-chrome node render.mjs ${{ matrix.v }} --w=${{ matrix.w }} --h=${{ matrix.h }} ${{ matrix.nocap == 1 && '--nocap' || '' }} --from=${{ matrix.a }} --to=${{ matrix.b }} --out=${{ matrix.v }}_${{ matrix.k }}.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: 'c-${{ matrix.v }}-${{ matrix.k }}', path: 'egg/${{ matrix.v }}_${{ matrix.k }}.mp4' }
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
+      - uses: actions/download-artifact@v4
+        with: { path: egg/chunks, pattern: 'c-*', merge-multiple: true }
+      - run: |
+          cd egg && mkdir -p out
+          for v in long short demir; do
+            ls chunks/${v}_*.mp4 | sort | sed "s/^/file '/; s/$/'/" > list_$v.txt
+            ffmpeg -loglevel error -f concat -safe 0 -i list_$v.txt -i stories/film/mix_$v.m4a -map 0:v -map 1:a -c:v copy -c:a copy -movflags +faststart -shortest out/$v.mp4
+          done
+          gh release create "egg-${{ github.run_id }}" out/*.mp4 --title "egg ${{ github.run_id }}" --notes egg --latest=false
