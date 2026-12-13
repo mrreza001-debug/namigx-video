@@ -1,0 +1,5 @@
+# regenerable: fetch.py downloads voices from the releases
+zips/
+voice/
+# local preview frames
+/*.jpg
