@@ -1,0 +1,54 @@
+{
+"ref": "voices/namiq_en_ref_raw.wav",
+"lang": "en",
+"lines": [
+{
+"style": "dreamy, then surprised",
+"text": "Imagine waking up tomorrow, and discovering that humans no longer need sleep."
+},
+{
+"style": "excited, joyful",
+"text": "At first, everyone celebrates. No more wasted nights!"
+},
+{
+"style": "energetic, fast",
+"text": "People work, play video games, travel, and explore the world around the clock."
+},
+{
+"style": "curious, slower, mysterious",
+"text": "But after a few days, something strange happens."
+},
+{
+"style": "curious, observing",
+"text": "Cities never become quiet. Restaurants stay crowded at four in the morning."
+},
+{
+"style": "curious, slightly uneasy",
+"text": "Schools operate through the night. Shops never close."
+},
+{
+"style": "thoughtful",
+"text": "People suddenly have much more free time. But they begin to feel something unexpected."
+},
+{
+"style": "flat, a little sad",
+"text": "Boredom."
+},
+{
+"style": "soft, wistful",
+"text": "Without dreams, there are no strange adventures happening in their minds while they sleep."
+},
+{
+"style": "serious, tense",
+"text": "Weeks pass. The world becomes extremely crowded. Traffic never stops. Electricity use rises dramatically."
+},
+{
+"style": "gentle, emotional",
+"text": "People start missing something they never appreciated before. The peaceful feeling of closing their eyes after a long day."
+},
+{
+"style": "serious, calm, direct",
+"text": "So here's the question. Would a world without sleep really be a better world?"
+}
+]
+}
