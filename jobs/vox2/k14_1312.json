@@ -1,0 +1,31 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "c5",
+   "style": "cute, clear",
+   "text": "Dede."
+  },
+  {
+   "id": "h3",
+   "style": "stubborn, comic",
+   "text": "Dudaklarımı kilitliyorum. Biri nasıl olsa inecek."
+  },
+  {
+   "id": "j12",
+   "style": "grumpy but curious",
+   "text": "Şoför çekirdek çitliyor. Önemliymiş. Anlat bakalım, niye önemli?"
+  },
+  {
+   "id": "m6",
+   "style": "playful, suspenseful",
+   "text": "Kızım annesine bakıyor. Dedeye bakıyor. Sonra uzun uzun bana bakıyor."
+  },
+  {
+   "id": "n10",
+   "style": "earnest, pleading",
+   "text": "Ustaya uzatıp fısıldıyor: Evladım, bunu al. Bana bir tek çivi ver."
+  }
+ ]
+}

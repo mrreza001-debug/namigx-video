@@ -1,0 +1,26 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "c6",
+   "style": "amused, warm",
+   "text": "Dedem sevinçten ağlıyor. Annemle babam iki gün benimle konuşmuyor. Sayı artık doksan dokuz."
+  },
+  {
+   "id": "h4",
+   "style": "deadpan, tired",
+   "text": "Kimse inmiyor. Son durakta, kırk kilometre ötede iniyorum."
+  },
+  {
+   "id": "j13",
+   "style": "desperate, emotional",
+   "text": "İçeride sevdiğim kadın var. Bir kere dinlesin yeter. Ne olur kapıyı açın."
+  },
+  {
+   "id": "m7",
+   "style": "tiny sweet voice, slow",
+   "text": "Baba."
+  }
+ ]
+}

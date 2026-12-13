@@ -1,0 +1,31 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "c2",
+   "style": "excited, coaxing, sweet",
+   "text": "Annem eğiliyor. Anne de oğlum, anne!"
+  },
+  {
+   "id": "g4",
+   "style": "soft, touched",
+   "text": "Sonra birden duruyor. Beni sonuna kadar dinleyen tek insan sensin, diyor."
+  },
+  {
+   "id": "j9",
+   "style": "shouting, breathless, running",
+   "text": "Peşinden koşuyorum. Durun!"
+  },
+  {
+   "id": "m3",
+   "style": "calm, tender",
+   "text": "Elif elimi sıkıyor. Ben bir şey söyleyemiyorum, sadece onu öpüyorum."
+  },
+  {
+   "id": "n7",
+   "style": "thoughtful, slow",
+   "text": "Terzi iğnesini, berber makasını, marangoz çekicini arıyor."
+  }
+ ]
+}

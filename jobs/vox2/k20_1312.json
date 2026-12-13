@@ -1,0 +1,26 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "e3",
+   "style": "shocked",
+   "text": "Bileğime bir bakıyorum, doksan sekiz. Yazmak da sayılıyormuş!"
+  },
+  {
+   "id": "j1",
+   "style": "serious, heavy",
+   "text": "Otuz yaşındayım. Elif bir mesaj gönderiyor: Bu akşam başka şehre taşınıyorum. Gel, vedalaşalım."
+  },
+  {
+   "id": "m4",
+   "style": "cheerful, playful",
+   "text": "Kızım bir yaşında. Salonun ortasında oturuyor, herkes başında."
+  },
+  {
+   "id": "n8",
+   "style": "mysterious",
+   "text": "Kuyumcunun önünde upuzun bir kuyruk var. Ama kimse altın almıyor."
+  }
+ ]
+}

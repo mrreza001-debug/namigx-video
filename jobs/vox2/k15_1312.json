@@ -1,0 +1,31 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "b3",
+   "style": "puzzled, suspenseful",
+   "text": "Hemşire beni kucağına alıyor, sonra bileğime bakıp donup kalıyor."
+  },
+  {
+   "id": "f3",
+   "style": "low, firm, very calm",
+   "text": "Gözlerinin içine bakıp tek bir şey söylüyorum. Benim."
+  },
+  {
+   "id": "j4",
+   "style": "hesitant, inner struggle",
+   "text": "Bileğime bakıyorum. Elli bir. Sonra çocuğa bakıyorum."
+  },
+  {
+   "id": "k8",
+   "style": "very tense, whisper",
+   "text": "Bileğime bakıyorum. İki."
+  },
+  {
+   "id": "n2",
+   "style": "surprised, comic",
+   "text": "Yataktan doğrulur doğrulmaz karyola çöküyor. Bütün çivileri gitmiş."
+  }
+ ]
+}

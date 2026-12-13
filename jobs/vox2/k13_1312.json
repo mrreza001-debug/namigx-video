@@ -1,0 +1,31 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "b2",
+   "style": "playful, warm",
+   "text": "Ağlıyorum, bağırıyorum. Neyse ki ağlamak bedava."
+  },
+  {
+   "id": "f2",
+   "style": "angry, restrained",
+   "text": "İçimden ona söyleyecek en az elli kelime geçiyor. Hepsini yutuyorum."
+  },
+  {
+   "id": "j3",
+   "style": "concerned",
+   "text": "Kapıda küçük bir çocuk hıçkıra hıçkıra ağlıyor. Kalabalık yanından geçip gidiyor."
+  },
+  {
+   "id": "k7",
+   "style": "teary, playful, soft",
+   "text": "Sonra diyor ki: Bir şartla. Bana seni seviyorum de."
+  },
+  {
+   "id": "n1",
+   "style": "curious, suspenseful",
+   "text": "Sabah uyanıyorsun. Dünyada bir gram bile demir kalmamış."
+  }
+ ]
+}

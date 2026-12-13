@@ -1,0 +1,26 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "e2",
+   "style": "clever, confident",
+   "text": "Kalemi alıp kâğıda adımı yazıyorum. Kurnazım ya, konuşmuyorum."
+  },
+  {
+   "id": "i4",
+   "style": "embarrassed, comic",
+   "text": "Ev arkadaşım kayıttan dinletiyor. Uykumda patronla kavga etmişim. Hem de çok güzel kavga etmişim."
+  },
+  {
+   "id": "k4",
+   "style": "tender, smiling, slow",
+   "text": "Çayını şekersiz içersin. Korkunca şarkı söylersin. Gülerken burnun kırışır."
+  },
+  {
+   "id": "s3",
+   "style": "tense, urgent",
+   "text": "Saate bakıyorum. Elif’in otobüsü perondan çıkıyor! Peşinden koşuyorum. Durun!"
+  }
+ ]
+}
