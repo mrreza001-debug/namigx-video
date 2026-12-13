@@ -1,0 +1,62 @@
+{
+"ref": "voices/namiq_tr_ref_raw.wav",
+"lang": "tr",
+"lines": [
+{
+"style": "excited, wondering",
+"text": "Ya dinozorlar altmış altı milyon yıl önce hiç yok olmasaydı?"
+},
+{
+"style": "curious",
+"text": "Bugün dünyamız nasıl görünürdü?"
+},
+{
+"style": "amazed, energetic",
+"text": "New York'ta yürürken, devasa bir dinozorun yolun karşısına geçtiğini görüyorsun."
+},
+{
+"style": "excited, amused",
+"text": "Arabalar duruyor. İnsanlar telefonlarını çıkarıyor."
+},
+{
+"style": "warm, smiling",
+"text": "Bazı dinozorlar evcilleşmiş bile. İnsanlarla birlikte yaşıyorlar."
+},
+{
+"style": "thoughtful, explaining",
+"text": "Ama şehirlerin dev gibi güçlendirilmiş binalara, özel ulaşım sistemlerine ve kocaman parklara ihtiyacı olurdu."
+},
+{
+"style": "serious, clear",
+"text": "Okullar çocuklara tehlikeli dinozor türlerini tanımayı öğretirdi."
+},
+{
+"style": "playful, excited",
+"text": "Bazı insanlar araba yerine, özel eğitilmiş dinozorlarla yolculuk ederdi."
+},
+{
+"style": "awed, quieter",
+"text": "Bir sabah penceresinden bakıyorsun. Gökdelenlerin arasında koca bir dinozor yürüyor."
+},
+{
+"style": "turning serious",
+"text": "Ama bu yaratıklarla yaşamak her zaman eğlenceli olmazdı."
+},
+{
+"style": "tense, dramatic",
+"text": "Tek bir dinozor yanlışlıkla bir arabayı ezebilir, bütün bir sokağı yıkabilirdi."
+},
+{
+"style": "serious, confident",
+"text": "Devletlerin özel dinozor koruma ekiplerine ihtiyacı olurdu."
+},
+{
+"style": "reflective, calm",
+"text": "Dünya bambaşka bir yer olurdu."
+},
+{
+"style": "curious, direct, smiling",
+"text": "Peki sen? Dinozorların hâlâ yaşadığı bir dünyada yaşamak ister miydin?"
+}
+]
+}

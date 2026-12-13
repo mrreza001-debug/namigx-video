@@ -1,0 +1,54 @@
+{
+"ref": "voices/namiq_tr_ref_raw.wav",
+"lang": "tr",
+"lines": [
+{
+"style": "dreamy, then surprised",
+"text": "Ya yarın sabah uyandığında, insanların artık hiç uyumaya ihtiyacı olmasaydı?"
+},
+{
+"style": "excited, joyful",
+"text": "İlk başta herkes kutluyor. Artık boşa geçen geceler yok!"
+},
+{
+"style": "energetic, fast",
+"text": "İnsanlar çalışıyor, oyun oynuyor, geziyor. Dünya hiç durmuyor."
+},
+{
+"style": "curious, slower, mysterious",
+"text": "Ama birkaç gün sonra garip bir şey oluyor."
+},
+{
+"style": "curious, observing",
+"text": "Şehirler hiç susmuyor. Sabahın dördünde restoranlar tıklım tıklım."
+},
+{
+"style": "curious, slightly uneasy",
+"text": "Okullar gece boyunca açık. Dükkanlar hiç kapanmıyor."
+},
+{
+"style": "thoughtful",
+"text": "İnsanların birden çok daha fazla boş zamanı oluyor. Ama beklenmedik bir şey hissetmeye başlıyorlar."
+},
+{
+"style": "flat, a little sad",
+"text": "Sıkıntı."
+},
+{
+"style": "soft, wistful",
+"text": "Rüya yok. Uyurken kafamızda yaşanan o tuhaf maceralar da yok."
+},
+{
+"style": "serious, tense",
+"text": "Haftalar geçiyor. Dünya iyice kalabalıklaşıyor. Trafik hiç durmuyor. Elektrik tüketimi patlıyor."
+},
+{
+"style": "gentle, emotional",
+"text": "İnsanlar daha önce hiç değerini bilmedikleri bir şeyi özlemeye başlıyor. Uzun bir günün sonunda gözlerini kapatmanın o huzurunu."
+},
+{
+"style": "serious, calm, direct",
+"text": "Peki sen ne dersin? Uykusuz bir dünya gerçekten daha iyi bir dünya olur muydu?"
+}
+]
+}
