@@ -26,11 +26,12 @@ def score(wav, text, style):
 meta = []
 CFG, STEPS, MODE = job.get('cfg', 2.0), job.get('steps', 18), job.get('mode', 'style')
 PTXT = None
-if MODE == 'prompt':
+if MODE == 'prompt' or any(l.get('mode') == 'prompt' for l in job['lines']):
     r16, _ = sf.read(ref); r16 = np.interp(np.arange(0, len(r16), 48000 / 16000), np.arange(len(r16)), r16).astype(np.float32)
     PTXT = ' '.join(x.text.strip() for x in asr.transcribe(r16, language=lang, beam_size=5)[0]); print('REF TEXT', PTXT, flush=True)
-def gen(text, prompt):
-    if MODE == 'prompt': return m.generate(text=text, prompt_wav_path=ref, prompt_text=PTXT, cfg_value=CFG, inference_timesteps=STEPS)
+def gen(text, prompt, md=None):
+    md = md or MODE
+    if md == 'prompt': return m.generate(text=text, prompt_wav_path=ref, prompt_text=PTXT, cfg_value=1.8, inference_timesteps=STEPS)
     return m.generate(text=prompt, reference_wav_path=ref, cfg_value=CFG, inference_timesteps=STEPS)
 for i, l in enumerate(job['lines']):
     text, style = l['text'], l.get('style', '')
@@ -38,7 +39,7 @@ for i, l in enumerate(job['lines']):
     best = None
     for tries, seed in enumerate([11, 23, 37, 51, 73]):
         import torch; torch.manual_seed(seed + i * 7)
-        w = np.asarray(gen(text, prompt), dtype=np.float32).reshape(-1)
+        w = np.asarray(gen(text, prompt, l.get('mode')), dtype=np.float32).reshape(-1)
         sc = score(w, text, style)
         print(f'line {i} seed {seed} score {sc[0]:.3f} sim {sc[1]:.3f} :: {sc[2]}', flush=True)
         if best is None or sc[0] > best[0]: best = (sc[0], w, sc)
