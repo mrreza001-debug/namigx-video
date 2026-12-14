@@ -10,7 +10,7 @@ asr = WhisperModel('medium', device='cpu', compute_type='int8')
 def ff(inp, outp, af, sr=48000): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', inp, '-af', af, '-ar', str(sr), '-ac', '1', outp], check=True)
 # 1) reference: denoise, de-click, trim silences, level it; keep the speaker's own timbre (no pitch/eq tricks)
 ref = os.path.join(out, 'ref_clean.wav')
-ff(job['ref'], ref, job.get('ref_af', 'highpass=f=60,afftdn=nf=-30:nr=10,adeclick') + ',silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_threshold=-45dB:stop_duration=0.35,loudnorm=I=-20:TP=-2:LRA=7')
+ff(job['ref'], ref, job.get('ref_af', 'highpass=f=70,lowpass=f=12000,adeclick') + ',silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_threshold=-45dB:stop_duration=0.35,loudnorm=I=-20:TP=-2:LRA=7')
 def nz(s): s = s.lower().replace('i̇', 'i'); return re.sub(r"[^\w ]", "", s).strip()
 def score(wav, text, style):
     au = wav.astype(np.float32); a16 = np.interp(np.arange(0, len(au), SR / 16000), np.arange(len(au)), au).astype(np.float32)
@@ -24,7 +24,7 @@ def score(wav, text, style):
     s = sim - (0 if pace_ok else .25) - clip * 5 - dips * .03 - (.2 if peak < .05 else 0)
     return s, sim, hyp
 meta = []
-CFG, STEPS, MODE = job.get('cfg', 2.0), job.get('steps', 18), job.get('mode', 'style')
+CFG, STEPS, MODE = job.get('cfg', 1.6), job.get('steps', 30), job.get('mode', 'style')
 PTXT = None
 if MODE == 'prompt' or any(l.get('mode') == 'prompt' for l in job['lines']):
     r16, _ = sf.read(ref); r16 = np.interp(np.arange(0, len(r16), 48000 / 16000), np.arange(len(r16)), r16).astype(np.float32)
@@ -48,7 +48,7 @@ for i, l in enumerate(job['lines']):
     raw = os.path.join(out, f'raw_{i:02d}.wav'); sf.write(raw, w, SR)
     # 2) post: trim, gentle denoise, de-ess, even loudness per line so the voice never jumps closer/further
     fin = os.path.join(out, f'line_{i:02d}.wav')
-    ff(raw, fin, job.get('post_af', 'highpass=f=60,adeclick,afftdn=nf=-35:nr=6,deesser=i=0.3') + ',silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,afade=t=in:d=0.01,areverse,afade=t=in:d=0.04,areverse')
+    ff(raw, fin, job.get('post_af', 'highpass=f=60,adeclick,deesser=i=0.15') + ',silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,afade=t=in:d=0.01,areverse,afade=t=in:d=0.04,areverse')
     y, sr = sf.read(fin); meter = pyln.Meter(sr); target = -21 if 'whisper' in style else -19
     try: y = pyln.normalize.loudness(y, meter.integrated_loudness(y), target)
     except Exception: pass
