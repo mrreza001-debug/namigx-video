@@ -1,0 +1,21 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "n7",
+   "style": "warm, happy",
+   "text": "Komşular mum yakıp sokağa iniyor. Biri saz çalıyor, biri börek getiriyor."
+  },
+  {
+   "id": "n8",
+   "style": "tender",
+   "text": "On yıldır aynı binadayız. Adlarını ilk kez öğreniyorum."
+  },
+  {
+   "id": "n9",
+   "style": "whisper, comic old lady",
+   "text": "Sonra Nermin teyze kulağıma eğiliyor: Evladım, şarj aletin var mı?"
+  }
+ ]
+}

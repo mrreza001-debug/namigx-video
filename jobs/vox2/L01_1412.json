@@ -1,0 +1,36 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "b4",
+   "style": "whispering, amazed",
+   "text": "Ben onun aklından geçeni duyuyorum."
+  },
+  {
+   "id": "b5",
+   "style": "playful, curious",
+   "text": "Deneyeyim diyorum. Kahvaltıda babama bakıyorum."
+  },
+  {
+   "id": "b6",
+   "style": "amused",
+   "text": "Yakışmış oğlum, diyor. İçinden: O kazak benim."
+  },
+  {
+   "id": "b7",
+   "style": "warm then puzzled",
+   "text": "Çayını bitiriyor, ceketini giyiyor. Akşama görüşürüz, işte yoğunum."
+  },
+  {
+   "id": "b8",
+   "style": "low, puzzled, slow",
+   "text": "Kapıda durup düşünüyor: Bugün hangi parka gitsem?"
+  },
+  {
+   "id": "b9",
+   "style": "puzzled, to himself",
+   "text": "Park mı? Babamın işi var. Yanlış duydum herhalde."
+  }
+ ]
+}

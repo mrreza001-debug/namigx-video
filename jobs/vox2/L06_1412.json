@@ -1,0 +1,36 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "f7",
+   "style": "deflated, comic",
+   "text": "Bütün masa gülüyor. Ben de masanın altına giriyorum."
+  },
+  {
+   "id": "g1",
+   "style": "light",
+   "text": "Can en çok gülen. Şakalar yapıyor, hesabı bana bırakma diye takılıyor."
+  },
+  {
+   "id": "g2",
+   "style": "serious, low",
+   "text": "Ama kafasının içi karanlık: Kirayı ödeyemiyorum. Kimse bilmesin."
+  },
+  {
+   "id": "g3",
+   "style": "well meaning, loud, too eager",
+   "text": "Dayanamıyorum. Can, kira için üzülme, hepimiz toplarız, diyorum!"
+  },
+  {
+   "id": "g4",
+   "style": "silence, heavy",
+   "text": "Masada çıt çıkmıyor."
+  },
+  {
+   "id": "g5",
+   "style": "hurt, quiet, angry",
+   "text": "Can ayağa kalkıyor. Yüzü bembeyaz. Bunu sana kim söyledi?"
+  }
+ ]
+}

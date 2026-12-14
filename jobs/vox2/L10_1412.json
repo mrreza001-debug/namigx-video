@@ -1,0 +1,31 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "j3",
+   "style": "happy, relieved",
+   "text": "Sessizlik. Hayatımda duyduğum en güzel sessizlik."
+  },
+  {
+   "id": "j4",
+   "style": "tender, curious",
+   "text": "Anne, diyorum, şu an aklından ne geçiyor?"
+  },
+  {
+   "id": "j5",
+   "style": "warm laughing mother",
+   "text": "Gülüyor: Yine geç kaldın, onu düşünüyorum."
+  },
+  {
+   "id": "j6",
+   "style": "relaxed, smiling",
+   "text": "Kalkıyorum. Tam o sırada kedimiz Pamuk gözlerimin içine bakıyor."
+  },
+  {
+   "id": "j7",
+   "style": "comic, deadpan, deep",
+   "text": "Ve kafamda kalın bir ses: Mama kabı yine boş, beceriksiz."
+  }
+ ]
+}

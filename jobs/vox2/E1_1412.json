@@ -1,0 +1,21 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "n4",
+   "style": "amazed",
+   "text": "Sokakta trafik lambaları sönmüş, tramvay yolun ortasında kalmış."
+  },
+  {
+   "id": "n5",
+   "style": "excited, funny",
+   "text": "Dondurmacı bağırıyor: Eriyor, koşun, hepsi bedava!"
+  },
+  {
+   "id": "n6",
+   "style": "soft, full of wonder, slow",
+   "text": "Akşam oluyor. Şehir kapkara... ve ilk kez binlerce yıldız görüyorum."
+  }
+ ]
+}

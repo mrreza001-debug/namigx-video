@@ -1,0 +1,36 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "a1",
+   "style": "tense, hushed, embarrassed",
+   "text": "Herkes susmuş, bana bakıyor."
+  },
+  {
+   "id": "a2",
+   "style": "shaken, fast",
+   "text": "Az önce en yakın arkadaşımın sırrını, herkesin önünde söyledim."
+  },
+  {
+   "id": "a3",
+   "style": "quiet, stunned",
+   "text": "Oysa o ağzını bile açmamıştı."
+  },
+  {
+   "id": "b1",
+   "style": "bright morning, warm",
+   "text": "Sabah gözümü açıyorum. Annem perdeyi çekiyor: Günaydın canım."
+  },
+  {
+   "id": "b2",
+   "style": "sharp, imitating an annoyed mother",
+   "text": "Sonra aynı ses, daha yüksek: Yine geç kaldı bu çocuk!"
+  },
+  {
+   "id": "b3",
+   "style": "confused",
+   "text": "Anne, ne dedin? Günaydın dedim, diyor. Dudakları gülümsüyor."
+  }
+ ]
+}

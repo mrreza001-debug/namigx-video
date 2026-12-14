@@ -1,0 +1,36 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "c7",
+   "style": "relieved, breathless",
+   "text": "Üç durak önce iniyorum, yürüyorum."
+  },
+  {
+   "id": "d1",
+   "style": "conversational",
+   "text": "Ofiste patron soruyor: Bu projeye nasıl bir renk istersiniz sizce?"
+  },
+  {
+   "id": "d2",
+   "style": "sly, quiet",
+   "text": "Cevabı kafasında hazır: Turuncu desin de gideyim."
+  },
+  {
+   "id": "d3",
+   "style": "confident, smiling",
+   "text": "Turuncu, diyorum. Patron ayağa kalkıyor: Dahi bu çocuk!"
+  },
+  {
+   "id": "d4",
+   "style": "playful, proud",
+   "text": "Öğlene kadar üç kere dahi oluyorum. Bu iş fena değilmiş."
+  },
+  {
+   "id": "d5",
+   "style": "amused, whisper",
+   "text": "Müdür bana teşekkür ediyor. İçinden: Adın neydi senin?"
+  }
+ ]
+}

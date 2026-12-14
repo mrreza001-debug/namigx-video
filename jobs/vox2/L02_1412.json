@@ -1,0 +1,36 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "c1",
+   "style": "energetic, excited",
+   "text": "Sokağa çıkıyorum. Fırıncı gülüyor, ama aklında tek şey var: Ayaklarım koptu."
+  },
+  {
+   "id": "c2",
+   "style": "energetic",
+   "text": "Dolmuşa biniyorum. Yirmi kafa, aynı anda konuşuyor!"
+  },
+  {
+   "id": "c3",
+   "style": "imitating a worried woman, fast",
+   "text": "Ocağı kapattım mı? Ocağı kapattım mı?"
+  },
+  {
+   "id": "c4",
+   "style": "imitating a nervous young man",
+   "text": "Kira yarın, kira yarın, kira yarın."
+  },
+  {
+   "id": "c5",
+   "style": "imitating a hungry man, comic",
+   "text": "Akşama mantı olsa. Yoğurtlu. Sarımsaklı."
+  },
+  {
+   "id": "c6",
+   "style": "overwhelmed, loud",
+   "text": "Kulaklarımı kapatıyorum. İşe yaramıyor! Ses kulaktan girmiyor ki."
+  }
+ ]
+}

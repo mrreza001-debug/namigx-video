@@ -1,0 +1,36 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "i1",
+   "style": "determined, warm",
+   "text": "Telefonu çıkarıp Can'a yazıyorum: Özür dilerim. Anlatmak istersen dinlerim."
+  },
+  {
+   "id": "i2",
+   "style": "waiting, quiet",
+   "text": "Uzun uzun bekliyorum. Ekran kararıyor."
+  },
+  {
+   "id": "i3",
+   "style": "relieved, soft",
+   "text": "Sonra ışık yanıyor: Yarın çay iç. Hesap sende."
+  },
+  {
+   "id": "i4",
+   "style": "sleepy, sincere",
+   "text": "Yatağa uzanıyorum. Yeter, diyorum, bundan sonra sorup öğreneceğim."
+  },
+  {
+   "id": "j1",
+   "style": "bright, careful",
+   "text": "Sabah annem perdeyi çekiyor: Günaydın canım."
+  },
+  {
+   "id": "j2",
+   "style": "waiting, suspenseful",
+   "text": "Bekliyorum. İkinci ses gelmiyor."
+  }
+ ]
+}

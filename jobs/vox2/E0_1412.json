@@ -1,0 +1,21 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "n1",
+   "style": "tense, breathless, mysterious",
+   "text": "Gözümü açtım. Oda zifiri karanlık, buzdolabı sustu. Düğmeye bastım: çıt... hiçbir şey."
+  },
+  {
+   "id": "n2",
+   "style": "worried, fast",
+   "text": "Telefonum simsiyah. Alarm yok, saat yok, internet yok!"
+  },
+  {
+   "id": "n3",
+   "style": "exhausted, comic",
+   "text": "Asansör de yok. Tam on kat merdiven iniyorum."
+  }
+ ]
+}

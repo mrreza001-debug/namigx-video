@@ -1,0 +1,36 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "h5",
+   "style": "tense, inner struggle",
+   "text": "İçimden bağırmak geliyor: Biliyorum baba! Bu sefer dudaklarımı kilitliyorum."
+  },
+  {
+   "id": "h6",
+   "style": "gentle",
+   "text": "Yanına oturuyorum. Sadece oturuyorum."
+  },
+  {
+   "id": "h7",
+   "style": "gentle, careful",
+   "text": "Uzun bir süre sonra soruyorum: Baba, günün nasıldı?"
+  },
+  {
+   "id": "h8",
+   "style": "deep tired father voice",
+   "text": "Yoğundu oğlum, diyor. Sonra susuyor."
+  },
+  {
+   "id": "h9",
+   "style": "deep voice, breaking",
+   "text": "Yok. Yoğun değildi. Sana bir şey anlatacağım."
+  },
+  {
+   "id": "h10",
+   "style": "warm, moved",
+   "text": "Bu cümleyi aklından duymadım. Ağzından duydum. İlk kez bu kadar güzel geldi."
+  }
+ ]
+}

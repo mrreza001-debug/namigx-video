@@ -1,0 +1,36 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "e1",
+   "style": "light",
+   "text": "Akşamüstü eve dönerken merdivende Nermin teyzeyle karşılaşıyorum."
+  },
+  {
+   "id": "e2",
+   "style": "cheerful old lady voice",
+   "text": "Maşallah, ben çok iyiyim evladım, çok meşgulüm, diyor."
+  },
+  {
+   "id": "e3",
+   "style": "soft, sad, slow",
+   "text": "İçindeki ses fısıldıyor: Bir haftadır kimse kapımı çalmadı."
+  },
+  {
+   "id": "e4",
+   "style": "hesitant",
+   "text": "Acelem var. Ayağım bir üst basamakta."
+  },
+  {
+   "id": "e5",
+   "style": "warm, decided",
+   "text": "Geri dönüyorum. Teyze, bir çay koysana, diyorum."
+  },
+  {
+   "id": "e6",
+   "style": "tender",
+   "text": "Gözleri doluyor. Bu sefer hem dudağı hem içi aynı şeyi söylüyor: Gel."
+  }
+ ]
+}

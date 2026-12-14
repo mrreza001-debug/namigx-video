@@ -1,0 +1,36 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "g6",
+   "style": "small, ashamed",
+   "text": "Sen, diyecek oluyorum. Ama o hiçbir şey söylemedi."
+  },
+  {
+   "id": "g7",
+   "style": "sad, slow",
+   "text": "Montunu alıp çıkıyor. İçinden geçen son şeyi duyuyorum: Utandım."
+  },
+  {
+   "id": "h1",
+   "style": "low, regretful",
+   "text": "Eve yürürken başımı kaldırmıyorum. Duymak, bilmek demek değilmiş."
+  },
+  {
+   "id": "h2",
+   "style": "quiet, calm",
+   "text": "Parkın önünden geçiyorum. Karanlık bankta bir adam oturuyor, kucağında evrak çantası."
+  },
+  {
+   "id": "h3",
+   "style": "shocked whisper",
+   "text": "Babam."
+  },
+  {
+   "id": "h4",
+   "style": "slow, emotional",
+   "text": "Kafasından tek cümle geçiyor, durmadan: Bir aydır işim yok, onlara nasıl söylerim?"
+  }
+ ]
+}

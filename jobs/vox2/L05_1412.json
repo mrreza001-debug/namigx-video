@@ -1,0 +1,36 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "f1",
+   "style": "excited, youthful",
+   "text": "Akşam arkadaşlarla kafedeyiz. Elif karşımda oturuyor."
+  },
+  {
+   "id": "f2",
+   "style": "nervous, dreamy",
+   "text": "Üç yıldır merak ediyorum. Beni seviyor mu?"
+  },
+  {
+   "id": "f3",
+   "style": "holding breath, quiet",
+   "text": "Kulak veriyorum. Önce sessizlik."
+  },
+  {
+   "id": "f4",
+   "style": "soft, shy, imitating her thought",
+   "text": "Sonra: Bugün ona söylemeli miyim?"
+  },
+  {
+   "id": "f5",
+   "style": "heart racing, fast",
+   "text": "Kalbim duracak gibi. Elif bana doğru eğiliyor, yanakları kızarıyor."
+  },
+  {
+   "id": "f6",
+   "style": "shy then matter of fact",
+   "text": "Arda, fermuarın açık."
+  }
+ ]
+}
