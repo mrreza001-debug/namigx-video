@@ -138,7 +138,6 @@ function buildSets() {
     K.table(g, 0, -.7, .6, .7); teapot(g, 0, .7, -.7); K.chandelier(g, 0, 4.9, -3, 1); K.rug(g, 5.6, 2.8, 0, -1.6, '#8a2f3a');
   }, WARM);
   makeSet('kafe', (g, d) => {
-    K.marbleFloor(g, 26, 18, '#c8a878', '#8a5a48', .9);
     room(g, { paper: K.damask('#3f7a70', '#2f625a'), wins: [-4.3, 0, 4.3], view: 'dusk', curtain: '#b8404a' });
     sign(g, 'KAHVE DÜKKÂNI', 0, 5.3, -5.7, 3.4, '#8a2f4a');
     rbox(g, 2.6, .1, 1.05, '#8a532f', 0, .8, -.85); lathe(g, [[0, 0], [.5, 0], [.45, .08], [.09, .14], [.12, .75], [0, .75]], '#6a3f26', 0, 0, -.85, 24);
@@ -240,7 +239,7 @@ const LONG = {
   f2: ST('kafe', [.3, 1.2, -.4, 2.6, 10, 5], [.15, 1.3, -1.1, 2.2, 4, 4], () => cafeFriends(0, { arda: { expr: 'worried', sc: .8, look: -.5 }, elif: { expr: 'smile' } }), { th: ['arda', 'BENİ SEVİYOR MU?', .55, 'soft'] }),
   f3: ST('kafe', [0, 1.45, -1.55, 2.4, -5, 2], [0, 1.5, -1.55, 1.7, 0, 2], () => cafeFriends(0, { arda: { expr: 'focused', sc: .8, look: -.5 }, elif: { expr: 'neutral' } }), { th: ['elif', '. . .', .4] }),
   f4: ST('kafe', [0, 1.5, -1.55, 2.2, 6, 2], [0, 1.55, -1.55, 1.8, 0, 2], () => [EL({ expr: 'smile', lookY: .4, look: .3 })], { th: ['elif', 'BUGÜN SÖYLEMELİ MİYİM?', .2, 'soft'] }),
-  f5: ST('kafe', [0, 1.3, -.9, 2.8, -10, 3], [.15, 1.3, -.9, 2.2, -2, 3], (u) => cafeFriends(u, { elif: { expr: 'smile', look: .7, lean: mix(0, 12, u), laughMarks: 0 }, arda: { expr: 'surprised', sc: .8, look: -.6, sweat: 1, bob: -Math.abs(Math.sin(u * 30)) * 10 } })),
+  f5: ST('kafe', [0, 1.3, -.9, 2.8, -10, 3], [.15, 1.3, -.9, 2.2, -2, 3], (u) => cafeFriends(u, { elif: { expr: 'smile', look: .7, lean: mix(0, 12, u), laughMarks: 0 }, arda: { expr: 'surprised', sc: .8, look: -.6, sweat: 1, bob: -Math.abs(Math.sin(u * 30)) * 10 } }), { cu: 'elif' }),
   f6: ST('kafe', [.3, 1.35, -.8, 2.4, 8, 3], [.2, 1.4, -.9, 2.0, 2, 3], (u) => cafeFriends(u, { elif: { expr: 'worried', look: .7, lean: 12, talk: true }, arda: { expr: u > .7 ? 'worried' : 'smile', sc: .8, look: -.6 } })),
   f7: ST('kafe', [0, 1.3, -1.1, 3.4, 0, 8], [0, 1.2, -1.0, 4.2, 6, 10], (u, t) => cafeFriends(u, { can: { expr: 'laugh', laughMarks: 1, bob: Math.sin(t * 18) * 6 }, elif: { expr: 'laugh' }, seda: { expr: 'laugh', laughMarks: 1 }, arda: { expr: 'worried', sc: .8, y: mix(-.05, -.95, S(clamp((u - .35) / .5))), sweat: 1 } })),
   g1: ST('kafe', [-1.35, 1.45, -1.6, 2.8, 12, 4], [-1.3, 1.45, -1.6, 2.3, 4, 4], (u, t) => cafeFriends(u, { can: { expr: 'laugh', talk: true, look: .7, armR: [110 + wig(t) * 20, 40] }, elif: { expr: 'grin', look: -.7 } })),
@@ -292,7 +291,7 @@ const SHORTS = {
   s6: { ...LONG.d3, c: (u) => [ARDA(.8, -1.7, { expr: 'proud', look: -.8, talk: u < .35, armR: [110, 30] }), P('patron', -.9, -1.7, { expr: u > .35 ? 'grin' : 'neutral', look: .8, armL: u > .35 ? [150, 20] : [12, 8], armR: u > .35 ? [150, 20] : [12, 8], bob: u > .35 ? -Math.abs(Math.sin(u * 20)) * 14 : 0 })] },
   s7: { ...LONG.f1, b: [0, 1.35, -1.4, 2.6, 4, 5], th: ['arda', 'BENİ SEVİYOR MU?', .72, 'soft'], c: () => cafeFriends(0, { arda: { expr: 'worried', sc: .8, look: -.5 } }) },
   s8: { ...LONG.f4, th: ['elif', 'BUGÜN SÖYLEMELİ MİYİM?', .35, 'soft'] },
-  s9: LONG.f5,
+  s9: { ...LONG.f5, cu: 'elif' },
   s10: { ...LONG.f6, a: [.3, 1.3, -.9, 3.4, 6, 3], b: [.2, 1.35, -1.0, 3.0, 2, 3], c: (u) => cafeFriends(u, { ax: 1.0, can: { expr: u > .6 ? 'laugh' : 'smile', look: .7 }, seda: { expr: u > .6 ? 'laugh' : 'smile', look: -.7 }, elif: { expr: 'worried', look: .7, lean: 12, talk: true }, arda: { expr: u > .6 ? 'surprised' : 'smile', sc: .8, look: -.6, sweat: u > .6 ? 1 : 0 } }) },
 };
 
@@ -370,7 +369,7 @@ export function frame(t) {
   const th = sh.th || (sh.many && sh.many[0]);
   const e = S(u); let c = sh.a.map((v, k) => mix(v, sh.b[k], e)); let punch = 1 + .07 * (1 - S(clamp(su * dur / n / .35)));
   const mains = list.filter(p => !p.bg);
-  const closeName = sh.cu === null ? null : (th ? th[0] : (mains.find(p => p.talk) || mains[0])?.name);
+  const closeName = sh.cu === null ? null : sh.cu || (th ? th[0] : (mains.find(p => p.talk) || mains[0])?.name);
   const closeAt = closeName && at[closeName];
   let isClose = false;
   if (seg % 2 === 1 && closeAt && !sh.many && sh.s !== 'gokyuzu') {
