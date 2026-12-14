@@ -10,7 +10,7 @@ const page = await browser.newPage();
 page.on('pageerror', e => { console.log('PAGEERROR', e.message); process.exit(1); });
 page.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', m.text()); });
 await page.setViewport({ width: W, height: H });
-await page.goto(`http://127.0.0.1:${port}/engine/index.html?v=${V}&w=${W}&h=${H}${a.nocap ? '&nocap=1' : ''}${a.cover ? '&cover=1' : ''}`);
+await page.goto(`http://127.0.0.1:${port}/engine/index.html?v=${V}&s=${a.s || 'film'}&w=${W}&h=${H}${a.nocap ? '&nocap=1' : ''}${a.cover ? '&cover=1' : ''}`);
 await page.waitForFunction(() => window.__ready, { timeout: 180000 });
 const meta = await page.evaluate(() => window.__meta);
 const grab = async (t, type = 'image/jpeg') => { const u = await page.evaluate((t, type) => { window.render(t); return document.getElementById('out').toDataURL(type, .95); }, t, type); return Buffer.from(u.slice(u.indexOf(',') + 1), 'base64'); };

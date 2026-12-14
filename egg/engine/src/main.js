@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { Post } from './post.js';
 const q = new URLSearchParams(location.search);
-const W = +(q.get('w') || 720), H = +(q.get('h') || 1280), V = q.get('v') || 'short';
+const W = +(q.get('w') || 720), H = +(q.get('h') || 1280), V = q.get('v') || 'short', S = q.get('s') || 'film';
 const glc = document.getElementById('gl'), out = document.getElementById('out');
 glc.width = W; glc.height = H; out.width = W; out.height = H;
 const renderer = new THREE.WebGLRenderer({ canvas: glc, antialias: false, preserveDrawingBuffer: true });
@@ -12,8 +12,8 @@ renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.N
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 const g = out.getContext('2d');
 const font = new FontFace('Cap', 'url(/fonts/cap.ttf)'); await font.load(); document.fonts.add(font);
-const data = await (await fetch(`/stories/film/data_${V}.json`)).json();
-const story = await import('/stories/film/story.js');
+const data = await (await fetch(`/stories/${S}/data_${V}.json`)).json();
+const story = await import(`/stories/${S}/story.js`);
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#1b1f4a');
 const cam = new THREE.PerspectiveCamera(34, W / H, .2, 500);
 const ctx = { THREE, scene, cam, renderer, W, H, data, variant: V, fps: 24, nocap: q.has('nocap'), cover: q.has('cover'), g };
