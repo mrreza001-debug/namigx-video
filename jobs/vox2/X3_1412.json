@@ -1,0 +1,31 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "t2",
+   "style": "low, inner struggle",
+   "text": "Yalan söylediğini biliyorum. Bildiğimi bilmesini istemiyorum."
+  },
+  {
+   "id": "t3",
+   "style": "soft, patient",
+   "text": "Cebimden sabah aldığım simidi çıkarıp ikiye bölüyorum. Yarısını ona uzatıyorum."
+  },
+  {
+   "id": "t4",
+   "style": "quiet, tender",
+   "text": "Konuşmadan yiyoruz. Sokak lambası yanıyor. Babamın elleri titriyor."
+  },
+  {
+   "id": "t5",
+   "style": "gentle",
+   "text": "Benim de bugün berbat geçti baba, diyorum. Arkadaşımı kırdım."
+  },
+  {
+   "id": "t6",
+   "style": "deep warm father",
+   "text": "Babam dönüp bana bakıyor: Özür diledin mi? Daha değil. Geç kalma, diyor."
+  }
+ ]
+}

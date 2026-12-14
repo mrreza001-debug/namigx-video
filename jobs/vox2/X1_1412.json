@@ -1,0 +1,31 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "p6",
+   "style": "thoughtful, soft",
+   "text": "İlk kez gülümsüyorum. Bazı kafaların içi çok güzel."
+  },
+  {
+   "id": "q1",
+   "style": "light, narrating",
+   "text": "Öğle yemeğinde herkes aynı şeyi söylüyor: Diyetteyim."
+  },
+  {
+   "id": "q2",
+   "style": "comic, fast",
+   "text": "Herkesin içinden de aynı şey geçiyor: Baklava."
+  },
+  {
+   "id": "q3",
+   "style": "confident, smiling",
+   "text": "Ortaya bir tepsi baklava koyuyorum. Ofisin kahramanı oluyorum."
+  },
+  {
+   "id": "q4",
+   "style": "proud then uneasy",
+   "text": "Kendimi yenilmez hissediyorum. Kim ne istiyor, hepsini biliyorum."
+  }
+ ]
+}

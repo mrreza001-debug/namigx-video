@@ -1,0 +1,31 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "r1",
+   "style": "heavy, slow",
+   "text": "Masadakiler bana bakıyor. Akıllarından geçenleri tek tek duyuyorum."
+  },
+  {
+   "id": "r2",
+   "style": "hurt, quiet",
+   "text": "Ne boşboğaz adam. Ona bir daha sır verilmez."
+  },
+  {
+   "id": "r3",
+   "style": "small voice, devastated",
+   "text": "En acısı Elif. Onu böyle bilmezdim, diyor içinden."
+  },
+  {
+   "id": "r4",
+   "style": "low, breaking",
+   "text": "Ağzını açıp tek kelime etmiyor. Keşke etseydi. Keşke duymasaydım."
+  },
+  {
+   "id": "t1",
+   "style": "deep tired father voice, forced cheer",
+   "text": "Gülümsüyor: İyiydi. Toplantı uzadı, ondan geciktim."
+  }
+ ]
+}

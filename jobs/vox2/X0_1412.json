@@ -1,0 +1,31 @@
+{
+ "ref": "voices/namiq_tr_ref_raw.wav",
+ "lang": "tr",
+ "lines": [
+  {
+   "id": "p1",
+   "style": "curious, playful",
+   "text": "Yolda bir de oyun buluyorum. Simitçiye yaklaşıyorum."
+  },
+  {
+   "id": "p2",
+   "style": "amused",
+   "text": "Daha ağzımı açmadan aklından geçiyor: Bu yine bozuk para soracak."
+  },
+  {
+   "id": "p3",
+   "style": "cheerful, teasing",
+   "text": "Cebimden tam parayı çıkarıp veriyorum. Simitçinin gözleri kocaman oluyor."
+  },
+  {
+   "id": "p4",
+   "style": "amazed comic",
+   "text": "İçinden: Kıyamet mi kopuyor?"
+  },
+  {
+   "id": "p5",
+   "style": "warm, amused",
+   "text": "Parkta küçük bir kız balonuna bakıyor. Aklında kocaman bir plan var: Büyüyünce balon olacağım."
+  }
+ ]
+}
