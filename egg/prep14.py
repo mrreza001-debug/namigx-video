@@ -22,7 +22,7 @@ def emit(v, lines, track, DUR):
     json.dump(dict(DUR=DUR, lines=lines, env=env, cover=dict(port=COVER[v][0], land=COVER[v][1])), open(f'stories/d14/data_{v}.json', 'w'), ensure_ascii=False)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', f'../work1412/voice_{v}.wav'], input=track.astype(np.float32).tobytes(), check=True)
     print(v, len(lines), 'lines', round(DUR, 1), 's')
-for v, script in [] if '--short' in sys.argv else [('long', LONG), ('elec', ELEC)]:
+for v, script in [] if '--short' in sys.argv else [x for x in [('long', LONG), ('elec', ELEC)] if '--elec' not in sys.argv or x[0] == 'elec']:
     t = .12; lines = []; chunks = []
     for i, s, text in script:
         if FAKE: au = np.zeros(int(len(text.split()) / 2.2 * SR), np.float32); m = []
@@ -35,6 +35,7 @@ for v, script in [] if '--short' in sys.argv else [('long', LONG), ('elec', ELEC
     for off, au in chunks: track[off:off + len(au)] += au
     emit(v, lines, track[:int(DUR * SR)], DUR)
 # short: one ElevenLabs take; cut it at sentence boundaries and open small gaps for the pictures
+if '--elec' in sys.argv: sys.exit(0)
 S = json.load(open('../work1412/emin_words.json'))   # [[word, start, end]] without audio tags
 au = load('../work1412/emin.mp3'); GAP = dict(s1=.35, s2=.25, s3=.3, s4=.45, s5=.3, s6=.5, s7=.3, s8=.45, s9=.7, s10=1.6)
 k = 0; t = 0.; lines = []; parts = []; spans = []
