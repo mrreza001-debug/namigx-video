@@ -6,3 +6,5 @@ props_*.json
 public/*_tl.json
 !public/qc_tl.json
 __pycache__/
+work1512/voice/
+work1512/zips/
