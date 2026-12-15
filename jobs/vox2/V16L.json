@@ -1,0 +1,251 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "mode": "prompt",
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "id": "a1",
+   "text": "Vitrindeki bütün altınlar benim. Ama bir simit uzatacak tek bir el yok."
+  },
+  {
+   "id": "a2",
+   "text": "Bağırıyorum: Bu altınların hepsi bedava! Kimse gelmiyor."
+  },
+  {
+   "id": "a3",
+   "text": "Bu şehirde bir tek ben varım."
+  },
+  {
+   "id": "b1",
+   "text": "Her şey bu sabah başladı. Gözümü açtım, ev tuhaf biçimde sessizdi."
+  },
+  {
+   "id": "b2",
+   "text": "Annem kahvaltı için seslenmedi. Çaydanlık bile ötmüyor."
+  },
+  {
+   "id": "b3",
+   "text": "Anne? diye bağırdım. Cevap yok. Sadece duvar saatinin tıkırtısı."
+  },
+  {
+   "id": "b4",
+   "text": "Pencereden baktım. Sokak bomboş, ışıklar yanıyor ama kimse yok."
+  },
+  {
+   "id": "b4a",
+   "text": "Mutfağa indim. Masada kahvaltı hazır, çay demli, ama sandalyelerde kimse oturmuyor."
+  },
+  {
+   "id": "b5",
+   "text": "Peki dünyada tek insan sen olsaydın, ne yapardın? Ben bunu o sabah öğrendim."
+  },
+  {
+   "id": "c1",
+   "text": "Sokağa fırladım. Arabalar yerinde, kapıları açık, anahtarları üstünde."
+  },
+  {
+   "id": "c2",
+   "text": "Bir dolmuş durakta bekliyor. Motor çalışıyor, şoför koltuğu boş."
+  },
+  {
+   "id": "c3",
+   "text": "Direksiyona geçtim. Şoför benim, yolcu benim, biletçi de ben!"
+  },
+  {
+   "id": "c4",
+   "text": "Kornaya bastım. Bütün mahalle yankılandı, ama pencerelerden tek bir kafa çıkmadı."
+  },
+  {
+   "id": "c4a",
+   "text": "Caddede yürüdüm. Trafik lambaları sırayla kırmızı, sarı, yeşil oluyor, kimseye ihtiyaç yokmuş gibi."
+  },
+  {
+   "id": "c4b",
+   "text": "Yaya geçidinde durdum, iki yana baktım. Bu kadar dikkatli geçmişliğim yok!"
+  },
+  {
+   "id": "d1",
+   "text": "Fırına girdim. Simitler tepsilerde, sıcacık."
+  },
+  {
+   "id": "d2",
+   "text": "Ne fırıncı var, ne kasiyer. Bir simit aldım."
+  },
+  {
+   "id": "d3",
+   "text": "Parasını tezgâha bıraktım. Kime bıraktığımı bilmiyorum, alışkanlık."
+  },
+  {
+   "id": "d4",
+   "text": "Üç simit daha yedim. Kimse karışmadı. Bu kadar kolay olmamalıydı."
+  },
+  {
+   "id": "d4a",
+   "text": "Fırının arka odasında hamur makinesi dönüyor. Dünya durmuş ama fırın bildiğini okuyor."
+  },
+  {
+   "id": "e1",
+   "text": "Karakola gittim. Belki biri vardır diye."
+  },
+  {
+   "id": "e2",
+   "text": "Masada çay duruyor, hâlâ sıcak. Ama koltuk boş."
+  },
+  {
+   "id": "e3",
+   "text": "Telsizi kaptım. Ben Arda! Duyan var mı?"
+  },
+  {
+   "id": "e4",
+   "text": "Cızırtı. Sonra yine cızırtı. Başka hiçbir şey."
+  },
+  {
+   "id": "e5",
+   "text": "Kendi kendime rapor yazdım. Şikâyetçi ben, suçlu da ben. Kendimi gözaltına alamadım."
+  },
+  {
+   "id": "e5a",
+   "text": "Nöbet defterine adımı yazdım. Tarih, saat, olay: Tek başıma kaldım."
+  },
+  {
+   "id": "f1",
+   "text": "Annemin ofisine çıktım. Bilgisayarlar açık, kahveler soğumuş."
+  },
+  {
+   "id": "f2",
+   "text": "Müdürün koltuğuna oturdum. Dönüyor, dönüyor! Kimse bana bağırmıyor."
+  },
+  {
+   "id": "f3",
+   "text": "Toplantı odasında kendi kendime sunum yaptım. Herkes çok alkışladı, yani ben."
+  },
+  {
+   "id": "f3a",
+   "text": "Ofisin yazıcısı bile boş boş çalışıyor. Tek bir kâğıt çıkarıp bana uzatıyor: Haftalık proje."
+  },
+  {
+   "id": "f4",
+   "text": "Ama alkış sesi ne kadar yalnız çıkıyormuş, bilir misin?"
+  },
+  {
+   "id": "g1",
+   "text": "Pazara indim. Tezgâhlar dolu, ama satıcılar yok."
+  },
+  {
+   "id": "g2",
+   "text": "Bir elma aldım. Kimse kaç para diye sormadı bile."
+  },
+  {
+   "id": "g3",
+   "text": "Bir kasa kiraz kaptım. Cebime sığmadı, ağzıma sığdırmaya çalıştım."
+  },
+  {
+   "id": "g4",
+   "text": "Bir elmayı havaya attım, tutamadım. Ay! dedim. Güleni bile yok."
+  },
+  {
+   "id": "g4a",
+   "text": "Balıkçı tezgâhına uğradım. Tezgâhta balıklar, bir de martı. Martıya sordum: Sen de mi tek kaldın?"
+  },
+  {
+   "id": "g4b",
+   "text": "Martı cevap vermedi ama balığımı kaptı. Demek ki yalnız değilmişim, soyulmuşum."
+  },
+  {
+   "id": "h1",
+   "text": "Kuyumcunun kapısı açıktı. İçeri girdim."
+  },
+  {
+   "id": "h2",
+   "text": "Altınlar, yüzükler, kolyeler. Hepsi benim, kimse itiraz etmiyor."
+  },
+  {
+   "id": "h3",
+   "text": "Taktım, taktım, taktım. Aynada kral gibiydim, ama krallığımda kimse yoktu."
+  },
+  {
+   "id": "h4",
+   "text": "Bir altın tutup bir simit uzatmak isterdim. Uzatacak elin yoksa neye yarar?"
+  },
+  {
+   "id": "h4a",
+   "text": "Dükkânın kapısına baktım. Kasa açık, alarm sessiz. Hırsız olmak için bile izleyen biri lazımmış."
+  },
+  {
+   "id": "i1",
+   "text": "Akşam oldu. Bütün sokak lambaları kendi kendine yandı."
+  },
+  {
+   "id": "i2",
+   "text": "Parka gittim, salıncağa oturdum. Eskiden sıra beklerdim."
+  },
+  {
+   "id": "i3",
+   "text": "Şimdi sıra da yok, bekleyen de. Salıncak fazla hızlı sallanıyor."
+  },
+  {
+   "id": "i3a",
+   "text": "Sokak lambalarının altında yürüdüm. Kendi gölgem bile benimle konuşmak istemiyor gibiydi."
+  },
+  {
+   "id": "i4",
+   "text": "Eve döndüm. Mutfakta üç tabak duruyordu: annem, babam, ben."
+  },
+  {
+   "id": "i5",
+   "text": "Annemin sandalyesine baktım. Boş.",
+   "style": "calm, quiet",
+   "mode": "style"
+  },
+  {
+   "id": "i6",
+   "text": "Yüksek sesle konuştum: Anne, bir daha geç kalkarsam kızma. Çünkü sensiz kahvaltı olmuyor."
+  },
+  {
+   "id": "i6a",
+   "text": "Evin bütün odalarını tek tek dolaştım. Her odada, kapıyı açtığımda birinin çıkmasını bekledim."
+  },
+  {
+   "id": "i7",
+   "text": "Bir sessizlik oldu. Sonra duvar saati yedi kere çaldı."
+  },
+  {
+   "id": "j1",
+   "text": "Tam o sırada telefon çaldı!",
+   "style": "surprised",
+   "mode": "style"
+  },
+  {
+   "id": "j2",
+   "text": "Titreyen elle açtım: Alo?"
+  },
+  {
+   "id": "j3",
+   "text": "Karşıdan bir ses: Ben de kimseyi bulamadım. Sen kimsin?"
+  },
+  {
+   "id": "j4",
+   "text": "Meğer dünyada tek insan iki kişiymiş. Aynı sokakta, aynı yalnızlıkta."
+  },
+  {
+   "id": "j5",
+   "text": "Birbirimizi bulmak üç saat sürdü. Ama duyduğum en güzel selam o oldu."
+  },
+  {
+   "id": "j5a",
+   "text": "Meğer o da aynı gün, aynı sabah, kendi sokağında benim gibi uyanmış."
+  },
+  {
+   "id": "j6",
+   "text": "Merhaba, dedim. Simit ister misin?"
+  },
+  {
+   "id": "j7",
+   "text": "Gülmeye başladı: Parasını tezgâha bıraktın mı? Bıraktım, dedim. İkimiz de kahkaha attık."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "mode": "prompt",
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "id": "n1",
+   "text": "Diş fırçamı ağzıma götürdüm, sapı elimde ufalandı. Su şişesi de parmaklarımın arasında dağılıyor!"
+  },
+  {
+   "id": "n2",
+   "text": "Mutfağa koşuyorum. Süt şişesi yerde, kapağı yok, buzdolabının rafları çökmüş."
+  },
+  {
+   "id": "n3",
+   "text": "Telefonum ekranı çatlak, tuşlar elimde dökülüyor. Annemi arayamıyorum."
+  },
+  {
+   "id": "n4",
+   "text": "Pazara koşuyorum. Satıcı şaşkın: Torba yok, kasa yok, elmaları nereye koyayım?"
+  },
+  {
+   "id": "n5",
+   "text": "Elmaları ceplerime dolduruyorum. Ceplerim yetmiyor, gömleğimin içine de koyuyorum."
+  },
+  {
+   "id": "n6",
+   "text": "Eve dönüyorum. Annem gözlüğünü arıyor, camlar çoktan toz olmuş."
+  },
+  {
+   "id": "n7",
+   "text": "Ama bakıyorum, her şey bitmemiş: cam bardak, çelik tencere, tahta kaşık."
+  },
+  {
+   "id": "n8",
+   "text": "Annem çorbayı kaynatıyor, bana ağaç dalından bir fırça uzatıyor: Bununla idare et.",
+   "style": "surprised",
+   "mode": "style"
+  },
+  {
+   "id": "n9",
+   "text": "Tahta fırçayla dişlerimi fırçalıyorum. Ağzım kıymık dolu ama dişlerim pırıl pırıl!"
+  }
+ ]
+}
