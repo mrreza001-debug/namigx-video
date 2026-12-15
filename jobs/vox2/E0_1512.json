@@ -1,0 +1,38 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "n1",
+   "style": "loud, cheerful, calling out",
+   "text": "Pazarda bağırıyorum: Elma kaç para?",
+   "mode": "style"
+  },
+  {
+   "id": "n2",
+   "style": "tired old seller, gloomy",
+   "text": "Satıcı boş kasayı gösteriyor: Bu yıl tek elma yok, kardeşim.",
+   "mode": "style"
+  },
+  {
+   "id": "n3",
+   "style": "worried, fast",
+   "text": "Çilek yok, kabak yok. Arılar gideli çiçekler açıyor, çoğu meyveye dönmüyor.",
+   "mode": "style"
+  },
+  {
+   "id": "n4",
+   "style": "comic, amazed",
+   "text": "Kuyumcunun vitrininde bir kavanoz bal. Başında iki bekçi!",
+   "mode": "style"
+  },
+  {
+   "id": "n5",
+   "style": "",
+   "text": "Köylüler ağaçların altında, ellerinde fırça, çiçekten çiçeğe polen taşıyor.",
+   "mode": "prompt"
+  }
+ ]
+}

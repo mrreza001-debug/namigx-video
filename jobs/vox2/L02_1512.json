@@ -1,0 +1,44 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "c7",
+   "style": "amazed, whisper",
+   "text": "Elimi kaldırıyorum. Hiçbir şey. Burnuma dokunuyorum. Burnum orada.",
+   "mode": "style"
+  },
+  {
+   "id": "c8",
+   "style": "",
+   "text": "Üstüme bir kazak geçiriyorum. Bir dakika sonra o da siliniyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "c9",
+   "style": "excited, mischievous",
+   "text": "Bir saniye. Bu, dünyanın en güzel günü olabilir!",
+   "mode": "style"
+  },
+  {
+   "id": "d1",
+   "style": "",
+   "text": "Sokağa çıkıyorum. Kimse bana bakmıyor, kimse selam vermiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d2",
+   "style": "playful",
+   "text": "Fırından sıcacık bir simit alıyorum. Parasını tezgâha bırakıyorum.",
+   "mode": "style"
+  },
+  {
+   "id": "d3",
+   "style": "",
+   "text": "Elimde tuttuğum şeyler görünmeye devam ediyor.",
+   "mode": "prompt"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "f1",
+   "style": "",
+   "text": "Akşam oluyor. Sokak lambaları yanıyor. Güzel gün dediğim şey bitiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "f2",
+   "style": "",
+   "text": "Parkta bankta oturuyorum. Yanıma bir adam oturacak gibi oluyor, neredeyse üstüme.",
+   "mode": "prompt"
+  },
+  {
+   "id": "f3",
+   "style": "surprised, comic",
+   "text": "Son anda kalkıyorum. Benim yerim artık boş yer.",
+   "mode": "style"
+  },
+  {
+   "id": "f4",
+   "style": "quiet, lonely",
+   "text": "Kimse gülümsemiyor, çünkü kimse görmüyor.",
+   "mode": "style"
+  },
+  {
+   "id": "f5",
+   "style": "lonely, soft",
+   "text": "Sabah istediğim şey buydu. Şimdi tek istediğim, biri adımı söylesin.",
+   "mode": "style"
+  },
+  {
+   "id": "f6",
+   "style": "",
+   "text": "Uzaktan bir ses duyuyorum. Elif, sokak sokak adımı sesleniyor.",
+   "mode": "prompt"
+  }
+ ]
+}

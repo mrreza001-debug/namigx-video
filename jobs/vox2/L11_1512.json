@@ -1,0 +1,44 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "h3",
+   "style": "breathless, amazed",
+   "text": "Un yüzüme yapışıyor. Kaşlarım beliriyor, sonra burnum, sonra ağzım.",
+   "mode": "style"
+  },
+  {
+   "id": "h4",
+   "style": "emotional mother, whisper",
+   "text": "Annem bana bakıyor. Tam gözümün içine: Buradasın.",
+   "mode": "style"
+  },
+  {
+   "id": "h5",
+   "style": "very soft, moved",
+   "text": "Bütün gün duymak istediğim tek kelime.",
+   "mode": "style"
+  },
+  {
+   "id": "h6",
+   "style": "",
+   "text": "Sarılıyor. Sarıldığı yerden renk geri geliyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "h7",
+   "style": "",
+   "text": "Önce omuzlarım, sonra kollarım, en son ellerim.",
+   "mode": "prompt"
+  },
+  {
+   "id": "h8",
+   "style": "happy tearful young woman",
+   "text": "Elif gülüyor, ağlıyor: Bir daha böyle kaybolursan seni ben saklarım!",
+   "mode": "style"
+  }
+ ]
+}

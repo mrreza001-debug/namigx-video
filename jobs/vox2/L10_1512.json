@@ -1,0 +1,44 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "g8",
+   "style": "intense, slow",
+   "text": "Kâğıda büyük harflerle yazıyorum: ANNE, BURADAYIM.",
+   "mode": "style"
+  },
+  {
+   "id": "g9",
+   "style": "terrified man, loud",
+   "text": "Hayalet! diye bağırıp polis masanın altına giriyor.",
+   "mode": "style"
+  },
+  {
+   "id": "g10",
+   "style": "",
+   "text": "Annem kâğıdı alıyor. Uzun uzun bakıyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "g11",
+   "style": "crying mother, trembling",
+   "text": "Bu harfler. Dünyada bu kadar çirkin yazan bir tek benim oğlum var.",
+   "mode": "style"
+  },
+  {
+   "id": "h1",
+   "style": "",
+   "text": "Kimseye bir şey söylemeden çantasını açıyor. İçinde pazardan aldığı un.",
+   "mode": "prompt"
+  },
+  {
+   "id": "h2",
+   "style": "",
+   "text": "Paketi yırtıyor ve bir avuç unu havaya savuruyor.",
+   "mode": "prompt"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "a1",
+   "style": "tense, shaken",
+   "text": "Annem karakolda ağlıyor: Oğlum kayboldu!",
+   "mode": "style"
+  },
+  {
+   "id": "a2",
+   "style": "desperate, fast",
+   "text": "Oysa ben tam yanındayım. Elini tutacak kadar yakınım.",
+   "mode": "style"
+  },
+  {
+   "id": "a3",
+   "style": "low, scared",
+   "text": "Ve beni göremiyor.",
+   "mode": "style"
+  },
+  {
+   "id": "b1",
+   "style": "",
+   "text": "Her şey bu sabah başladı. Gözümü açtım ve görünmez olmuştum.",
+   "mode": "prompt"
+  },
+  {
+   "id": "b2",
+   "style": "",
+   "text": "Görünmeyen birini kimse arayamaz sandım.",
+   "mode": "prompt"
+  },
+  {
+   "id": "b3",
+   "style": "curious, low",
+   "text": "Peki seni kimse göremezse, gerçekten kim arar?",
+   "mode": "style"
+  }
+ ]
+}

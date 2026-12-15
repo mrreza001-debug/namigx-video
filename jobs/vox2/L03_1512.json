@@ -1,0 +1,44 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "d4",
+   "style": "imitating a terrified man, loud",
+   "text": "Fırıncı bağırıyor: Simit yürüyor! Simit kaçıyor!",
+   "mode": "style"
+  },
+  {
+   "id": "d5",
+   "style": "comic, fast",
+   "text": "Eline süpürgeyi alıyor. Ben koşuyorum, simit koşuyor, o koşuyor.",
+   "mode": "style"
+  },
+  {
+   "id": "d6",
+   "style": "relieved, breathless",
+   "text": "Simidi bir lokmada yutuyorum. Fırıncı boş havaya bakakalıyor.",
+   "mode": "style"
+  },
+  {
+   "id": "d7",
+   "style": "",
+   "text": "Köşede bir çocuk top oynuyor. Top ayağıma geliyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d8",
+   "style": "happy",
+   "text": "Öyle bir vuruyorum ki, top duvardan dönüp kucağına düşüyor.",
+   "mode": "style"
+  },
+  {
+   "id": "d9",
+   "style": "amazed child voice",
+   "text": "Çocuk gözlerini açıyor: Topum beni seviyor!",
+   "mode": "style"
+  }
+ ]
+}

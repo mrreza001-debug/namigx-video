@@ -1,0 +1,44 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "g2",
+   "style": "crying mother",
+   "text": "Annem orada: Oğlum sabahtan beri yok. Dün akşam yüzüme bile bakmadı.",
+   "mode": "style"
+  },
+  {
+   "id": "g3",
+   "style": "",
+   "text": "Dün akşam. Sofrada telefona bakıyordum. Bir şeyler anlatıyordu.",
+   "mode": "prompt"
+  },
+  {
+   "id": "g4",
+   "style": "regretful, quiet",
+   "text": "Ne anlattığını hatırlamıyorum.",
+   "mode": "style"
+  },
+  {
+   "id": "g5",
+   "style": "tired policeman, deep",
+   "text": "Polis esniyor: Gençtir hanımefendi, gelir.",
+   "mode": "style"
+  },
+  {
+   "id": "g6",
+   "style": "determined",
+   "text": "Masadaki kalemi kapıyorum.",
+   "mode": "style"
+  },
+  {
+   "id": "g7",
+   "style": "",
+   "text": "Kalem havaya kalkıyor. Polisin esnemesi yarıda kalıyor.",
+   "mode": "prompt"
+  }
+ ]
+}

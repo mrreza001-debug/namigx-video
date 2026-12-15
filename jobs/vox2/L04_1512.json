@@ -1,0 +1,44 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "d10",
+   "style": "",
+   "text": "Sonra Nermin teyzeyi görüyorum. Poşeti yırtılmış, portakallar yokuş aşağı gidiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d11",
+   "style": "",
+   "text": "Tek tek toplayıp kucağına koyuyorum.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d12",
+   "style": "warm old woman",
+   "text": "Havaya dönüyor: Kimsen, Allah razı olsun evladım.",
+   "mode": "style"
+  },
+  {
+   "id": "d13",
+   "style": "soft",
+   "text": "Göremediği birine teşekkür ediyor. İçim ısınıyor.",
+   "mode": "style"
+  },
+  {
+   "id": "d14",
+   "style": "",
+   "text": "Tek beni gören, mahallenin kedisi Pamuk. Peşimden hiç ayrılmıyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "e1",
+   "style": "",
+   "text": "Öğlene doğru ofise giriyorum. Masam boş. Herkes çalışıyor.",
+   "mode": "prompt"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "h9",
+   "style": "comic policeman, shaky",
+   "text": "Polis masanın altından soruyor: Gitti mi?",
+   "mode": "style"
+  },
+  {
+   "id": "i1",
+   "style": "",
+   "text": "Eve dönüyoruz. Annem çorbayı ısıtıyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "i2",
+   "style": "quiet, warm",
+   "text": "Telefonumu ters çevirip masaya bırakıyorum.",
+   "mode": "style"
+  },
+  {
+   "id": "i3",
+   "style": "gentle, sincere",
+   "text": "Anne, diyorum, dün akşam bana ne anlatıyordun?",
+   "mode": "style"
+  },
+  {
+   "id": "i4",
+   "style": "surprised mother, soft",
+   "text": "Kaşık elinde kalıyor: Gerçekten dinleyecek misin?",
+   "mode": "style"
+  },
+  {
+   "id": "i5",
+   "style": "",
+   "text": "Anlatıyor. Komşuyu, dizini, küçükken korktuğu karanlığı.",
+   "mode": "prompt"
+  }
+ ]
+}

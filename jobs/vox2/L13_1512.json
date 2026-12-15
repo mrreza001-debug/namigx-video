@@ -1,0 +1,38 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "i6",
+   "style": "",
+   "text": "İki saat hiç sözünü kesmiyorum.",
+   "mode": "prompt"
+  },
+  {
+   "id": "i7",
+   "style": "curious",
+   "text": "Ona bakarken bir şey fark ediyorum.",
+   "mode": "style"
+  },
+  {
+   "id": "i8",
+   "style": "careful, puzzled",
+   "text": "Anne, sen saçını mı kestirdin?",
+   "mode": "style"
+  },
+  {
+   "id": "i9",
+   "style": "indignant mother, comic",
+   "text": "Üç hafta oldu keseli!",
+   "mode": "style"
+  },
+  {
+   "id": "i10",
+   "style": "deflated, comic, slow",
+   "text": "Meğer bu evde görünmez olan tek kişi ben değilmişim.",
+   "mode": "style"
+  }
+ ]
+}

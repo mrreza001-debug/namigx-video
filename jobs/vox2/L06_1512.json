@@ -1,0 +1,44 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "e8",
+   "style": "serious young woman, worried",
+   "text": "Arda haber vermeden kaybolmaz. Bir şey oldu.",
+   "mode": "style"
+  },
+  {
+   "id": "e9",
+   "style": "",
+   "text": "Telefonunu alıp beni arıyor. Telefonum cebimde titriyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "e10",
+   "style": "anxious",
+   "text": "Açıyorum. Alo diyorum, Elif, buradayım!",
+   "mode": "style"
+  },
+  {
+   "id": "e11",
+   "style": "worried young woman",
+   "text": "Elif dinliyor, dinliyor: Ses yok. Arda, orada mısın?",
+   "mode": "style"
+  },
+  {
+   "id": "e12",
+   "style": "sad, low",
+   "text": "Buradayım. Ama bunu ona anlatamıyorum.",
+   "mode": "style"
+  },
+  {
+   "id": "e13",
+   "style": "",
+   "text": "Ekranı gözümün önünde. Annemin numarasını arıyor.",
+   "mode": "prompt"
+  }
+ ]
+}

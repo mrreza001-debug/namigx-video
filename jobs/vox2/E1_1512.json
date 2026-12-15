@@ -1,0 +1,32 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "n6",
+   "style": "",
+   "text": "Bir arının işini koca köy yapıyor, yine de yetişemiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "n7",
+   "style": "relieved",
+   "text": "Neyse ki ekmek duruyor. Buğdayın arıya ihtiyacı yok.",
+   "mode": "style"
+  },
+  {
+   "id": "n8",
+   "style": "whisper, excited",
+   "text": "Derken kulağımda bir vızıltı. Arı! Bütün pazar nefesini tutuyor.",
+   "mode": "style"
+  },
+  {
+   "id": "n9",
+   "style": "overjoyed, comic",
+   "text": "Geliyor, geliyor ve burnumu sokuyor. Hiç bu kadar sevinmemiştim!",
+   "mode": "style"
+  }
+ ]
+}

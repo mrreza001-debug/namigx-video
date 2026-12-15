@@ -1,0 +1,44 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "c1",
+   "style": "warm mother, loud",
+   "text": "Annem kapıyı açıyor: Arda, kalk, kahvaltı hazır!",
+   "mode": "style"
+  },
+  {
+   "id": "c2",
+   "style": "",
+   "text": "Yataktan doğruluyorum. Annem yorgana bakıyor, sonra bana. Hayır, içimden bakıyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "c3",
+   "style": "annoyed mother",
+   "text": "Yine haber vermeden çıkmış bu çocuk, diyor.",
+   "mode": "style"
+  },
+  {
+   "id": "c4",
+   "style": "confused, loud",
+   "text": "Anne, buradayım! diye bağırıyorum.",
+   "mode": "style"
+  },
+  {
+   "id": "c5",
+   "style": "",
+   "text": "Dönüp bile bakmıyor. Sesim de görünmez olmuş.",
+   "mode": "prompt"
+  },
+  {
+   "id": "c6",
+   "style": "nervous, fast",
+   "text": "Aynaya koşuyorum. Aynada sadece arkamdaki duvar var.",
+   "mode": "style"
+  }
+ ]
+}
