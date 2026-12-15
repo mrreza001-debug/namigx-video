@@ -1,0 +1,14 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.8,
+ "lines": [
+  {
+   "id": "h5b",
+   "style": "trembling, tender",
+   "text": "Anne... diyorum.",
+   "mode": "prompt"
+  }
+ ]
+}
