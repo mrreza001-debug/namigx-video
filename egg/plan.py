@@ -1,9 +1,9 @@
 import json
 fps = 24; inc = []
 want = open('render.txt').read().split()
-for v, w, h, nocap, step in [('long', 1920, 1080, 1, 420), ('short', 1080, 1920, 0, 180), ('elec', 1080, 1920, 0, 180)]:
+for v, w, h, nocap, step in [('long', 1920, 1080, 1, 500), ('short', 1080, 1920, 0, 260), ('bee', 1080, 1920, 0, 250)]:
     if v not in want: continue
-    N = round(json.load(open(f'stories/d14/data_{v}.json'))['DUR'] * fps)
+    N = round(json.load(open(f'stories/d15/data_{v}.json'))['DUR'] * fps)
     for k, a in enumerate(range(0, N, step)):
         inc.append(dict(v=v, w=w, h=h, nocap=nocap, a=a, b=min(N, a + step), k=f'{k:03d}'))
 print(json.dumps({'include': inc}))
