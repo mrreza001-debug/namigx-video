@@ -1,0 +1,22 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "id": "s1",
+   "style": "excited, urgent",
+   "text": "Bugün Cumhurbaşkanı oldun... ama sadece yirmi dört saatin var!",
+   "mode": "style"
+  },
+  {
+   "id": "s2",
+   "style": "",
+   "text": "Masada kırmızı bir dosya: ACİL.",
+   "mode": "prompt"
+  }
+ ]
+}

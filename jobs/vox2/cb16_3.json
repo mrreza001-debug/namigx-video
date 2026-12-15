@@ -1,0 +1,22 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "id": "s7",
+   "style": "",
+   "text": "Lamba yanıyor, arabalar duruyor, çocuklar karşıya geçiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "s8",
+   "style": "",
+   "text": "Sonra halkın isteklerini dinlemek için meydana çıktım.",
+   "mode": "prompt"
+  }
+ ]
+}

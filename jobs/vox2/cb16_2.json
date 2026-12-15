@@ -1,0 +1,22 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "id": "s5",
+   "style": "happy, excited",
+   "text": "Ve bir anda sıcak çorba, taze ekmek! Çocuklar alkışlıyor.",
+   "mode": "style"
+  },
+  {
+   "id": "s6",
+   "style": "determined, proud",
+   "text": "İkinci kararım: tehlikeli yollar artık güvenli olacak!",
+   "mode": "style"
+  }
+ ]
+}
