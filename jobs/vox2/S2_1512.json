@@ -1,0 +1,14 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "n2",
+   "style": "tired old seller, gloomy",
+   "text": "Satıcı boş kasayı gösteriyor: Bu yıl tek elma yok, kardeşim.",
+   "mode": "style"
+  }
+ ]
+}

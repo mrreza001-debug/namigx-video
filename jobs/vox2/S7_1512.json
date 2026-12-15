@@ -1,0 +1,14 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "n7",
+   "style": "relieved",
+   "text": "Neyse ki ekmek duruyor. Buğdayın arıya ihtiyacı yok.",
+   "mode": "style"
+  }
+ ]
+}
