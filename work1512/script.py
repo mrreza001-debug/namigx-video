@@ -116,3 +116,21 @@ EXTRA = [
  ('n8','whisper, excited','Derken kulağımda bir vızıltı. Arı! Bütün pazar nefesini tutuyor.'),
  ('n9','overjoyed, comic','Geliyor, geliyor ve burnumu sokuyor. Hiç bu kadar sevinmemiştim!'),
 ]
+
+ADD = {
+ 'd6': [('d6a','p:','Durakta otobüs geliyor. Biniyorum, kimse bilet sormuyor.'),
+        ('d6b','comic, narrating','Tek boş koltuğa oturuyorum. İri bir amca da aynı koltuğu seçiyor!'),
+        ('d6c','strained, comic','Son saniyede kaçıyorum. Amca oturuyor, etrafı koklayıp simit arıyor.')],
+ 'e13': [('e14','crying mother, worried','Annemin sesi titriyor: Elif, sana da mı gelmedi?'),
+         ('e15','p:','Sabah kızgındı. Şimdi sesi korkuyor.')],
+ 'f5': [('f5a','p:','Simitçi tezgâhını topluyor. Yanından geçiyorum, o bile fark etmiyor.'),
+        ('f5b','p:','Pamuk bacağıma sürtünüyor. Bir tek o, nerede durduğumu biliyor.')],
+ 'g4': [('g4a','crying mother','Annem anlatıyor: Kahvaltısını hazırladım, tabağı hâlâ duruyor.')],
+ 'h5': [('h5a','p:','Ağzımı açıyorum. Bu sefer sesim de çıkıyor.'),
+        ('h5b','trembling, tender','Anne, diyorum.')],
+ 'i6': [('i6a','warm laughing mother','Arada bir yüzüme bakıyor: Sen hâlâ dinliyor musun?'),
+        ('i6b','soft, sincere','Dinliyorum, diyorum. Gözümü bile kırpmadan.')],
+}
+ADDED = [x for v in ADD.values() for x in v]
+_base = LONG; LONG = []
+for _l in _base: LONG += [_l] + ADD.get(_l[0], [])

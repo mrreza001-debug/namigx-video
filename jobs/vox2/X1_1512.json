@@ -1,0 +1,38 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "g4a",
+   "style": "crying mother",
+   "text": "Annem anlatıyor: Kahvaltısını hazırladım, tabağı hâlâ duruyor.",
+   "mode": "style"
+  },
+  {
+   "id": "h5a",
+   "style": "",
+   "text": "Ağzımı açıyorum. Bu sefer sesim de çıkıyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "h5b",
+   "style": "trembling, tender",
+   "text": "Anne, diyorum.",
+   "mode": "style"
+  },
+  {
+   "id": "i6a",
+   "style": "warm laughing mother",
+   "text": "Arada bir yüzüme bakıyor: Sen hâlâ dinliyor musun?",
+   "mode": "style"
+  },
+  {
+   "id": "i6b",
+   "style": "soft, sincere",
+   "text": "Dinliyorum, diyorum. Gözümü bile kırpmadan.",
+   "mode": "style"
+  }
+ ]
+}

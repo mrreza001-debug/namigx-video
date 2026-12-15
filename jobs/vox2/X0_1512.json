@@ -1,0 +1,50 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "d6a",
+   "style": "",
+   "text": "Durakta otobüs geliyor. Biniyorum, kimse bilet sormuyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d6b",
+   "style": "comic, narrating",
+   "text": "Tek boş koltuğa oturuyorum. İri bir amca da aynı koltuğu seçiyor!",
+   "mode": "style"
+  },
+  {
+   "id": "d6c",
+   "style": "strained, comic",
+   "text": "Son saniyede kaçıyorum. Amca oturuyor, etrafı koklayıp simit arıyor.",
+   "mode": "style"
+  },
+  {
+   "id": "e14",
+   "style": "crying mother, worried",
+   "text": "Annemin sesi titriyor: Elif, sana da mı gelmedi?",
+   "mode": "style"
+  },
+  {
+   "id": "e15",
+   "style": "",
+   "text": "Sabah kızgındı. Şimdi sesi korkuyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "f5a",
+   "style": "",
+   "text": "Simitçi tezgâhını topluyor. Yanından geçiyorum, o bile fark etmiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "f5b",
+   "style": "",
+   "text": "Pamuk bacağıma sürtünüyor. Bir tek o, nerede durduğumu biliyor.",
+   "mode": "prompt"
+  }
+ ]
+}
