@@ -1,0 +1,23 @@
+{
+ "ref": "voices/ata_ref_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "mode": "prompt",
+ "cfg": 1.8,
+ "lines": [
+  {
+   "style": "curious, warm",
+   "text": "Ya yarın sabah uyandığında, herkesin düşüncelerini duyabilseydin?"
+  },
+  {
+   "style": "surprised, amused",
+   "text": "Annen gülümseyip günaydın diyor, ama kafasının içinden bambaşka bir ses geliyor."
+  },
+  {
+   "style": "mysterious, slower",
+   "text": "Ve o an anlıyorsun: bu gün, hayatının en garip günü olacak."
+  }
+ ]
+}
