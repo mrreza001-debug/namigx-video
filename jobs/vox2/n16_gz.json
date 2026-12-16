@@ -1,0 +1,77 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "mode": "prompt",
+ "lines": [
+  {
+   "id": "g1",
+   "style": "surprised",
+   "text": "Aynaya bakıyorsun... ve aynada kimse yok. Görünmezsin!",
+   "mode": "style"
+  },
+  {
+   "id": "g2",
+   "style": "",
+   "text": "Harika! Salonda çılgınca dans ediyorsun, kimse gülemiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "g3",
+   "style": "",
+   "text": "Parkta topu havaya kaldırıyorsun. Çocuklar uçan topu görünce donup kalıyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "g4",
+   "style": "",
+   "text": "Acıkıp fırına giriyorsun. Fırıncı seni görmüyor, sıra sana hiç gelmiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "g5",
+   "style": "",
+   "text": "Otobüse el sallıyorsun... hiç durmadan geçip gidiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "g6",
+   "style": "",
+   "text": "Akşam eve dönüyorsun. Annen telefonda: Nerede bu çocuk? Bugün doğum günü!",
+   "mode": "prompt"
+  },
+  {
+   "id": "g7",
+   "style": "",
+   "text": "İçeride arkadaşların, pasta ve mumlar. Herkes seni bekliyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "g8",
+   "style": "tense",
+   "text": "Buradayım, diye bağırıyorsun! Herkes etrafa bakıyor, kimse seni bulamıyor.",
+   "mode": "style"
+  },
+  {
+   "id": "g9",
+   "style": "",
+   "text": "Sonra aklına bir fikir geliyor: kremaya parmağını batırıp yüzüne sürüyorsun.",
+   "mode": "prompt"
+  },
+  {
+   "id": "g10",
+   "style": "",
+   "text": "Havada kremadan bir gülümseme! Annen sana sarılıyor: Seni bulduk!",
+   "mode": "prompt"
+  },
+  {
+   "id": "g11",
+   "style": "",
+   "text": "Peki sen görünmez olsaydın, ilk ne yapardın?",
+   "mode": "prompt"
+  }
+ ]
+}

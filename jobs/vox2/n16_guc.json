@@ -1,0 +1,239 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "mode": "prompt",
+ "lines": [
+  {
+   "id": "k1",
+   "style": "surprised",
+   "text": "Koca otobüsü tek elinle kaldırıyorsun! Herkes alkışlıyor... ta ki tampon elinde kalana kadar.",
+   "mode": "style"
+  },
+  {
+   "id": "k2",
+   "style": "",
+   "text": "Her şey bu sabah başladı.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k3",
+   "style": "",
+   "text": "Uyandın, esnedin, kapıyı açtın. Kapı menteşesinden söküldü, elinde kaldı.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k4",
+   "style": "",
+   "text": "Annen mutfaktan bakıyor: Oğlum, kapıyı neden yanında taşıyorsun?",
+   "mode": "prompt"
+  },
+  {
+   "id": "k5",
+   "style": "",
+   "text": "Anlaşıldı: bugün dünyanın en güçlü insanısın. Gücünle iyilik yapacaksın.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k6",
+   "style": "",
+   "text": "İlk iş: komşu teyzenin kedisi ağaçta kalmış.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k7",
+   "style": "",
+   "text": "Ağacı azıcık salladın. Kedi kucağına indi... elmaların hepsi de yere döküldü.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k8",
+   "style": "",
+   "text": "Teyze üzgün: Elmalarım daha olmamıştı!",
+   "mode": "prompt"
+  },
+  {
+   "id": "k9",
+   "style": "",
+   "text": "Elmaları tek tek topladın. Teyze gülümsedi: Olmamışlardan güzel komposto olur.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k10",
+   "style": "",
+   "text": "Ders bir: güçlü el, yumuşak dokunmalı.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k11",
+   "style": "",
+   "text": "Yolda bir araba çamura saplanmış. Şoför yardım istiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k12",
+   "style": "",
+   "text": "Parmağınla hafifçe ittin. Araba fırladı, şoför çığlık atıyor!",
+   "mode": "prompt"
+  },
+  {
+   "id": "k13",
+   "style": "",
+   "text": "Koştun, arabayı tamponundan yakaladın.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k14",
+   "style": "",
+   "text": "Şoför terini siliyor: Bir dahaki sefere sadece üfle, olur mu?",
+   "mode": "prompt"
+  },
+  {
+   "id": "k15",
+   "style": "",
+   "text": "Pazarda bir amca ağır çuvalları taşıyamıyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k16",
+   "style": "",
+   "text": "Sen on çuvalı birden sırtlandın. Ama önünü göremedin...",
+   "mode": "prompt"
+  },
+  {
+   "id": "k17",
+   "style": "",
+   "text": "Güm! Portakal tezgâhı devrildi, portakallar her yere yuvarlandı.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k18",
+   "style": "",
+   "text": "Ders iki: fazla yük, gözünü kapatır.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k19",
+   "style": "",
+   "text": "İnşaatta ustalar duvar örüyor. Yardım edeyim, dedin.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k20",
+   "style": "",
+   "text": "On saniyede koca duvarı ördün. Alkış beklerken arkadan ses geldi:",
+   "mode": "prompt"
+  },
+  {
+   "id": "k21",
+   "style": "",
+   "text": "Evlat, duvarı kapının önüne ördün! Biz içeride kaldık!",
+   "mode": "prompt"
+  },
+  {
+   "id": "k22",
+   "style": "",
+   "text": "Tek bir tuğlayı çektin, sonra bir tane daha... yavaş yavaş kapıyı açtın.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k23",
+   "style": "",
+   "text": "Meydanda kasabanın güreşçisi meydan okudu: Bilek güreşi yapalım!",
+   "mode": "prompt"
+  },
+  {
+   "id": "k24",
+   "style": "",
+   "text": "Bir saniyede yendin. Ama adam üzüldü, çocukları onu izliyordu.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k25",
+   "style": "",
+   "text": "İkinci tur istedin ve bu sefer yavaş yavaş kaybettin.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k26",
+   "style": "",
+   "text": "Çocukları sevinçten zıplıyor. Sen kaybettin ama kimse kırılmadı.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k27",
+   "style": "",
+   "text": "Akşam fırtına çıktı. Nehir kabarıyor, su evlere doğru yükseliyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k28",
+   "style": "tense",
+   "text": "Kum çuvallarını tek başına taşıyorsun, ama su her yerden geliyor!",
+   "mode": "style"
+  },
+  {
+   "id": "k29",
+   "style": "",
+   "text": "Bir an durdun. En güçlü adam bile her yere aynı anda yetişemez.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k30",
+   "style": "",
+   "text": "Bağırdın: Herkes gelsin, bir çuval da siz tutun!",
+   "mode": "prompt"
+  },
+  {
+   "id": "k31",
+   "style": "",
+   "text": "Teyze, şoför, usta, güreşçi... hepsi sıraya girdi.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k32",
+   "style": "",
+   "text": "Çuvallar elden ele geçti, duvar tamamlandı. Su evlere giremedi.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k33",
+   "style": "",
+   "text": "Eve döndün. Saat gece yarısını vurdu.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k34",
+   "style": "",
+   "text": "Annen reçel kavanozunu uzattı: Güçlü oğlum, şunu aç bakalım.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k35",
+   "style": "",
+   "text": "Zorladın, kızardın, ter döktün... açamadın. Güç gitmişti.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k36",
+   "style": "",
+   "text": "Annen kavanozu aldı, kapağı tık diye açtı ve sana göz kırptı.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k37",
+   "style": "",
+   "text": "En güçlü olmak güzeldi. Ama en güzeli, birlikte taşımaktı.",
+   "mode": "prompt"
+  },
+  {
+   "id": "k38",
+   "style": "",
+   "text": "Peki sen bir günlüğüne çok güçlü olsaydın, önce kime yardım ederdin?",
+   "mode": "prompt"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "cfg": 1.6,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "mode": "prompt",
+ "lines": [
+  {
+   "id": "c1",
+   "style": "surprised",
+   "text": "Bugün Cumhurbaşkanı oldun! Ama sadece yirmi dört saatin var!",
+   "mode": "style"
+  },
+  {
+   "id": "c2",
+   "style": "",
+   "text": "Masada kırmızı bir dosya: Acil.",
+   "mode": "prompt"
+  },
+  {
+   "id": "c3",
+   "style": "",
+   "text": "İlk kararın: hiçbir çocuk okulda aç kalmayacak!",
+   "mode": "prompt"
+  },
+  {
+   "id": "c4",
+   "style": "",
+   "text": "İmzayı atıyorsun. Boş tabaklara sıcak çorba ve taze ekmek geliyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "c5",
+   "style": "",
+   "text": "İkinci karar: okulun önündeki tehlikeli yol.",
+   "mode": "prompt"
+  },
+  {
+   "id": "c6",
+   "style": "",
+   "text": "Trafik lambası yanıyor, arabalar duruyor, çocuklar güvenle geçiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "c7",
+   "style": "",
+   "text": "Sonra meydana çıkıyorsun. Bir amca elini kaldırıyor:",
+   "mode": "prompt"
+  },
+  {
+   "id": "c8",
+   "style": "",
+   "text": "Başkanım, pazartesileri kaldıralım mı?",
+   "mode": "prompt"
+  },
+  {
+   "id": "c9",
+   "style": "",
+   "text": "Bir saniye düşünüyorsun... ve imzalıyorsun!",
+   "mode": "prompt"
+  },
+  {
+   "id": "c10",
+   "style": "",
+   "text": "Gece yarısı: yemek kalıcı oldu. Ama boya bitti, geçidin yarısı boyasız.",
+   "mode": "prompt"
+  },
+  {
+   "id": "c11",
+   "style": "happy",
+   "text": "Meydandan yine bir ses: Başkanım, salıları da kaldıralım!",
+   "mode": "style"
+  },
+  {
+   "id": "c12",
+   "style": "",
+   "text": "Peki sen Cumhurbaşkanı olsan, ilk hangi kararı alırdın?",
+   "mode": "prompt"
+  }
+ ]
+}
