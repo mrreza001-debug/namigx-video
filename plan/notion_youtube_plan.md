@@ -42,3 +42,11 @@ Day 1 audit last videos / why Shorts stop at 1–2k; Day 2 hook & first seconds;
 
 ## Report (write to the Notion page each day)
 Script, MP4/link, YouTube link + publish time, title/description, first 1h/24h numbers (real only, else "mövcud deyil"), next day's step.
+
+## ChatGPT update (Notion "Kanal durumu" page, 16 Dec 18:01 Baku) — priority
+- Every day exactly the 3 titles of that date's plan; the 3 are different stories (NOT a long version of the Short, NOT an extra "Ya...olmasaydı" Short). Do not pull a later date's topic forward.
+- Approved voice stays as it is (Namiq's own voice, sample A normal / B emotional). Do not re-voice, do not tweak voice tone/settings per video. If a voice problem appears: do not change the voice — note it in Notion/report and stop that video.
+- Format kept per video (Short 9:16, long 16:9). Zero cost. Same egg-head mascot.
+- One natural CTA at the end (single question). No fake comments/likes/subs.
+- Every title/script/visual must match its own topic; no unrelated or talking-head scenes. Strong curiosity in first 1-2 s.
+- Record publish/analytics only when they really happened.
