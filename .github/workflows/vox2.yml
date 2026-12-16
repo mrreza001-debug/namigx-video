@@ -22,10 +22,12 @@ jobs:
     env: { GH_TOKEN: '${{ github.token }}' }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: |
-          python3 -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          python3 -m pip install -q voxcpm soundfile numpy faster-whisper pyloudnorm
-      - run: python3 vox2.py jobs/vox2/${{ matrix.job }}.json out
+          python -m pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q voxcpm soundfile numpy faster-whisper pyloudnorm
+      - run: python vox2.py jobs/vox2/${{ matrix.job }}.json out
       - if: always()
         run: cd out && zip -q -r ../${{ matrix.job }}.zip . && cd .. && gh release create "vox2-${{ matrix.job }}-${{ github.run_id }}" ${{ matrix.job }}.zip --title "vox2 ${{ matrix.job }}" --notes "vox2" --latest=false
