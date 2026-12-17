@@ -1,0 +1,28 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Kırmızı kalpli kapıyı bulursam eve dönebilirdim."
+  },
+  {
+   "text": "Sarı yıldızlı kapıyı geçtim, mavi yıldızlı kapıyı da geçtim."
+  },
+  {
+   "text": "Koridorun sonunda küçük bir kapı gördüm. Kulpunda kırmızı bir kalp parlıyordu."
+  },
+  {
+   "text": "Gözlerimi kapattım ve kapıyı açtım..."
+  },
+  {
+   "text": "Odamdaydım! Yatağım, masam, her şey yerindeydi.",
+   "mode": "style",
+   "style": "sevinçli"
+  }
+ ]
+}

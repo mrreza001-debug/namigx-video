@@ -1,0 +1,28 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Ama bir şey fark ettim: her kapının kulpunda küçük renkli bir işaret vardı."
+  },
+  {
+   "text": "Uzay kapısında mavi, süpermarkette yeşil, okulda sarı bir yıldız."
+  },
+  {
+   "text": "Sonra kapılar karışmaya başladı. Evin koridoru bile uzayıp kıvrılıyordu."
+  },
+  {
+   "text": "Duvarlar kayıyor, tavan aşağı iniyordu. Acele etmem gerekiyordu!",
+   "mode": "style",
+   "style": "gergin"
+  },
+  {
+   "text": "Durup düşündüm. Evimin her kapısında annemin taktığı kırmızı bir kalp vardı."
+  }
+ ]
+}

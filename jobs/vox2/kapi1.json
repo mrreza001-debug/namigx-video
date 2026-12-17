@@ -1,0 +1,28 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Geri koştum, başka bir kapı açtım... ve öğretmen kürsüsüne düştüm."
+  },
+  {
+   "text": "Bütün sınıf bana bakıyordu. Öğretmen de \"Bugün dersi sen anlat\" dedi!"
+  },
+  {
+   "text": "Bir sonraki kapı beni denizin dibine attı. Balıklar yanımdan geçiyordu."
+  },
+  {
+   "text": "Nefesimi tutup kapının kulpuna yüzdüm.",
+   "mode": "style",
+   "style": "gergin"
+  },
+  {
+   "text": "Ondan sonraki kapı buzlu bir dağın tepesine açıldı. Rüzgâr beni neredeyse uçuruyordu."
+  }
+ ]
+}

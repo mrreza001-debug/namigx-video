@@ -1,0 +1,26 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Derin bir nefes aldım. Artık her şey normaldi."
+  },
+  {
+   "text": "Gömleğimi değiştirmek için dolabın kapısını açtım..."
+  },
+  {
+   "text": "Ve dolabın içinde yine uzay vardı! Bir astronot bana el sallıyordu."
+  },
+  {
+   "text": "Kapıyı hemen kapattım. Bugün bu gömlekle idare ederim."
+  },
+  {
+   "text": "Peki sen hangi kapıyı açmaya cesaret ederdin: uzay mı, deniz mi?"
+  }
+ ]
+}
