@@ -1,0 +1,28 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Bir araba hızla geliyordu. Hemen zamanı durdurdum.",
+   "mode": "style",
+   "style": "gergin"
+  },
+  {
+   "text": "Çocuğu kaldırıp kaldırıma taşıdım, topunu da yanına koydum."
+  },
+  {
+   "text": "Zaman yeniden aktı. Çocuk şaşkın şaşkın etrafına baktı."
+  },
+  {
+   "text": "Akşama kadar herkese gizlice yardım ettim."
+  },
+  {
+   "text": "Yaşlı teyzenin düşen elmalarını sepetine geri koydum."
+  }
+ ]
+}

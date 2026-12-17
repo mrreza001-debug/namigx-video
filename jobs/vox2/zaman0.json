@@ -1,0 +1,28 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Otobüs tam önümden kalkıyordu. Parmaklarımı şıklattım... ve her şey durdu."
+  },
+  {
+   "text": "Kuşlar havada asılı kaldı. Otobüsün egzoz dumanı bile donmuştu."
+  },
+  {
+   "text": "Zaman durmuştu ve hareket eden tek kişi bendim.",
+   "mode": "style",
+   "style": "şaşkın"
+  },
+  {
+   "text": "Önce otobüse yürüyerek bindim. Şoför hâlâ aynı yüzle bakıyordu."
+  },
+  {
+   "text": "Sonra fırına girdim. Sıcak simitler havada duruyordu."
+  }
+ ]
+}

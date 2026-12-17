@@ -1,0 +1,26 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Parasını kasaya bıraktım ve bir simit aldım. Kimse fark etmedi."
+  },
+  {
+   "text": "Okulda sınav vardı. Zamanı durdurup kitabımı açtım..."
+  },
+  {
+   "text": "Ama sonra kitabı kapattım. Kopya çekmek bana yakışmazdı."
+  },
+  {
+   "text": "Bunun yerine sınav başlamadan önce durdurup bir saat ders çalıştım."
+  },
+  {
+   "text": "Öğlen sokakta bir çocuk topunun peşinden yola koşuyordu."
+  }
+ ]
+}

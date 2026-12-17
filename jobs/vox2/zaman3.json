@@ -1,0 +1,26 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Komşunun kaçan kuşunu kafesine geri bıraktım."
+  },
+  {
+   "text": "Ama bir şeyi fark etmedim: zaman durduğunda ben yaşlanmaya devam ediyordum."
+  },
+  {
+   "text": "Aynaya baktım. Saçımda ilk beyaz tel çıkmıştı."
+  },
+  {
+   "text": "Herkes için bir saniye geçmişti, benim için ise haftalar."
+  },
+  {
+   "text": "Arkadaşlarım aynı şakaya gülüyordu, ben o şakayı yüz kere duymuştum."
+  }
+ ]
+}

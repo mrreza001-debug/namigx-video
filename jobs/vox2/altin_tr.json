@@ -1,0 +1,42 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Kahvaltıda çay bardağına dokundum... ve bardak altın oldu!"
+  },
+  {
+   "text": "Kaşık altın, masa altın, kapı kolu altın. Zengin oldum!"
+  },
+  {
+   "text": "Koşa koşa sokağa çıktım, herkes bana bakıyor.",
+   "mode": "style",
+   "style": "sevinçli"
+  },
+  {
+   "text": "Ama karnım acıktı. Simidi elime aldım... simit de altın."
+  },
+  {
+   "text": "Su içmek istedim. Bardağı dudağıma götürdüm, su bile altına döndü."
+  },
+  {
+   "text": "Kedim koşup bacağıma sürtündü. Elimi hemen geri çektim."
+  },
+  {
+   "text": "O an anladım: altın yenmiyor, altın sarılmıyor.",
+   "mode": "style",
+   "style": "sakin"
+  },
+  {
+   "text": "Eldivenleri taktım ve ilk işim annemin elini tutmak oldu."
+  },
+  {
+   "text": "Peki sen olsan ilk neye dokunurdun: paraya mı, yemeğe mi?"
+  }
+ ]
+}
