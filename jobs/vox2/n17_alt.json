@@ -1,0 +1,77 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "a1",
+   "style": "surprised",
+   "text": "Ekmeği ısırıyorsun... ve dişin taş gibi altına çarpıyor!",
+   "mode": "style"
+  },
+  {
+   "id": "a2",
+   "style": "",
+   "text": "Çünkü bugün dokunduğun her şey altın oluyor. Bir yüzük taktın, o kadar.",
+   "mode": "prompt"
+  },
+  {
+   "id": "a3",
+   "style": "happy",
+   "text": "Kaşık, sandalye, terlik... hepsi parlıyor. Zengin oldun!",
+   "mode": "style"
+  },
+  {
+   "id": "a4",
+   "style": "",
+   "text": "Ama su bardakta donuyor. Altın su içilmiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "a5",
+   "style": "",
+   "text": "Kedin kucağına atlamak üzere. Ellerini son anda arkana saklıyorsun.",
+   "mode": "prompt"
+  },
+  {
+   "id": "a6",
+   "style": "",
+   "text": "Annen sarılmak için geliyor. Dur anne! Geri çekiliyorsun.",
+   "mode": "prompt"
+  },
+  {
+   "id": "a7",
+   "style": "",
+   "text": "Yüzüğü çıkarmak istiyorsun, ama dokunduğun sabun bile altın oluyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "a8",
+   "style": "",
+   "text": "Annen fırın eldivenini takıyor, yüzüğü tutup çekiyor. Pat!",
+   "mode": "prompt"
+  },
+  {
+   "id": "a9",
+   "style": "",
+   "text": "Altınlar eski haline dönüyor. Ekmek yine yumuşacık.",
+   "mode": "prompt"
+  },
+  {
+   "id": "a10",
+   "style": "",
+   "text": "İlk lokma, bütün o altından daha güzel.",
+   "mode": "prompt"
+  },
+  {
+   "id": "a11",
+   "style": "",
+   "text": "Peki sen tek bir şeyi altına çevirebilsen, neyi seçerdin?",
+   "mode": "prompt"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "d1",
+   "style": "surprised",
+   "text": "Annen soruyor: Yemek nasıl olmuş? Ve bugün kimse yalan söyleyemiyor!",
+   "mode": "style"
+  },
+  {
+   "id": "d2",
+   "style": "",
+   "text": "Ağzından çıkıveriyor: Çok tuzlu olmuş. Annenin kaşığı havada kalıyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d3",
+   "style": "",
+   "text": "Baban itiraf ediyor: İşe geç kalmadım, arabada uyuyakaldım.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d4",
+   "style": "",
+   "text": "Berber aynayı tutuyor: Bir tarafını yamuk kestim.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d5",
+   "style": "",
+   "text": "Öğretmen içini çekiyor: Ödevlerinizi daha okumadım.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d6",
+   "style": "",
+   "text": "En yakın arkadaşın diyor ki: Hediyeni beğenmedim.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d7",
+   "style": "",
+   "text": "Tam kırılacakken devam ediyor: Ama sen verdin diye saklayacağım.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d8",
+   "style": "",
+   "text": "Akşam annen de gerçeği söylüyor: Seni düşünürken daldım, tuzu iki kere attım.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d9",
+   "style": "happy",
+   "text": "Sen de doğruyu söylüyorsun: Olsun anne, iyi ki varsın.",
+   "mode": "style"
+  },
+  {
+   "id": "d10",
+   "style": "",
+   "text": "Demek ki doğru söz kırabilir de, sarabilir de.",
+   "mode": "prompt"
+  },
+  {
+   "id": "d11",
+   "style": "",
+   "text": "Sence hangisi daha zor: gerçeği söylemek mi, duymak mı?",
+   "mode": "prompt"
+  }
+ ]
+}

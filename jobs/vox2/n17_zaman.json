@@ -1,0 +1,209 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "lines": [
+  {
+   "id": "z1",
+   "style": "surprised",
+   "text": "Kahve fincandan dökülüyor... ve havada asılı kalıyor. Zamanı az önce sen durdurdun!",
+   "mode": "style"
+  },
+  {
+   "id": "z2",
+   "style": "",
+   "text": "Elinde dedenden kalan eski bir köstekli saat var. Düğmesine bastın, her şey dondu.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z3",
+   "style": "",
+   "text": "Annen kaşığı tutarken kalmış. Sinek havada, perde yarı açık.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z4",
+   "style": "",
+   "text": "Pencereden bakıyorsun. Sokakta bir saksı balkondan düşerken donmuş, altında küçük bir kız var.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z5",
+   "style": "",
+   "text": "Sorun değil diyorsun. Zaman duruyor, acelesi yok. Onu birazdan hallederim.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z6",
+   "style": "",
+   "text": "Önce en güzel iş: doya doya uyumak!",
+   "mode": "prompt"
+  },
+  {
+   "id": "z7",
+   "style": "",
+   "text": "Uyanıyorsun. Saat hâlâ sekizi gösteriyor. Bir daha uyuyorsun.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z8",
+   "style": "",
+   "text": "Sonra birikmiş ödevler. Masaya oturup hepsini tek tek bitiriyorsun.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z9",
+   "style": "",
+   "text": "Odanı topluyorsun, bulaşıkları diziyorsun. Kimse görmeden ev pırıl pırıl.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z10",
+   "style": "",
+   "text": "Sokağa çıkıyorsun. Bir teyzenin poşeti yırtılmış, elmalar havada duruyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z11",
+   "style": "",
+   "text": "Elmaları tek tek toplayıp yeni bir çantaya koyuyorsun.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z12",
+   "style": "",
+   "text": "Bir amcanın şapkası rüzgârda uçmuş. Alıp başına geri takıyorsun.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z13",
+   "style": "",
+   "text": "Kendini süper kahraman gibi hissediyorsun. Üstelik kimsenin haberi yok.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z14",
+   "style": "",
+   "text": "Sonra karnın acıkıyor. Ocağı açıyorsun, alev bile donmuş, ısıtmıyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z15",
+   "style": "",
+   "text": "Musluğu çeviriyorsun. Su akmıyor. Telefonda yükleme çemberi bile dönmüyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z16",
+   "style": "",
+   "text": "Parka gidiyorsun. Salıncak havada, top havada. Seninle oynayacak kimse yok.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z17",
+   "style": "",
+   "text": "En yakın arkadaşın gülerken donmuş. Ona bir fıkra anlatıyorsun, gülüşü hiç değişmiyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z18",
+   "style": "",
+   "text": "Sessizlik büyüyor. Kuş sesi yok, araba sesi yok, annenin sesi yok.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z19",
+   "style": "tense",
+   "text": "Yeter diyorsun ve düğmeye basıyorsun. Hiçbir şey olmuyor!",
+   "mode": "style"
+  },
+  {
+   "id": "z20",
+   "style": "",
+   "text": "Saat cebinden düşmüş, içindeki küçük yay yerinden çıkmış.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z21",
+   "style": "",
+   "text": "Saatçiye koşuyorsun. Saatçi de donmuş, elinde büyüteciyle öylece duruyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z22",
+   "style": "",
+   "text": "İş başa düştü. Rafından saat tamiri kitabını alıp okumaya başlıyorsun.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z23",
+   "style": "",
+   "text": "İlk denemede vida yuvarlanıyor. İkincide yay fırlıyor.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z24",
+   "style": "",
+   "text": "Burada acele yok, ama yalnızlık var. Bir daha, bir daha deniyorsun.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z25",
+   "style": "",
+   "text": "Sonunda küçük yay yerine oturuyor. Tık!",
+   "mode": "prompt"
+  },
+  {
+   "id": "z26",
+   "style": "",
+   "text": "Parmağın düğmenin üstünde. Tam basacakken aklına geliyor: saksı!",
+   "mode": "prompt"
+  },
+  {
+   "id": "z27",
+   "style": "",
+   "text": "Koşa koşa sokağa dönüyorsun. Saksı hâlâ kızın başının üstünde.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z28",
+   "style": "",
+   "text": "Saksıyı havadan alıyorsun, güvenle kaldırımın kenarına koyuyorsun.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z29",
+   "style": "",
+   "text": "Ve düğmeye basıyorsun.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z30",
+   "style": "",
+   "text": "Kuşlar ötüyor, arabalar geçiyor, küçük kız yerdeki çiçeği koklayıp gülüyor!",
+   "mode": "prompt"
+  },
+  {
+   "id": "z31",
+   "style": "",
+   "text": "Kahve de dökülüyor, tam tişörtüne. Annen söyleniyor: Yine mi?",
+   "mode": "prompt"
+  },
+  {
+   "id": "z32",
+   "style": "",
+   "text": "Gülüyorsun. Çünkü dökülen kahve bile, akan zamanda güzel.",
+   "mode": "prompt"
+  },
+  {
+   "id": "z33",
+   "style": "",
+   "text": "Sen zamanı durdurabilsen, önce uyur muydun, yoksa birine yardım mı ederdin?",
+   "mode": "prompt"
+  }
+ ]
+}
