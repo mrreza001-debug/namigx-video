@@ -73,5 +73,6 @@
    "text": "Peki sen tek bir şeyi altına çevirebilsen, neyi seçerdin?",
    "mode": "prompt"
   }
- ]
+ ],
+ "rerun": 2
 }
