@@ -1,0 +1,12 @@
+{
+ "name": "ata_v3_natural",
+ "only_for": "Namiq's father (one-time use)",
+ "ref": "voices/ata_ref_raw.wav",
+ "lang": "az",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.12",
+ "rules": "fillers (Əəə..., Yəni..., Bilirsən...) or a restart (Saa... salam) in at most ~1 of 4 sentences, never every sentence; natural pauses 0.3-0.7 s between sentences, longer before important lines; keep identity, no pitch change, consistent loudness"
+}

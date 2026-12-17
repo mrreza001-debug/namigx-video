@@ -1,0 +1,14 @@
+{
+ "ref": "voices/ata_ref_raw.wav",
+ "lang": "az",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.12",
+ "lines": [
+  {
+   "text": "Canım oğlum Namiq... nətərsən?"
+  }
+ ]
+}
