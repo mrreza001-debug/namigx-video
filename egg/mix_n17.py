@@ -61,11 +61,11 @@ CUES = dict(alt=dict(a1=[('thud', .12), ('chime', .3)], a2=[('chime', .1), ('chi
 def run(v):
     d = json.load(open(f'stories/n17/data_{v}.json')); DUR = d['DUR']; L = d['lines']
     voice = load(f'../work/n1712/voice_{v}.wav')[:int(DUR*SR)]; voice = np.pad(voice, (0, int(DUR*SR)-len(voice)))
-    mus = music(DUR, False)
+    mus = music(DUR, False); sfx = np.zeros_like(voice)
     if v == 'zaman':   # the stopped world: music drops to a soft pad
         fz = [l for l in L if 'z14' <= l['id'] and int(l['id'][1:]) <= 24]
         if fz:
-            a, b = int(fz[0]['start']*SR), int(fz[-1]['end']*SR); mus[a:b] = music((b-a)/SR, True)[:b-a] * .8; sfx = np.zeros_like(voice)
+            a, b = int(fz[0]['start']*SR), int(fz[-1]['end']*SR); mus[a:b] = music((b-a)/SR, True)[:b-a] * .8
     for i, l in enumerate(L):
         if i: put(sfx, l['start']-.2, whoosh(), .05)
         cues = CUES[v].get(l['id'], [])
