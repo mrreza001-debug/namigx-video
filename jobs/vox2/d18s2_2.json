@@ -1,0 +1,20 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Aylar geçti. Bir bahar sabahı dalda minicik bir yaprak belirdi."
+  },
+  {
+   "text": "Elif ağacın dibine fideler de dikti. Her yıl biraz daha."
+  },
+  {
+   "text": "Yıllar geçti. Elif büyüdü, köyden ayrıldı."
+  }
+ ]
+}
