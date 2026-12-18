@@ -1,0 +1,20 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Kadınlar artık şehre su taşımaya gitmiyordu."
+  },
+  {
+   "text": "Fatma Nine her akşam kuyunun başına oturup kuşları izliyordu."
+  },
+  {
+   "text": "Hasan ise kuyunun yanına küçük bir taş dikti."
+  }
+ ]
+}
