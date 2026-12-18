@@ -1,0 +1,26 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Telefon almak istedi, telefonun fiyatı yetmiş binmiş."
+  },
+  {
+   "text": "Sepete dokununca \"yedi lira\" dedi."
+  },
+  {
+   "text": "Adam \"Bu ne kadar?\" diye sordu."
+  },
+  {
+   "text": "\"On liraya veririm\" dedi; Ali yetmiş lira verip aldı."
+  },
+  {
+   "text": "Her seferinde sepete dokunan fiyatı artırıyordu."
+  }
+ ]
+}

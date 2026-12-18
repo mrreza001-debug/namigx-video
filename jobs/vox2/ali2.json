@@ -1,0 +1,23 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Adam \"Ne kadar hesap varsa, on Türk Lirasıysa on Türk Lirası ver\" diye cevap verdi."
+  },
+  {
+   "text": "Ali de \"Hemşirem, yüz tane mi?\" diye sordu."
+  },
+  {
+   "text": "Sonra başka bir yere geçti."
+  },
+  {
+   "text": "Sepete dokundu; sepete ilk dokunan adam birinci oldu."
+  }
+ ]
+}
