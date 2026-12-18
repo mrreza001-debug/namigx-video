@@ -1,0 +1,7 @@
+[
+ {"name": "erkek", "gender": "male", "height_m": 1.80, "mass_kg": 75, "bmi": 23.1, "muscle": 0.78, "weight": 0.55,
+  "extra": {"stomach/stomach-pregnant-decr": 0.3}, "hair": "curly-mullet", "note": "BMI 23.1, athletic: broad shoulders/chest, strong thighs, normal belly"},
+ {"name": "kadin", "gender": "female", "height_m": 1.50, "mass_kg": 50, "bmi": 22.2, "muscle": 0.5, "weight": 0.5, "cup": 0.75,
+  "extra": {"buttocks/buttocks-volume-incr": 0.7, "hip/hip-scale-horiz-incr": 0.35, "stomach/stomach-pregnant-decr": 0.4, "hip/hip-waist-down": 0.0},
+  "hair": "combed-long", "note": "BMI 22.2, gynoid fat distribution: fuller breasts, hips and buttocks, flat belly"}
+]

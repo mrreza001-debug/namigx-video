@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İnsan karakter sistemi</title>
+<meta name="claude:search" content="Interactive 3D viewer of two anatomically based human characters, a man and a woman, built on an anatomical body mesh. Switch between clothed body, x-ray and a 206-bone skeleton view and rotate the model; hovering a bone shows its name. Dark studio backdrop with soft lighting.">
+<style>
+html,body{margin:0;height:100%;background:#15161a;color:#e8e6e1;font:14px/1.4 system-ui,sans-serif;overflow:hidden}
+#ui{position:fixed;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;max-width:calc(100% - 24px)}
+button{background:#26282e;color:#e8e6e1;border:1px solid #3a3d45;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+button.on{background:#c8a46a;color:#15161a;border-color:#c8a46a}
+#info{position:fixed;left:12px;bottom:12px;right:12px;font-size:12px;color:#b8b4ac;z-index:2;pointer-events:none}
+#info b{color:#e8e6e1}
+#tip{position:fixed;padding:4px 8px;background:#000c;border-radius:6px;font-size:12px;pointer-events:none;display:none;z-index:3}
+canvas{display:block}
+</style></head><body>
+<div id="ui">
+ <button data-c="erkek" class="on">Erkek · 1,80 m · 75 kg</button><button data-c="kadin">Kadın · 1,50 m · 50 kg</button>
+ <button data-m="body" class="on">Beden</button><button data-m="xray">Röntgen</button><button data-m="bones">206 kemik</button>
+ <button id="spin" class="on">Dön</button>
+</div>
+<div id="info"></div><div id="tip"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const P = new URLSearchParams(location.search);
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(Math.min(2, devicePixelRatio)); R.setSize(innerWidth, innerHeight);
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.0; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; document.body.appendChild(R.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#1b1c21');
+const pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, .05, 50); cam.position.set(0, 1.1, 4.6);
+const ctl = new OrbitControls(cam, R.domElement); ctl.target.set(0, .95, 0); ctl.enableDamping = true;
+const key = new THREE.DirectionalLight('#fff2e6', 2.2); key.position.set(2.2, 3.2, 2.6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0003; key.shadow.normalBias = .02;
+Object.assign(key.shadow.camera, { left: -1.5, right: 1.5, top: 2.2, bottom: -.2, near: .5, far: 10 }); scene.add(key);
+const rim = new THREE.DirectionalLight('#b8d0ff', 1.3); rim.position.set(-2.5, 2.4, -2.5); scene.add(rim);
+const fill = new THREE.HemisphereLight('#fff6ec', '#2a2420', .5); scene.add(fill);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 64), new THREE.MeshStandardMaterial({ color: '#25262b', roughness: .9 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+// ---------- procedural micro-detail: pore normal map + skin colour variation ----------
+function poreNormal(n = 1024) { const c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'); const img = g.createImageData(n, n); const h = new Float32Array(n * n);
+  let s = 1234567; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < n * n * .02; k++) { const x = rnd() * n | 0, y = rnd() * n | 0, r = 1 + rnd() * 1.6; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const d = Math.hypot(dx, dy); if (d < r) h[((y + dy + n) % n) * n + (x + dx + n) % n] -= (1 - d / r) * .8; } }
+  for (let k = 0; k < n * n; k++) h[k] += (rnd() - .5) * .25;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = y * n + x, dx = h[y * n + (x + 1) % n] - h[i], dy = h[((y + 1) % n) * n + x] - h[i]; const l = Math.hypot(dx, dy, 1); const o = i * 4;
+    img.data[o] = 128 - dx / l * 127; img.data[o + 1] = 128 - dy / l * 127; img.data[o + 2] = 255 / l; img.data[o + 3] = 255; }
+  g.putImageData(img, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(40, 40); return t; }
+const PORES = poreNormal();
+
+let cur = null, mode = 'body', spin = true, cache = {};
+async function load(name) { if (cache[name]) return cache[name];
+  const [C, B] = await Promise.all([fetch(`data/${name}.json`).then(r => r.json()), fetch(`data/${name}_skeleton.json`).then(r => r.json())]); return cache[name] = build(C, B); }
+
+function build(C, B) {
+  const G = new THREE.Group(), pos = new Float32Array(C.pos), J = C.joints, S = C.spec, male = S.gender === 'male', H = S.height_m, k = H / 1.8;
+  const jv = n => new THREE.Vector3(...J[n]);
+  const eyeL = jv('l-eye'), eyeR = jv('r-eye'), eyeC = eyeL.clone().add(eyeR).multiplyScalar(.5), headC = new THREE.Vector3();
+  // ----- body mesh with planar UVs for pores, vertex colours for skin tone + clothes
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setIndex(C.groups.body); geo.computeVertexNormals();
+  const n = pos.length / 3, col = new Float32Array(n * 3), uv = new Float32Array(n * 2), N = geo.attributes.normal.array, cloth = new Uint8Array(n);
+  const skin = male ? new THREE.Color('#d9a888') : new THREE.Color('#e6b89c'), blush = new THREE.Color('#d98a7a'), lip = new THREE.Color(male ? '#b86a62' : '#c25e62');
+  const waist = J.pelvis[1] + .06 * k, neckY = J.neck[1] - .05 * k, ank = J['l-ankle'][1] + .03 * k;
+  const top = new THREE.Color(male ? '#2f4a6a' : '#e9e1d4'), trous = new THREE.Color(male ? '#2a2a30' : '#3a3550');
+  const elbowX = Math.abs(J['l-elbow'][0]), wristX = Math.abs(J['l-hand'][0]);
+  for (let i = 0; i < n; i++) { const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2]; uv[i * 2] = x * 3 + z * 2; uv[i * 2 + 1] = y * 3; let c = skin.clone();
+    const dEye = Math.hypot(x - eyeC.x, (y - eyeC.y) * 1.1);
+    if (y > eyeC.y - .09 * k && y < eyeC.y - .02 * k && Math.abs(x) > .025 * k && z > eyeC.z - .03 * k) c.lerp(blush, .18);         // cheeks
+    { const mo = J.mouth; const dx = (x - mo[0]) / (.024 * k), dy = (y - mo[1]) / (.011 * k); if (dx * dx + dy * dy < 1 && z > mo[2] - .01 * k) c.lerp(lip, .55 * (1 - (dx * dx + dy * dy) ** 2)); }   // lips
+    if (y < neckY && y > waist - .02 * k && Math.abs(x) < (male ? elbowX * .98 : elbowX * .9)) { c = top.clone(); cloth[i] = 1; }       // shirt / blouse
+    if (y <= waist && y > ank) { c = trous.clone(); cloth[i] = 2; }                                                                      // trousers
+    if (y < ank) { c = new THREE.Color(male ? '#3a2418' : '#2a1a1a'); cloth[i] = 3; }                                        // shoes
+    col.set([c.r, c.g, c.b], i * 3); }
+  for (let i = 0; i < n; i++) if (cloth[i]) { const off = cloth[i] === 3 ? .006 : .004; pos[i * 3] += N[i * 3] * off; pos[i * 3 + 1] += N[i * 3 + 1] * off; pos[i * 3 + 2] += N[i * 3 + 2] * off; }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.computeVertexNormals();
+  const skinMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .52, metalness: 0, sheen: .35, sheenRoughness: .6, sheenColor: new THREE.Color('#ff9a7a'), clearcoat: .06, clearcoatRoughness: .5, normalMap: PORES, normalScale: new THREE.Vector2(.18, .18), transmission: 0, thickness: .4, attenuationColor: new THREE.Color('#c84a3a'), attenuationDistance: .3 });
+  const body = new THREE.Mesh(geo, skinMat); body.castShadow = body.receiveShadow = true; G.add(body); G.userData.body = body;
+  // ----- eyes: sclera, iris with radial fibres, pupil, wet cornea
+  const irisTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#f4efe8'; g.fillRect(0, 0, 256, 256);
+    const gr = g.createRadialGradient(128, 128, 20, 128, 128, 70); gr.addColorStop(0, male ? '#3a2412' : '#4a2e14'); gr.addColorStop(.6, male ? '#6a4420' : '#7a5a2a'); gr.addColorStop(1, '#2a1a0c'); g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 70, 0, 7); g.fill();
+    g.strokeStyle = '#0006'; for (let a = 0; a < 6.28; a += .05) { g.lineWidth = .6 + Math.random(); g.beginPath(); g.moveTo(128 + Math.cos(a) * 24, 128 + Math.sin(a) * 24); g.lineTo(128 + Math.cos(a + .05) * 68, 128 + Math.sin(a + .05) * 68); g.stroke(); }
+    g.fillStyle = '#050505'; g.beginPath(); g.arc(128, 128, 22, 0, 7); g.fill(); g.strokeStyle = '#1a0e06'; g.lineWidth = 4; g.beginPath(); g.arc(128, 128, 70, 0, 7); g.stroke();
+    g.strokeStyle = '#c0605044'; g.lineWidth = .8; for (let k = 0; k < 18; k++) { const a = Math.random() * 6.28; g.beginPath(); g.moveTo(128 + Math.cos(a) * 128, 128 + Math.sin(a) * 128); g.quadraticCurveTo(128 + Math.cos(a + .2) * 110, 128 + Math.sin(a + .2) * 110, 128 + Math.cos(a) * 90, 128 + Math.sin(a) * 90); g.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  for (const [e, tgt] of [['l-eye', 'l-eye-target'], ['r-eye', 'r-eye-target']]) { const p = jv(e), r = .0118 * k;
+    const eg = new THREE.Group(); eg.position.copy(p); eg.lookAt(jv(tgt)); G.add(eg);
+    eg.add(new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), new THREE.MeshPhysicalMaterial({ map: irisTex, roughness: .35 })));
+    const cornea = new THREE.Mesh(new THREE.SphereGeometry(r * 1.015, 48, 32), new THREE.MeshPhysicalMaterial({ transparent: true, opacity: .12, roughness: 0, clearcoat: 1, clearcoatRoughness: 0, ior: 1.376, color: '#ffffff' })); eg.add(cornea); }
+  // ----- eyelashes from the mesh helper, made darker and a little thinner
+  for (const gname of ['helper-upper-eyelashes', 'helper-lower-eyelashes']) if (C.groups[gname]) { const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(C.pos), 3)); lg.setIndex(C.groups[gname]); lg.computeVertexNormals();
+    G.add(new THREE.Mesh(lg, new THREE.MeshStandardMaterial({ color: '#120c08', roughness: .6, side: THREE.DoubleSide, transparent: true, opacity: .85 }))); }
+  for (const gname of ['helper-upper-teeth', 'helper-lower-teeth']) if (C.groups[gname]) { const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(C.pos), 3)); lg.setIndex(C.groups[gname]); lg.computeVertexNormals(); G.add(new THREE.Mesh(lg, new THREE.MeshStandardMaterial({ color: '#efe8dc', roughness: .3 }))); }
+  // ----- hair, eyebrows: individual strands grown from the scalp / brow skin
+  let seed = 99; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const P3 = i => new THREE.Vector3(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]), N3 = i => new THREE.Vector3(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]);
+  const hairPts = [], hairCol = [], browPts = [];
+  const hairBase = male ? new THREE.Color('#2a1a10') : new THREE.Color('#3a2414'), hairHi = male ? new THREE.Color('#5a3a22') : new THREE.Color('#7a5230');
+  const forehead = eyeC.y + .045 * k, earY = eyeC.y - .01 * k;
+  const hc = eyeC.clone().add(new THREE.Vector3(0, .035 * k, -.065 * k)); headC.copy(hc);
+  const scalp = [], polar = i => { const d = P3(i).sub(hc); const r = d.length(); return { el: Math.asin(d.y / r), az: Math.atan2(d.x, d.z), r }; };
+  for (let i = 0; i < n; i++) { if (cloth[i]) continue; const { el, az, r } = polar(i); if (r > .14 * k) continue; const a = Math.abs(az);
+    if ((a < .95 && el > .42) || (a >= .95 && a < 2.1 && el > .18) || (a >= 2.1 && el > (male ? -.62 : -.35))) scalp.push(i); }
+  for (const i of scalp) col.set([hairBase.r * .9, hairBase.g * .9, hairBase.b * .9], i * 3); geo.attributes.color.needsUpdate = true;
+  const STR = male ? 16000 : 15000, seg = 10;
+  for (let s = 0; s < STR; s++) { const i = scalp[rnd() * scalp.length | 0]; const root = P3(i), nn = N3(i); let p = root.clone().addScaledVector(nn, .002);
+    const pr = polar(i), back = Math.abs(pr.az) > 2.1, side = Math.abs(pr.az) > .95 && !back;
+    let L, dir; if (male) { L = back ? (.09 + rnd() * .07) * k : side ? (.02 + rnd() * .012) * k : (.045 + rnd() * .025) * k; dir = back ? nn.clone().multiplyScalar(.5).add(new THREE.Vector3(0, -1, -.2)).normalize() : side ? nn.clone().multiplyScalar(.4).add(new THREE.Vector3(0, -.6, -.6)).normalize() : nn.clone().multiplyScalar(.45).add(new THREE.Vector3(0, .25, -1)).normalize(); }
+    else { L = (.26 + rnd() * .08) * k; const part = new THREE.Vector3(Math.sign(root.x || 1), 0, 0); dir = nn.clone().multiplyScalar(.4).add(part.multiplyScalar(1.1)).add(new THREE.Vector3(0, -.1, -.35)).normalize(); }
+    const curl = male ? .012 * k : .002 * k, ph = rnd() * 6.28, c = hairBase.clone().lerp(hairHi, rnd() * .6);
+    let prev = p.clone();
+    for (let q = 1; q <= seg; q++) { const t = q / seg; const g = male ? (back ? .55 : .3 * t) : Math.min(1, t * 2.2);
+      const d = dir.clone().lerp(new THREE.Vector3(0, -1, 0), g).normalize();
+      p = p.clone().addScaledVector(d, L / seg);
+      const toHead = p.clone().sub(headC); const minR = (.108 + .004 * q / seg) * k; if (p.y > neckY - .02 * k && toHead.length() < minR) p = headC.clone().add(toHead.setLength(minR));
+      if (p.y < eyeC.y + .03 * k && p.z > eyeC.z - .05 * k && Math.abs(p.x) < .085 * k) p.z = eyeC.z - .05 * k;
+      const cp = p.clone().add(new THREE.Vector3(Math.cos(ph + t * 14) * curl, 0, Math.sin(ph + t * 14) * curl));
+      hairPts.push(prev.x, prev.y, prev.z, cp.x, cp.y, cp.z); hairCol.push(c.r, c.g, c.b, c.r * .8, c.g * .8, c.b * .8); prev = cp; } }
+  // eyebrows: ~420 hairs per brow along an arch, angled outward as real brow hair grows
+  for (const sx of [-1, 1]) { const e = sx > 0 ? eyeL : eyeR; const cand = [];
+    for (let i = 0; i < n; i++) { const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2]; const u = sx * (x - e.x) / k; if (u < -.017 || u > .024) continue; const top = .016 + Math.sin((u + .017) / .041 * Math.PI) * .007; if (y - e.y < top * k || y - e.y > (top + .009) * k || z < e.z) continue; cand.push(i); }
+    for (let h = 0; h < 1400 && cand.length; h++) { const i = cand[rnd() * cand.length | 0]; const p = P3(i).addScaledVector(N3(i), .0008), u = sx * (p.x - e.x) / k; const len = (.005 + rnd() * .004) * k, ang = (u < -.008 ? 1.35 : .5) - rnd() * .25;
+      browPts.push(p.x, p.y, p.z, p.x + sx * Math.cos(ang) * len, p.y + Math.sin(ang) * len * .7, p.z + .0015 * k); } }
+  const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(hairPts, 3)); hg.setAttribute('color', new THREE.Float32BufferAttribute(hairCol, 3));
+  const hair = new THREE.LineSegments(hg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .9 })); G.add(hair); G.userData.hair = hair;
+  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(browPts, 3)); G.add(new THREE.LineSegments(bg, new THREE.LineBasicMaterial({ color: male ? '#1e140c' : '#2a1a10', transparent: true, opacity: .85 })));
+  // ----- 206-bone skeleton
+  const SK = new THREE.Group(); const bm = new THREE.MeshStandardMaterial({ color: '#efe6d2', roughness: .55 }); const picks = [];
+  for (const b of B) { const a = new THREE.Vector3(...b.a), c2 = new THREE.Vector3(...b.b); let m;
+    if (b.kind === 'plate') { m = new THREE.Mesh(new THREE.SphereGeometry(b.r, 20, 12, 0, 6.29, 0, 1.2), bm); m.position.copy(a); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...b.nrm)); m.position.addScaledVector(new THREE.Vector3(...b.nrm), -b.r * .9); }
+    else if (b.kind === 'rib') { const e = new THREE.Vector3(...b.c); const curve = new THREE.QuadraticBezierCurve3(a, c2.clone().multiplyScalar(2).sub(a.clone().add(e).multiplyScalar(.5)), e); m = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, b.r, 6), bm); }
+    else if (a.distanceTo(c2) < 1e-4) { m = new THREE.Mesh(b.kind === 'flat' ? new THREE.SphereGeometry(b.r, 16, 10) : new THREE.IcosahedronGeometry(b.r, 1), bm); m.position.copy(a); if (b.kind === 'flat') m.scale.set(1, .8, .55); }
+    else { const L = a.distanceTo(c2); const g = new THREE.CapsuleGeometry(b.r * (b.kind === 'vertebra' ? 1.6 : 1), Math.max(.001, L - b.r * 2), 4, 10); m = new THREE.Mesh(g, bm);
+      if (b.kind === 'vertebra') m.scale.set(1, .55, .8); m.position.copy(a).add(c2).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), c2.clone().sub(a).normalize()); }
+    m.userData.bone = b; picks.push(m); SK.add(m); }
+  G.add(SK); G.userData.skel = SK; G.userData.picks = picks; G.userData.spec = S; G.userData.count = B.length;
+  return G; }
+
+const info = document.getElementById('info'), tip = document.getElementById('tip');
+function apply() { if (!cur) return; const { body, hair, skel } = cur.userData;
+  body.material.transparent = mode !== 'body'; body.material.opacity = mode === 'xray' ? .22 : mode === 'bones' ? 0.0 : 1; body.material.depthWrite = mode === 'body'; body.visible = mode !== 'bones';
+  hair.visible = mode === 'body'; skel.visible = mode !== 'body'; cur.children.forEach(c => { if (c !== body && c !== hair && c !== skel) c.visible = mode === 'body'; });
+  const S = cur.userData.spec; info.innerHTML = `<b>${S.gender === 'male' ? 'Erkek' : 'Kadın'}</b> · boy ${S.height_m.toFixed(2)} m · ${S.mass_kg} kg · VKİ ${S.bmi} · iskelet: <b>${cur.userData.count} kemik</b> · ${S.note}${mode !== 'body' ? ' · bir kemiğin üstüne gel: adı' : ''}`; }
+async function show(name) { const G = await load(name); if (cur) scene.remove(cur); cur = G; scene.add(G); const h = G.userData.spec.height_m; ctl.target.set(0, h * .53, 0); apply(); }
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b)); show(b.dataset.c); });
+document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); mode = b.dataset.m; apply(); });
+document.getElementById('spin').onclick = e => { spin = !spin; e.target.classList.toggle('on', spin); };
+const ray = new THREE.Raycaster(), mp = new THREE.Vector2();
+addEventListener('pointermove', e => { if (!cur || mode === 'body') { tip.style.display = 'none'; return; } mp.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(mp, cam);
+  const h = ray.intersectObjects(cur.userData.picks)[0]; if (h) { const b = h.object.userData.bone; tip.textContent = `${b.name} — ${b.region}`; tip.style.display = 'block'; tip.style.left = e.clientX + 12 + 'px'; tip.style.top = e.clientY + 12 + 'px'; } else tip.style.display = 'none'; });
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); R.setSize(innerWidth, innerHeight); });
+window.__shot = async (name, m, az, dist, ty) => { await show(name); mode = m; apply(); spin = false; const h = cur.userData.spec.height_m; ctl.target.set(0, ty ?? h * .53, 0); cam.position.set(Math.sin(az) * dist, (ty ?? h * .53) + .05, Math.cos(az) * dist); ctl.update(); R.render(scene, cam); return true; };
+let t0 = performance.now(); (function loop() { requestAnimationFrame(loop); if (spin && cur) cur.rotation.y += .004; ctl.update(); R.render(scene, cam); })();
+show(P.get('c') || 'erkek');
+</script></body></html>
