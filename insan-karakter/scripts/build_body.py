@@ -49,7 +49,24 @@ def build(spec):
         if grp not in keep: continue
         for k in range(1, len(f) - 1): tri.setdefault(grp, []).append([f[0], f[k], f[k + 1]])
     used = sorted({i for t in tri.values() for f in t for i in f}); remap = {o: n for n, o in enumerate(used)}
-    out = {'name': spec['name'], 'spec': spec, 'pos': v[used].round(5).flatten().tolist(),
+    sk = json.load(open(f'{MH}/rigs/default.mhskel')); W = json.load(open(f'{MH}/rigs/default_weights.mhw'))['weights']
+    jp = lambda key: v[sk['joints'][key]].mean(0)
+    bones = [{'name': n, 'parent': b['parent'], 'head': jp(b['head']).round(5).tolist(), 'tail': jp(b['tail']).round(5).tolist()} for n, b in sk['bones'].items()]
+    order, seen = [], set()
+    def visit(n):
+        if n in seen or n is None: return
+        visit(sk['bones'][n]['parent']); seen.add(n); order.append(n)
+    for n in sk['bones']: visit(n)
+    bones = sorted(bones, key=lambda b: order.index(b['name'])); bi = {b['name']: i for i, b in enumerate(bones)}
+    per = {}
+    for bn, lst in W.items():
+        for vi, w in lst: per.setdefault(vi, []).append((w, bi[bn]))
+    sidx, swt = [], []
+    for o in used:
+        l = sorted(per.get(o, [(1.0, 0)]), reverse=True)[:4]; t = sum(w for w, _ in l) or 1
+        l += [(0, 0)] * (4 - len(l)); sidx += [i for _, i in l]; swt += [round(w / t, 4) for w, _ in l]
+    out = {'bones': bones, 'skinIndex': sidx, 'skinWeight': swt,
+           'name': spec['name'], 'spec': spec, 'pos': v[used].round(5).flatten().tolist(),
            'groups': {k: [remap[i] for f in t for i in f] for k, t in tri.items()}, 'joints': J}
     json.dump(out, open(f"character/{spec['name']}.json", 'w'))
     print(spec['name'], 'verts', len(used), 'height', spec['height_m'], 'joints', len(J))

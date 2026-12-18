@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karşılaşma — 15 sn animasyon</title>
+<meta name="claude:search" content="A 15-second 3D animation: a man and a woman walk toward each other across a park plaza, notice each other, wave and greet with a handshake. Anatomical 3D characters with strand hair, played in a loop.">
+<style>html,body{margin:0;height:100%;background:#cfd8de;overflow:hidden}canvas{display:block}</style></head><body>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const W = innerWidth, H = innerHeight;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.setSize(W, H);
+R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; document.body.appendChild(R.domElement);
+const scene = new THREE.Scene(); const pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+scene.background = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#7fb2e5'); gr.addColorStop(.6, '#cfe3f0'); gr.addColorStop(1, '#f2e6d0'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+scene.fog = new THREE.Fog('#d8e4ea', 18, 60);
+const cam = new THREE.PerspectiveCamera(32, W / H, .05, 120);
+const sun = new THREE.DirectionalLight('#fff1dc', 2.6); sun.position.set(6, 10, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = .02;
+Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 }); scene.add(sun, sun.target); scene.add(new THREE.HemisphereLight('#dfefff', '#6a7a5a', .9));
+// ---- park plaza
+const plaza = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: '#cbbfa8', roughness: .95 })); plaza.rotation.x = -Math.PI / 2; plaza.receiveShadow = true; scene.add(plaza);
+const tiles = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#c9bea8'; g.fillRect(0, 0, 512, 512); g.strokeStyle = '#a89c86'; g.lineWidth = 3; for (let i = 0; i <= 512; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 512); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(512, i); g.stroke(); }
+  for (let k = 0; k < 4000; k++) { g.fillStyle = `rgba(0,0,0,${Math.random() * .05})`; g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30, 30); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+plaza.material.map = tiles;
+const grassM = new THREE.MeshStandardMaterial({ color: '#6f9a4a', roughness: 1 });
+for (const z of [-4.5, 4.5]) { const g = new THREE.Mesh(new THREE.BoxGeometry(60, .12, 5), grassM); g.position.set(0, .06, z + Math.sign(z) * 2.5); g.receiveShadow = true; scene.add(g); }
+const tree = (x, z, s) => { const t = new THREE.Group(); t.position.set(x, 0, z); t.scale.setScalar(s); const tr = new THREE.Mesh(new THREE.CylinderGeometry(.12, .2, 2.6, 10), new THREE.MeshStandardMaterial({ color: '#5a4030' })); tr.position.y = 1.3; tr.castShadow = true; t.add(tr);
+  for (let k = 0; k < 6; k++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(.9 + (k % 3) * .2, 1), new THREE.MeshStandardMaterial({ color: k % 2 ? '#4f7f36' : '#5d8f3e', roughness: .9, flatShading: true })); b.position.set(Math.cos(k * 2.1) * .7, 3 + (k % 3) * .4, Math.sin(k * 2.1) * .7); b.castShadow = true; t.add(b); } scene.add(t); };
+for (let k = -4; k <= 4; k++) tree(k * 5 + 1.3, -6.2, .9 + (k % 3) * .1);
+for (const x of [-7, 7]) { const b = new THREE.Group(); b.position.set(x, 0, -3.6); const m = new THREE.MeshStandardMaterial({ color: '#7a5434' }); for (const y of [.45, .55]) { const s = new THREE.Mesh(new THREE.BoxGeometry(1.8, .05, .14), m); s.position.set(0, y, y === .45 ? 0 : -.18); b.add(s); } const back = new THREE.Mesh(new THREE.BoxGeometry(1.8, .4, .05), m); back.position.set(0, .8, -.25); b.add(back); b.traverse(o => o.castShadow = true); scene.add(b); }
+
+// ---- characters
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function build(C, look) {
+  const male = C.spec.gender === 'male', k = C.spec.height_m / 1.8, J = C.joints, jv = n => new THREE.Vector3(...J[n]);
+  const pos = new Float32Array(C.pos), n = pos.length / 3;
+  // bones (identity orientation, so world-axis rotations read as anatomical swings)
+  const bones = {}, list = [];
+  for (const b of C.bones) { const bo = new THREE.Bone(); bo.name = b.name; const h = new THREE.Vector3(...b.head); bo.userData.head = h; if (b.parent && bones[b.parent]) { bo.position.copy(h).sub(bones[b.parent].userData.head); bones[b.parent].add(bo); } else bo.position.copy(h); bones[b.name] = bo; list.push(bo); }
+  const skel = new THREE.Skeleton(list);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(C.skinIndex, 4)); geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(C.skinWeight, 4));
+  const idx = [...C.groups.body]; geo.addGroup(0, idx.length, 0); let off = idx.length;
+  for (const g of ['helper-upper-eyelashes', 'helper-lower-eyelashes']) if (C.groups[g]) { idx.push(...C.groups[g]); geo.addGroup(off, C.groups[g].length, 1); off += C.groups[g].length; }
+  for (const g of ['helper-upper-teeth', 'helper-lower-teeth']) if (C.groups[g]) { idx.push(...C.groups[g]); geo.addGroup(off, C.groups[g].length, 2); off += C.groups[g].length; }
+  geo.setIndex(idx); geo.computeVertexNormals();
+  const N = geo.attributes.normal.array, eyeL = jv('l-eye'), eyeR = jv('r-eye'), eyeC = eyeL.clone().add(eyeR).multiplyScalar(.5);
+  const hc = eyeC.clone().add(new THREE.Vector3(0, .035 * k, -.065 * k)), P3 = i => new THREE.Vector3(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]), N3 = i => new THREE.Vector3(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]);
+  const bodyIdx = new Set(C.groups.body), col = new Float32Array(n * 3), cloth = new Uint8Array(n);
+  const skin = new THREE.Color(look.skin), lip = new THREE.Color(look.lip), blush = new THREE.Color('#d98a7a');
+  const waist = J.pelvis[1] + .06 * k, neckY = J.neck[1] - .05 * k, ank = J['l-ankle'][1] + .03 * k, elbowX = Math.abs(J['l-elbow'][0]);
+  const top = new THREE.Color(look.top), trous = new THREE.Color(look.bottom), shoe = new THREE.Color(look.shoe);
+  const polar = p => { const d = p.clone().sub(hc), r = d.length(); return { el: Math.asin(d.y / r), az: Math.atan2(d.x, d.z), r }; };
+  const scalp = [];
+  for (let i = 0; i < n; i++) { const p = P3(i); let c = skin.clone(); const x = p.x, y = p.y, z = p.z;
+    if (y > eyeC.y - .09 * k && y < eyeC.y - .02 * k && Math.abs(x) > .025 * k && z > eyeC.z - .03 * k) c.lerp(blush, .15);
+    { const mo = J.mouth; const dx = (x - mo[0]) / (.024 * k), dy = (y - mo[1]) / (.011 * k); if (dx * dx + dy * dy < 1 && z > mo[2] - .01 * k) c.lerp(lip, .55 * (1 - (dx * dx + dy * dy) ** 2)); }
+    if (y < neckY && y > waist - .02 * k && Math.abs(x) < elbowX * (male ? .98 : .9)) { c = top.clone(); cloth[i] = 1; }
+    if (y <= waist && y > ank) { c = trous.clone(); cloth[i] = 2; } if (y <= ank) { c = shoe.clone(); cloth[i] = 3; }
+    if (!cloth[i] && bodyIdx.has(i)) { const { el, az, r } = polar(p), a = Math.abs(az); if (r < .14 * k && ((a < .95 && el > .42) || (a >= .95 && a < 2.1 && el > .18) || (a >= 2.1 && el > (male ? -.62 : -.35)))) { scalp.push(i); c = new THREE.Color(look.hair).multiplyScalar(.85); } }
+    col.set([c.r, c.g, c.b], i * 3); }
+  for (let i = 0; i < n; i++) if (cloth[i]) { const o = cloth[i] === 3 ? .006 : .004; pos[i * 3] += N[i * 3] * o; pos[i * 3 + 1] += N[i * 3 + 1] * o; pos[i * 3 + 2] += N[i * 3 + 2] * o; }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
+  const mats = [new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .55, sheen: .35, sheenRoughness: .6, sheenColor: new THREE.Color('#ff9a7a') }), new THREE.MeshStandardMaterial({ color: '#120c08', side: THREE.DoubleSide, transparent: true, opacity: .85 }), new THREE.MeshStandardMaterial({ color: '#efe8dc', roughness: .3 })];
+  const body = new THREE.SkinnedMesh(geo, mats); body.castShadow = true; body.receiveShadow = true; body.frustumCulled = false;
+  body.add(list[0]); body.bind(skel);
+  const head = bones.head, hw = head.userData.head, toHead = v => v.clone().sub(hw);
+  // eyes
+  const irisTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#f4efe8'; g.fillRect(0, 0, 256, 256); const gr = g.createRadialGradient(128, 128, 20, 128, 128, 70); gr.addColorStop(0, look.eyeIn); gr.addColorStop(.65, look.eye); gr.addColorStop(1, '#1a120a'); g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 70, 0, 7); g.fill();
+    g.strokeStyle = '#0005'; for (let a = 0; a < 6.28; a += .05) { g.lineWidth = .5 + Math.random(); g.beginPath(); g.moveTo(128 + Math.cos(a) * 24, 128 + Math.sin(a) * 24); g.lineTo(128 + Math.cos(a + .05) * 68, 128 + Math.sin(a + .05) * 68); g.stroke(); } g.fillStyle = '#050505'; g.beginPath(); g.arc(128, 128, 22, 0, 7); g.fill(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  for (const [e, tg] of [['l-eye', 'l-eye-target'], ['r-eye', 'r-eye-target']]) { const g = new THREE.Group(); g.position.copy(toHead(jv(e))); head.add(g); g.lookAt(jv(tg).sub(jv(e)).add(g.getWorldPosition(new THREE.Vector3())));
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(.0118 * k, 32, 24), new THREE.MeshPhysicalMaterial({ map: irisTex, roughness: .3, clearcoat: 1, clearcoatRoughness: 0 }))); }
+  // hair: 100 000 strands grown from the scalp skin, plus eyebrows
+  const hp = [], hcl = [], hairC = new THREE.Color(look.hair), hairH = new THREE.Color(look.hairHi), STR = 100000, seg = 6;
+  for (let s = 0; s < STR; s++) { const i = scalp[rnd() * scalp.length | 0]; const root = P3(i), nn = N3(i), pr = polar(root), back = Math.abs(pr.az) > 2.1, side = Math.abs(pr.az) > .95 && !back;
+    let L, dir; if (male) { L = back ? (.09 + rnd() * .07) * k : side ? (.018 + rnd() * .01) * k : (.045 + rnd() * .025) * k; dir = back ? nn.clone().multiplyScalar(.5).add(new THREE.Vector3(0, -1, -.2)).normalize() : side ? nn.clone().multiplyScalar(.4).add(new THREE.Vector3(0, -.6, -.6)).normalize() : nn.clone().multiplyScalar(.45).add(new THREE.Vector3(0, .25, -1)).normalize(); }
+    else { // combed back toward the braid at the nape; a soft swept fringe in front
+      const fringe = Math.abs(pr.az) < .6 && pr.el > .55 && pr.el < .9; L = fringe ? (.07 + rnd() * .03) * k : (.1 + rnd() * .04) * k;
+      dir = fringe ? new THREE.Vector3(.8, -.4, .3).add(nn.clone().multiplyScalar(.3)).normalize() : nn.clone().multiplyScalar(.25).add(new THREE.Vector3(-root.x * 4, -.4, -1)).normalize(); }
+    const curl = male ? .006 * k : .0008 * k, ph = rnd() * 6.28, c = hairC.clone().lerp(hairH, rnd() * .5);
+    let p = root.clone().addScaledVector(nn, .0015), prev = toHead(p);
+    for (let q = 1; q <= seg; q++) { const t = q / seg; const d = dir.clone().lerp(new THREE.Vector3(0, -1, 0), male ? (back ? .55 : .3 * t) : .35 * t).normalize(); p = p.clone().addScaledVector(d, L / seg);
+      const th = p.clone().sub(hc), mr = (.107 + .004 * t) * k; if (th.length() < mr) p = hc.clone().add(th.setLength(mr));
+      const cp = toHead(p).add(new THREE.Vector3(Math.cos(ph + t * 14) * curl, 0, Math.sin(ph + t * 14) * curl)); hp.push(prev.x, prev.y, prev.z, cp.x, cp.y, cp.z); hcl.push(c.r, c.g, c.b, c.r * .75, c.g * .75, c.b * .75); prev = cp; } }
+  for (const sx of [-1, 1]) { const e = sx > 0 ? eyeL : eyeR; const cand = []; for (let i = 0; i < n; i++) { const p = P3(i), u = sx * (p.x - e.x) / k; if (u < -.017 || u > .024) continue; const tp = .016 + Math.sin((u + .017) / .041 * Math.PI) * .007; if (p.y - e.y < tp * k || p.y - e.y > (tp + .009) * k || p.z < e.z) continue; cand.push(i); }
+    for (let h = 0; h < 1500 && cand.length; h++) { const i = cand[rnd() * cand.length | 0], p = P3(i).addScaledVector(N3(i), .0008), u = sx * (p.x - e.x) / k, len = (.005 + rnd() * .004) * k, ang = (u < -.008 ? 1.35 : .5) - rnd() * .25; const a = toHead(p);
+      hp.push(a.x, a.y, a.z, a.x + sx * Math.cos(ang) * len, a.y + Math.sin(ang) * len * .7, a.z + .0015 * k); const bc = hairC.clone().multiplyScalar(.8); hcl.push(bc.r, bc.g, bc.b, bc.r, bc.g, bc.b); } }
+  const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(hp, 3)); hg.setAttribute('color', new THREE.Float32BufferAttribute(hcl, 3));
+  const hair = new THREE.LineSegments(hg, new THREE.LineBasicMaterial({ vertexColors: true })); hair.frustumCulled = false; head.add(hair);
+  if (!male) { // three-strand braid from the nape down the back, a ribbon tie and a pearl hair clip above the ear
+    const nape = hc.clone().add(new THREE.Vector3(0, -.06 * k, -.09 * k)), bm = new THREE.MeshStandardMaterial({ color: look.hair, roughness: .6 });
+    for (let s = 0; s < 3; s++) { const pts = []; for (let q = 0; q <= 40; q++) { const t = q / 40, a = t * 18 + s * 2.094; pts.push(toHead(nape.clone().add(new THREE.Vector3(Math.sin(a) * .016 * k * (1 - t * .4), -t * .3 * k, -.02 * k - t * .05 * k + Math.cos(a) * .008 * k)))); }
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, .014 * k * .9, 8), bm); tube.castShadow = true; head.add(tube); }
+    const tie = new THREE.Mesh(new THREE.TorusGeometry(.016 * k, .006 * k, 8, 16), new THREE.MeshStandardMaterial({ color: look.accent, roughness: .4 })); tie.position.copy(toHead(nape.clone().add(new THREE.Vector3(0, -.3 * k, -.07 * k)))); tie.rotation.x = Math.PI / 2; head.add(tie);
+    const clip = new THREE.Group(); for (let q = 0; q < 5; q++) { const pe = new THREE.Mesh(new THREE.SphereGeometry(.006 * k, 12, 8), new THREE.MeshPhysicalMaterial({ color: '#f6f0e6', roughness: .15, clearcoat: 1 })); pe.position.set(Math.cos(q * 1.256) * .009 * k, Math.sin(q * 1.256) * .009 * k, 0); clip.add(pe); }
+    clip.position.copy(toHead(hc.clone().add(new THREE.Vector3(.085 * k, .045 * k, .02 * k)))); clip.rotation.y = 1.2; head.add(clip); }
+  const root = new THREE.Group(); root.add(body); return { root, bones, body, k, male, rest: Object.fromEntries(list.map(b => [b.name, b.quaternion.clone()])) };
+}
+const LOOK = { erkek: { skin: '#d9a888', lip: '#b86a62', hair: '#0b0908', hairHi: '#2a221c', eye: '#5a3a1e', eyeIn: '#2e1c0c', top: '#2f4a6a', bottom: '#2a2a30', shoe: '#2a1a12' },
+  kadin: { skin: '#e8bfa4', lip: '#c25e62', hair: '#3a2214', hairHi: '#6a4228', eye: '#4a6a3a', eyeIn: '#2a3a1e', top: '#e9e1d4', bottom: '#5a4a7a', shoe: '#6a2a2a', accent: '#c8506a' } };
+const [Cm, Cw] = await Promise.all(['erkek', 'kadin'].map(nm => fetch(`data/${nm}.json`).then(r => r.json())));
+const M = build(Cm, LOOK.erkek), F = build(Cw, LOOK.kadin); scene.add(M.root, F.root);
+// ---- animation
+const E = (a, b, t) => { const x = Math.max(0, Math.min(1, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+const q = new THREE.Quaternion(), ax = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
+function rot(C, name, axis, ang) { const b = C.bones[name]; if (!b) return; b.quaternion.multiply(q.setFromAxisAngle(ax[axis], ang)); }
+function pose(C, t, o) { for (const [nm, r] of Object.entries(C.rest)) C.bones[nm].quaternion.copy(r);
+  const side = o.facing; // +1 walking toward +x
+  const w = o.walk, ph = o.phase, sw = Math.sin(ph) * .42 * w, kn = Math.max(0, Math.sin(ph + 1.2)) * .7 * w, kn2 = Math.max(0, Math.sin(ph + 1.2 + Math.PI)) * .7 * w;
+  // body yaw: characters face along x; the model faces +z, so legs swing about the axis perpendicular to travel (local x after yaw)
+  rot(C, 'upperleg01.L', 'x', -sw); rot(C, 'upperleg01.R', 'x', sw); rot(C, 'lowerleg01.L', 'x', kn); rot(C, 'lowerleg01.R', 'x', kn2);
+  rot(C, 'foot.L', 'x', -kn * .3); rot(C, 'foot.R', 'x', -kn2 * .3);
+  // arms down from the A-pose, swinging opposite the legs
+  const down = C.male ? .95 : .9; rot(C, 'upperarm01.L', 'z', -down); rot(C, 'upperarm01.R', 'z', down);
+  rot(C, 'upperarm01.L', 'x', sw * .7 * (1 - o.waveL)); rot(C, 'upperarm01.R', 'x', -sw * .7 * (1 - o.wave) * (1 - o.shake));
+  rot(C, 'lowerarm01.L', 'x', .62 - .12 * w); rot(C, 'lowerarm01.R', 'x', (.62 - .12 * w) * (1 - o.shake) + .05 * o.shake);
+  if (o.wave > 0) { rot(C, 'upperarm01.R', 'z', -2.1 * o.wave); rot(C, 'lowerarm01.R', 'z', (-.6 + Math.sin(t * 11) * .35) * o.wave); }
+  if (o.shake > 0) { rot(C, 'upperarm01.R', 'x', -.55 * o.shake); rot(C, 'upperarm01.R', 'z', -.2 * o.shake); rot(C, 'lowerarm01.R', 'x', Math.sin(t * 9) * .08 * o.shake); }
+  rot(C, 'spine03', 'y', Math.sin(ph) * .06 * w); rot(C, 'neck01', 'y', o.look); rot(C, 'head', 'x', o.nod); rot(C, 'spine04', 'x', .04 * w);
+  C.root.position.set(o.x, Math.abs(Math.cos(ph)) * .02 * w, o.z); C.root.rotation.y = side > 0 ? Math.PI / 2 : -Math.PI / 2; C.root.rotation.y += o.turn; }
+function frame(t) {
+  // man walks from the left, woman from the right; they notice each other at ~4 s, wave, walk on and shake hands at ~10.5 s
+  const meetM = -0.42, meetF = 0.42;
+  const xm = THREE.MathUtils.lerp(-8.5, -5.2, E(0, 4, t)) + (meetM + 5.2) * E(5.3, 10.2, t), xf = THREE.MathUtils.lerp(7.6, 4.6, E(0, 4, t)) + (meetF - 4.6) * E(5.3, 10.2, t);
+  const walkM = (t < 3.8 || (t > 5.4 && t < 10.1)) ? 1 : 0, walkF = walkM;
+  const notice = E(3.4, 4.0, t) * (1 - E(10.0, 10.6, t)), wave = E(4.0, 4.4, t) * (1 - E(5.2, 5.6, t)), shake = E(10.3, 10.9, t) * (1 - E(13.4, 14.0, t));
+  pose(M, t, { facing: 1, x: xm, z: .15, walk: walkM * (t < 10 ? 1 : 0), phase: xm * 4.2, wave, waveL: 0, shake, look: 0, nod: Math.sin(Math.max(0, t - 10.6) * 5) * .12 * E(10.6, 11, t) * (1 - E(12, 12.5, t)), turn: -.12 * notice });
+  pose(F, t, { facing: -1, x: xf, z: -.15, walk: walkF * (t < 10 ? 1 : 0), phase: -xf * 4.6 + 1, wave: wave * E(4.2, 4.6, t), waveL: 0, shake, look: 0, nod: Math.sin(Math.max(0, t - 10.8) * 5) * .1 * E(10.8, 11.2, t) * (1 - E(12, 12.5, t)), turn: .12 * notice });
+  // camera: wide establishing → over the plaza → close two-shot for the greeting
+  const mid = (xm + xf) / 2, V3 = (x, y, z) => new THREE.Vector3(x, y, z); let P, L, fov = 34;
+  if (t < 2) { P = V3(xm + .6, 1.6, 4.2); L = V3(xm, 1.05, 0); }
+  else if (t < 3.8) { P = V3(xf - .6, 1.5, 3.6); L = V3(xf, 1.0, 0); }
+  else if (t < 9.6) { const u = E(3.8, 9.6, t); P = V3(xm - 1.9 + u * .3, 1.75, .95); L = V3(xf, 1.25 + u * .1, -.1); fov = 30 - u * 4; }
+  else { const u = E(9.6, 15, t); P = V3(mid + .25 + u * .3, 1.5, 3.2 - u * .7); L = V3(mid, 1.35, 0); fov = 30; }
+  cam.position.copy(P); cam.lookAt(L); cam.fov = fov; cam.updateProjectionMatrix();
+  R.render(scene, cam); }
+window.render = t => { frame(t); return true; };
+window.ready = true;
+if (!new URLSearchParams(location.search).has('capture')) { const t0 = performance.now(); (function loop() { requestAnimationFrame(loop); frame(((performance.now() - t0) / 1000) % 15); })(); }
+</script></body></html>
