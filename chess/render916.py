@@ -24,7 +24,7 @@ LIGHT, DARK = (240, 217, 181), (181, 136, 99)
 PC = {}
 for c in 'wb':
     for p in 'KQRBNP':
-        png = cairosvg.svg2png(url=f''+__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/pc/{c}{p}.svg', output_width=SQ, output_height=SQ)
+        png = cairosvg.svg2png(url=__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'pc',f'{c}{p}.svg'), output_width=SQ, output_height=SQ)
         PC[c + p] = Image.open(io.BytesIO(png)).convert('RGBA')
 
 def rr(d, box, r, fill):
@@ -221,9 +221,9 @@ def frame(tt):
 if __name__ == '__main__':
     if sys.argv[1] == 'stills':
         for x in sys.argv[2:]:
-            frame(float(x)).save(f'/home/claude/gambit/s9_{x}.png')
+            frame(float(x)).save(f's9_{x}.png')
     elif sys.argv[1] == 'sounds':
-        json.dump({'total': TOTAL, 's': sounds}, open('/home/claude/gambit/sounds916_'+os.environ.get('GI','5,7')+'.json', 'w'))
+        json.dump({'total': TOTAL, 's': sounds}, open('sounds916_'+os.environ.get('GI','5,7')+'.json', 'w'))
     else:
         out = sys.argv[2]
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
