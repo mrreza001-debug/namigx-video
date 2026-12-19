@@ -1,0 +1,23 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Ama bir sabah, toprağın içinden yeşil bir filiz göründü."
+  },
+  {
+   "text": "Sonra bir tane daha, sonra yüzlercesi."
+  },
+  {
+   "text": "Yaz geldiğinde evin arkası kocaman bir bahçe olmuştu."
+  },
+  {
+   "text": "O yıl köyde kuraklık oldu, tarlalar kurudu."
+  }
+ ]
+}

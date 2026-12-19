@@ -1,0 +1,23 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "\"Önce temel. Taşları dereye sağlam dizeceksin.\""
+  },
+  {
+   "text": "Ertesi sabah Mehmet ve Rıza Usta taş taşımaya başladı."
+  },
+  {
+   "text": "Bir çocuk durdu, izledi, sonra o da bir taş getirdi."
+  },
+  {
+   "text": "Ardından fırıncı geldi, sonra çoban, sonra öğretmen."
+  }
+ ]
+}

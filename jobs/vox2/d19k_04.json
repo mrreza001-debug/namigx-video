@@ -1,0 +1,23 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Bir hafta sonra yarım köy derenin kenarındaydı."
+  },
+  {
+   "text": "Kimi taş dizdi, kimi tahta kesti, kimi yemek getirdi."
+  },
+  {
+   "text": "Gülen komşular bile ellerinde çekiçle gelmişti."
+  },
+  {
+   "text": "Ve bir akşamüstü, yeni köprü bitti."
+  }
+ ]
+}
