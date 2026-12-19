@@ -1,4 +1,4 @@
-import sys, io, math, subprocess, json
+import sys, io, math, subprocess, json, os
 import chess, cairosvg
 from PIL import Image, ImageDraw, ImageFont
 from lines import L
@@ -117,7 +117,8 @@ for r in range(SQ // 2, 0, -2):
 # ---------- timeline ----------
 events = []  # (t_start, kind, data)
 sounds = []
-t = 0.0
+HOOK = float(os.environ.get('HOOK', '2.0'))
+t = HOOK
 segs = []
 for gi, (name, moves, com) in enumerate(L):
     b = chess.Board()
@@ -142,6 +143,37 @@ for gi, (name, moves, com) in enumerate(L):
     seg['t1'] = t; seg['head'] = head
     segs.append(seg)
 TOTAL = t
+# hook: final position of first line
+_hb = chess.Board()
+for _s in L[0][1].split(): _hb.push_san(_s)
+_hlast = _hb.peek()
+_n = (len(L[0][1].split()) + 1) // 2
+HOOK_TEXT = os.environ.get('HOOK_TEXT') or (f'{_n} hamlede MAT!' if _hb.is_checkmate() else f'{_n} hamlede tuzak!')
+if HOOK > 0: sounds.insert(0, (0.25, 'Victory' if _hb.is_checkmate() else 'Check'))
+HOOK_IMG = None
+if os.environ.get('HOOK_IMG'):
+    HOOK_IMG = Image.open(os.environ['HOOK_IMG']).convert('RGBA')
+    HB = (1460, 80, 1860, 520)
+    HOOK_IMG.thumbnail((HB[2]-HB[0], HB[3]-HB[1]))
+f_hook = ImageFont.truetype(FD + 'DejaVuSans-Bold.ttf', 84)
+def hook_frame(tt):
+    im = list_panel(0) if 0 not in lists else lists[0].copy()
+    for sq_ in (_hlast.from_square, _hlast.to_square):
+        hl = Image.new('RGBA', (SQ, SQ), (155, 199, 0, 105)); im.paste(hl, sqxy(sq_), hl)
+    if _hb.is_check(): im.paste(CHECK, sqxy(_hb.king(_hb.turn)), CHECK)
+    for sq_, pc in _hb.piece_map().items():
+        key = ('w' if pc.color else 'b') + pc.symbol().upper(); im.paste(PC[key], sqxy(sq_), PC[key])
+    if HOOK_IMG is not None:
+        x = HB[0] + (HB[2]-HB[0]-HOOK_IMG.width)//2; y = HB[1] + (HB[3]-HB[1]-HOOK_IMG.height)//2
+        im.paste(HOOK_IMG, (x, y), HOOK_IMG)
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    sc = min(1.0, 0.7 + tt * 1.5)
+    f = ImageFont.truetype(FD + 'DejaVuSans-Bold.ttf', int(84 * sc))
+    tw = d.textlength(HOOK_TEXT, font=f); cx, cy = BX + BS / 2, BY + BS / 2
+    d.rounded_rectangle((cx - tw / 2 - 40, cy - 70 * sc, cx + tw / 2 + 40, cy + 70 * sc), 18, fill=(0, 0, 0, 200))
+    d.text((cx - tw / 2, cy - 52 * sc), HOOK_TEXT, font=f, fill=(255, 255, 255))
+    im.paste(ov, (0, 0), ov)
+    return im
 print('total', TOTAL, file=sys.stderr)
 
 def state_at(tt):
@@ -151,6 +183,7 @@ def state_at(tt):
 
 lists = {}
 def frame(tt):
+    if tt < HOOK: return hook_frame(tt)
     s = state_at(tt)
     gi = s['gi']
     if gi not in lists: lists[gi] = list_panel(gi)
