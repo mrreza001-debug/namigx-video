@@ -1,0 +1,26 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Sicilyalı'ya karşı c üç: piyonu ver, gelişmeyi al."
+  },
+  {
+   "text": "Fil g yedi'deyse: e beş! Siyah piyonu alırsa tuzak hazır."
+  },
+  {
+   "text": "Fil f yedi'ye vurur, sonra vezir d beş'e şah."
+  },
+  {
+   "text": "Vezir e beş'teki fili alır."
+  },
+  {
+   "text": "f beş ile karşı saldırı: beyaz e beş'i alır."
+  }
+ ]
+}
