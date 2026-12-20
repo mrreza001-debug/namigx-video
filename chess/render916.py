@@ -55,7 +55,7 @@ def list_panel(cur):
     im = BG.copy()
     d = ImageDraw.Draw(im)
     rr(d, (20, 60, 620, 300), 6, (38, 36, 33))
-    d.text((48, 84), '2 GAMBİT TUZAĞI', font=f_title, fill=(255, 255, 255))
+    d.text((48, 84), f'{len(L)} GAMBİT TUZAĞI', font=f_title, fill=(255, 255, 255))
     for i, (n, _, _) in enumerate(L):
         y = 160 + i * 60
         txt = f'{i+1:02d}. {n}'
