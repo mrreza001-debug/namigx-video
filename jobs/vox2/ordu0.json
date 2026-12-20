@@ -1,0 +1,53 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "İki ordu. Tek bir kıyı. Ve kimse geri adım atmayacaktı."
+  },
+  {
+   "text": "Kimse bu savaşın nasıl başladığını hatırlamıyordu. Ama herkes nasıl biteceğini bilmek istiyordu."
+  },
+  {
+   "text": "Sabahın ilk ışığında, mavi ordunun gemileri sisin içinden çıktı."
+  },
+  {
+   "text": "Kıyıdaki kırmızı ordunun nişancısı dürbününü sildi ve derin bir nefes aldı."
+  },
+  {
+   "text": "İlk atış denizden geldi. Top mermisi kumu havaya savurdu."
+  },
+  {
+   "text": "Mavi askerler dalgaların arasından koşarak karaya çıktı."
+  },
+  {
+   "text": "Kırmızı komutan kılıcını çekti ve bağırdı: Saldırı!"
+  },
+  {
+   "text": "Rüzgâr, kum taneleriyle birlikte barut kokusunu da getiriyordu."
+  },
+  {
+   "text": "Gökyüzünde uçaklar belirdi. İkisi de aynı anda."
+  },
+  {
+   "text": "Nişancı tetiği çekti. Mavi uçak duman içinde denize doğru kayboldu."
+  },
+  {
+   "text": "Kumsalda kılıçlar çarpıştı. Kimse kaçmadı."
+  },
+  {
+   "text": "Ama tam o sırada, ufukta çok daha büyük bir gemi göründü."
+  },
+  {
+   "text": "İki komutan birbirine baktı. Aynı düşmanı görüyorlardı."
+  },
+  {
+   "text": "Kılıçlar indi. Bazen en büyük tehlike, karşındaki değildir."
+  }
+ ]
+}
