@@ -32,6 +32,7 @@ jobs:
           cd film; CFG=../${{ needs.list.outputs.cfg }}
           N=$(jq .chunks $CFG); F=$(jq .frames $CFG); S=$(jq .scale $CFG); FPS=$(jq .fps $CFG); TAG=$(jq -r .tag $CFG)
           A=$(( F * ${{ matrix.c }} / N )); B=$(( F * (${{ matrix.c }} + 1) / N ))
-          node render.mjs $S $FPS $A $B
-          cd frames && zip -q -0 ../../chunk_${{ matrix.c }}.zip *.jpg
-          gh release create "film-$TAG-${{ matrix.c }}" ../../chunk_${{ matrix.c }}.zip --title "film $TAG ${{ matrix.c }}" --notes film --latest=false
+          node render.mjs $S $FPS $A $B > ../render_${{ matrix.c }}.log 2>&1 || true
+          tail -20 ../render_${{ matrix.c }}.log
+          mkdir -p frames; cd frames; zip -q -0 ../../chunk_${{ matrix.c }}.zip *.jpg || true; cd ../..
+          gh release create "film-$TAG-${{ matrix.c }}" chunk_${{ matrix.c }}.zip render_${{ matrix.c }}.log --title "film $TAG ${{ matrix.c }}" --notes film --latest=false || gh release create "film-$TAG-${{ matrix.c }}" render_${{ matrix.c }}.log --title "film $TAG" --notes film --latest=false
