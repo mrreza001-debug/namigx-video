@@ -1,0 +1,26 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "2004, Vayk an Zey. 13 yaşındaki Magnus, turnuvanın en güçlü rakibi Ernst'e karşı. Kazanan grubu alır."
+  },
+  {
+   "text": "Ernst Karo-Kan savunmasıyla cevap veriyor: sağlam ve güvenli."
+  },
+  {
+   "text": "Magnus uzun rok yapıyor. Şahlar zıt kanatlarda: saldırı yarışı başlıyor."
+  },
+  {
+   "text": "Siyah c beş ile merkeze vuruyor. Ama kendi şahını unuttu."
+  },
+  {
+   "text": "At g altı! Harika bir feda. Kabul ederse e altı piyonu ve şah kanadı açılır."
+  }
+ ]
+}

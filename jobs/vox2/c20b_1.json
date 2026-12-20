@@ -1,0 +1,26 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {
+   "text": "Atı almak hata. Siyah feda kabul etmemeliydi."
+  },
+  {
+   "text": "Vezir e altı'ya şah! Siyah şah açıkta kaldı."
+  },
+  {
+   "text": "h piyonu g altı'ya geliyor: h yedi'de mat tehdidi."
+  },
+  {
+   "text": "Fil h altı'yı alıyor! Şimdi de fil feda."
+  },
+  {
+   "text": "Kale h altı'yı alıyor, şah! Mükemmel hamle. Oyunun en güzel anı."
+  }
+ ]
+}
