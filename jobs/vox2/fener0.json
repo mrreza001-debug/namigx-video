@@ -1,0 +1,23 @@
+{
+ "ref": "voices/namiq_tr_ref3_raw.wav",
+ "lang": "tr",
+ "mode": "prompt",
+ "cfg": 1.6,
+ "steps": 30,
+ "ref_af": "highpass=f=70,lowpass=f=12000,adeclick",
+ "post_af": "highpass=f=60,adeclick,deesser=i=0.15",
+ "lines": [
+  {"text": "Yaşlı Hasan, kırk yıl boyunca her gece, kimsenin yürümediği bir yolun fenerini yaktı."},
+  {"text": "Köylüler gülüyordu: \"Deli Hasan yine boşuna gaz yakıyor.\""},
+  {"text": "Çünkü yolun sonunda kimse yoktu. Sadece karanlık ve eski bir otobüs durağı."},
+  {"text": "Ama Hasan biliyordu. Kızı Elif, on yedi yaşında o duraktan gitmişti."},
+  {"text": "Giderken söz vermişti: \"Baba, fener yanarsa yolu bulurum.\""},
+  {"text": "Hasan her akşam merdivene çıktı. Bir şişe gaz, bir kibrit, bir dua."},
+  {"text": "Yıllar geçti. Elleri titredi, merdiven ağırlaştı."},
+  {"text": "Sonra bir kış gecesi, fener ilk kez yanmadı."},
+  {"text": "Sabah Hasan'ı merdivenin dibinde buldular. Elinde bir kibrit kutusu vardı."},
+  {"text": "O akşam durağa bir otobüs yanaştı. İnen kadın karanlık yola baktı."},
+  {"text": "Köyden biri merdivene çıktı ve feneri yaktı."},
+  {"text": "Elif yolu buldu. Ama yolun sonunda artık bekleyen yoktu."}
+ ]
+}
