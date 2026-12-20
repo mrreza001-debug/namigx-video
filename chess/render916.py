@@ -121,6 +121,8 @@ events = []  # (t_start, kind, data)
 sounds = []
 HOOK = float(os.environ.get('HOOK', '2.0'))
 t = HOOK
+VOICE_DIR = os.environ.get('VOICE_DIR')
+ci = 0
 segs = []
 for gi, (name, moves, com) in enumerate(L):
     b = chess.Board()
@@ -132,6 +134,13 @@ for gi, (name, moves, com) in enumerate(L):
         if pi in com:
             tr, en = com[pi]
             dur = (len(tr) + len(en)) / CPS + 1.0
+            if VOICE_DIR:
+                vp = os.path.join(VOICE_DIR, f'line_{ci:02d}.wav')
+                if os.path.exists(vp):
+                    import soundfile as _sf
+                    dur = max(dur, _sf.info(vp).duration + 0.6)
+                    sounds.append((t + 0.15, 'V:' + vp))
+            ci += 1
             seg['steps'].append(('type', t, dur, tr, en, mv, b.copy()))
             t += dur
         cap = b.is_capture(mv); cast = b.is_castling(mv)
